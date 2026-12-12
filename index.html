@@ -252,6 +252,7 @@ html[lang=bn] body{line-height:1.85}
   .vgrid{grid-template-columns:1fr}
   .tlist,.subjects,.quick{grid-template-columns:1fr}
 }
+.md sup,.md sub,.sum sup,.sum sub{font-size:.75em;line-height:0;position:relative;vertical-align:baseline}.md sup,.sum sup{top:-.5em}.md sub,.sum sub{top:.3em}
 </style>
 </head>
 <body>
@@ -289,6 +290,18 @@ function inline(s){
   s = s.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
   s = s.replace(/<strong>\[(CT[^\]]*)\]<\/strong>/g,'<span class="ct">$1</span>');
   s = s.replace(/\[(\d)\]/g,'<span class="mk">$1 '+T('marks')+'</span>');
+  return s.split(/(<code>[\s\S]*?<\/code>)/).map((x,i)=>i%2?x:mathify(x)).join('');
+}
+/* textbook maths: 2^i, 2^(h+1), V², 2ʰ⁺¹ -> superscript; log2, log₂, log_k -> subscript */
+const SUP={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','ⁱ':'i','ⁿ':'n','ᵐ':'m','ʰ':'h','ᵏ':'k','⁺':'+','⁻':'−','⁽':'(','⁾':')'};
+const SUB={'₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9','ᵢ':'i','ₙ':'n','ₖ':'k','ₘ':'m','₊':'+','₋':'−'};
+const rx=o=>new RegExp('['+Object.keys(o).join('')+']+','g');
+const SUPRX=rx(SUP), SUBRX=rx(SUB);
+function mathify(s){
+  s = s.replace(/\^\(([^()]+)\)/g,'<sup>$1</sup>').replace(/\^([\w.+\-−]*\w)/g,'<sup>$1</sup>');
+  s = s.replace(SUPRX,m=>'<sup>'+[...m].map(c=>SUP[c]).join('')+'</sup>');
+  s = s.replace(SUBRX,m=>'<sub>'+[...m].map(c=>SUB[c]).join('')+'</sub>');
+  s = s.replace(/\blog_?(\d+|[a-z](?![a-z]))/g,'log<sub>$1</sub>');
   return s;
 }
 const BLOCK = /^(\s*```|#{1,6}\s|\s*>|\s*\||\s*([-*+]|\d+\.)\s+|\s*(-{3,}|\*{3,})\s*$)/;
@@ -544,7 +557,7 @@ function pageTopic(S,id){
   h+=t.videos.length?videoBtns(S,t):`<span class="btn ghost">${T('noVideo')}</span><a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(t.search||t.title)}">${T('searchYT')}</a>`;
   h+=`<button class="btn ${d[t.id]?'done':''}" data-done="${t.id}">${d[t.id]?T('completed'):T('markDone')}</button><button class="btn listen" data-tts>${T('listen')}</button></div>`;
   if(t.videoNote) h+=`<div class="note info">${t.videoNote}</div>`;
-  if(t.note) h+=`<div class="note">${t.note}</div>`;
+  if(t.note) h+=`<div class="note">${mathify(t.note)}</div>`;
   const sm=S.c.summaries&&S.c.summaries[t.id];
   if(sm&&(sm[LANG]||sm.en)) h+=`<div class="sum"><h2>${T('summary')}</h2><div class="md">${md(sm[LANG]||sm.en)}</div></div>`;
   h+=`<div class="card md lesson">${md((LANG==='bn'&&S.BN.bodies[t.id])||t.body)}</div>`;
@@ -571,7 +584,7 @@ function pageTest(S,id){
 }
 function pageKey(S){
   const notes=S.c.keyNotes||[];
-  return `<div class="crumb"><a href="${H(S.id)}">${esc(S.c.short||S.c.name)}</a> · ${T('selfMark')}</div><h1>${T('keyTitle')}</h1>${S.KEY?`<div class="card md">${md(S.KEY)}</div>`:''}${notes.length?`<div class="note"><b>${T('corrections')}</b><ul>${notes.map(n=>'<li>'+n+'</li>').join('')}</ul></div>`:''}<div class="actions">${Object.keys(S.SETS).map(x=>`<a class="btn" href="${H(S.id,'test',x)}">📝 ${T('set')} ${x}</a>`).join('')}</div>`;
+  return `<div class="crumb"><a href="${H(S.id)}">${esc(S.c.short||S.c.name)}</a> · ${T('selfMark')}</div><h1>${T('keyTitle')}</h1>${S.KEY?`<div class="card md">${md(S.KEY)}</div>`:''}${notes.length?`<div class="note"><b>${T('corrections')}</b><ul>${notes.map(n=>'<li>'+mathify(n)+'</li>').join('')}</ul></div>`:''}<div class="actions">${Object.keys(S.SETS).map(x=>`<a class="btn" href="${H(S.id,'test',x)}">📝 ${T('set')} ${x}</a>`).join('')}</div>`;
 }
 function pageCT(S){
   const tests=[...new Set(S.CT.map(c=>c.test))];
@@ -643,6 +656,8 @@ $('#ttsRate').value=String(TTS.rate);
 function pickVoice(){const vs=synth?synth.getVoices():[];const re=LANG==='bn'?/^bn/i:/^en/i;const l=vs.filter(v=>re.test(v.lang));return l.find(v=>/natural|online|google/i.test(v.name))||l.find(v=>/bd/i.test(v.lang))||l[0]||null}
 function ttsBlocks(){return [...document.querySelectorAll('#page .sum h2,#page .sum li,#page .lesson h3,#page .lesson h4,#page .lesson p,#page .lesson li,#page .ex h2,#page .ex .md p,#page .ex .md li,#page .ex .md h3')].filter(e=>!e.closest('pre,table'))}
 function speakable(el){const c=el.cloneNode(true);c.querySelectorAll('ul,ol,pre,table,input').forEach(x=>x.remove());
+  const bn=LANG==='bn';c.querySelectorAll('sup').forEach(x=>x.textContent=(bn?' টু দ্য পাওয়ার ':' to the power ')+x.textContent+' ');
+  c.querySelectorAll('sub').forEach(x=>{const pv=x.previousSibling;x.textContent=(pv&&/log\s*$/.test(pv.textContent)?(bn?' বেস ':' base '):' ')+x.textContent+' '});
   return c.textContent.replace(/[→⟶]/g,LANG==='bn'?', তারপর ':', then ').replace(/[←↑↖⚡🧪📝💡✓✗]/g,' ').replace(/≤/g,LANG==='bn'?' ছোট বা সমান ':' less than or equal to ').replace(/≥/g,LANG==='bn'?' বড় বা সমান ':' greater than or equal to ').replace(/\s+/g,' ').trim()}
 function ttsBar(msg){$('#ttsbar').hidden=TTS.state==='idle';$('#ttsToggle').textContent=TTS.state==='playing'?'⏸':'▶';
   const n=TTS.els.length;$('#ttsLabel').innerHTML=(TTS.state==='paused'?T('paused'):T('reading',Math.min(TTS.i+1,n),n))+(msg?`<small>${msg}</small>`:'')}
