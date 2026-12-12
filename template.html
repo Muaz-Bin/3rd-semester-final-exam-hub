@@ -439,12 +439,12 @@ function videoBtns(S,t){
 }
 function qCard(S,q,showTopic=true){
   const ts=S.Q2T[q.id]||[];
-  return `<div class="q" id="q-${q.id}"><div class="qh"><a href="${H(S.id,'test',q.set)}">${T('set')} ${q.set} · Q${q.n}</a>${showTopic&&ts.length?`<span>${T('topic')}: ${ts.map(t=>`<a href="${H(S.id,'t',t.id)}">${esc(t.short)}</a>`).join(', ')}</span>`:''}</div><div class="md">${md(q.body)}</div>${ansBlock(S.c.answers&&S.c.answers[q.id])}</div>`;
+  return `<div class="q" id="q-${q.id}"><div class="qh"><a href="${H(S.id,'test',q.set)}">${T('set')} ${q.set} · Q${q.n}</a>${showTopic&&ts.length?`<span>${T('topic')}: ${ts.map(t=>`<a href="${H(S.id,'t',t.id)}">${esc(t.short)}</a>`).join(', ')}</span>`:''}</div><div class="md">${md(q.body)}</div>${ansBlock((LANG==='bn'&&S.c.answers_bn&&S.c.answers_bn[q.id])||(S.c.answers&&S.c.answers[q.id]))}</div>`;
 }
 const ctKey=c=>c.test+'|'+c.q;
 function ctCard(S,c,showTopic=true){
   const ts=((S.c.classtestTopics||{})[ctKey(c)]||[]).map(x=>S.T[x]).filter(Boolean);
-  return `<div class="q ctq"><div class="qh"><a href="${H(S.id,'ct')}">${esc(c.test)} · ${esc(c.q)}</a><span>${showTopic&&ts.length?T('topic')+': '+ts.map(t=>`<a href="${H(S.id,'t',t.id)}">${esc(t.short)}</a>`).join(', ')+' · ':''}<span class="mk">${esc(c.marks)} ${T('marks')}</span></span></div><div class="qtext md">${md(c.question)}</div>${ansBlock(c.answer)}</div>`;
+  return `<div class="q ctq"><div class="qh"><a href="${H(S.id,'ct')}">${esc(c.test)} · ${esc(c.q)}</a><span>${showTopic&&ts.length?T('topic')+': '+ts.map(t=>`<a href="${H(S.id,'t',t.id)}">${esc(t.short)}</a>`).join(', ')+' · ':''}<span class="mk">${esc(c.marks)} ${T('marks')}</span></span></div><div class="qtext md">${md(c.question)}</div>${ansBlock((LANG==='bn'&&c.answer_bn)||c.answer)}</div>`;
 }
 
 /* ================= sidebar, top bar, tab bar ================= */

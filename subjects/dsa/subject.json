@@ -29,7 +29,14 @@
       "bn/outline_2.md",
       "bn/outline_extra.md"
     ],
-    "examples_bn": "bn/examples.md"
+    "examples_bn": "bn/examples.md",
+    "answers_bn": [
+      "bn/answers_A.md",
+      "bn/answers_B.md",
+      "bn/answers_C.md",
+      "bn/answers_D.md"
+    ],
+    "classtests_bn": "bn/classtests.md"
   },
   "plan": [
     {

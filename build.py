@@ -57,6 +57,16 @@ def load_subject(folder: Path):
         q, a = body.split("\n???\n", 1)
         a = re.sub(r"\{\{(\w+)\}\}", lambda m: answers.get(m.group(1), m.group(0)), a)
         classtests.append({"test": parts[0], "q": parts[1], "marks": parts[2], "question": q.strip(), "answer": a.strip()})
+    answers_bn = sections(read("answers_bn"))
+    cfg["answers_bn"] = answers_bn
+    bn_ct = {}
+    for head, body in sections(read("classtests_bn")).items():
+        if "\n???\n" in body:
+            bn_ct[head.replace(" ", "")] = body.split("\n???\n", 1)[1].strip()
+    for ct in classtests:
+        key = f"{ct['test']}|{ct['q']}|{ct['marks']}".replace(" ", "")
+        if key in bn_ct:
+            ct["answer_bn"] = re.sub(r"\{\{(\w+)\}\}", lambda m: answers_bn.get(m.group(1)) or answers.get(m.group(1), m.group(0)), bn_ct[key])
     cfg["classtests"] = classtests
 
     vids = read("videos", "videos.json")
