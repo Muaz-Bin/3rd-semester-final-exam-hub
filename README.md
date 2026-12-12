@@ -1,0 +1,26 @@
+# 3rd Semester Final Exam Hub
+
+A one-page study site for final exams: notes, 1-minute summaries (English and বাংলা), worked examples, YouTube videos in a pop-up, mock tests with model answers, and real class-test questions with answers. Works on phones.
+
+**Open it:** visit the GitHub Pages link, or on your own PC double-click `Start-Hub.bat` (needs Python). Opening `index.html` straight from disk works too, but YouTube won't play videos inside it.
+
+## Add a new subject
+
+1. Copy `subjects/_template` to `subjects/<id>` (for example `subjects/math`).
+2. In `subject.json`, set `id` to the same name as the folder, then fill in the name, exam date, colour and teacher's list (`plan`).
+3. Fill in the files:
+
+| File | What goes in it |
+|---|---|
+| `outline.md` | Notes. `# BLOCK n (Day, date): TITLE` then `## 1.1 Topic` sections |
+| `tests.md` | `## MOCK TEST — SET A (focus)` then `**Q1.** …` questions |
+| `answers.md` | `## A1` … a model answer for every question (Set A, Q1) |
+| `examples.md` | `## 1.1` … a worked example for each topic |
+| `summaries.md` | `## 1.1` with `### EN` and `### BN` bullet lists |
+| `classtests.md` | `## Class Test 01 \| Q1 \| 3`, question, `???`, answer |
+| `videos.json` | `[["youtubeId", "title", "12:34"], …]` |
+
+4. Run `python build.py`. This rebuilds `index.html` with every subject.
+5. Commit and push. GitHub Pages updates in about a minute.
+
+Markdown supported: headings, **bold**, *italic*, lists, tables, `> quotes`, `- [ ]` checkboxes, and fenced code blocks (``` … ```) for tree and graph diagrams. `[3]` becomes a "3 marks" badge.

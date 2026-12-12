@@ -1,0 +1,34 @@
+{
+  "id": "newsubject",
+  "order": 2,
+  "name": "New Subject Name",
+  "name_bn": "নতুন বিষয়ের নাম",
+  "short": "NS",
+  "emoji": "📘",
+  "color": "#0e9384",
+  "exam": "2026-12-20",
+  "description": "One line about the subject.",
+  "description_bn": "বিষয় সম্পর্কে এক লাইন।",
+  "playlist": "",
+  "playlistName": "",
+  "files": {
+    "index": "index.md",
+    "outline": ["outline.md"],
+    "tests": ["tests.md"],
+    "answers": "answers.md",
+    "examples": "examples.md",
+    "summaries": "summaries.md",
+    "classtests": "classtests.md",
+    "videos": "videos.json"
+  },
+  "plan": [
+    { "title": "⭐ Teacher's list", "title_bn": "⭐ টিচারের তালিকা", "note": "Study in this order.", "note_bn": "এই ক্রমে পড়ো।", "topics": ["1.1", "1.2"] }
+  ],
+  "topics": {
+    "1.1": { "short": "First Topic", "videos": [], "qs": ["A1"] },
+    "1.2": { "short": "Second Topic", "badge": "5 marks", "videos": [], "qs": ["A2"], "note": "<b>Tip:</b> optional highlighted note." }
+  },
+  "classtestTopics": { "Class Test 01|Q1": ["1.1"] },
+  "extraVideos": [],
+  "keyNotes": []
+}

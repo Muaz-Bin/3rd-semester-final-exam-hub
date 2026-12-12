@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#111827">
+<title>3rd Semester Final Exam Hub</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Ctext x='16' y='22' font-size='16' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3E3%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f4f5f8; --panel:#fff; --ink:#101828; --muted:#475467; --line:#e4e7ec;
+  --side:#111827; --side-ink:#d1d5db; --side-mute:#a3abb9; --accent:#4f46e5; --accent-soft:#eef0ff;
+  --ok:#12b76a; --warn-soft:#fff6e5; --ct:#c11574; --ct-soft:#fdf2fa;
+  --tabbar:64px; --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font:17px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali","Nirmala UI","Hind Siliguri",sans-serif;color:var(--ink);background:var(--bg);-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+.app{display:flex;min-height:100vh}
+
+/* ---------- sidebar ---------- */
+.side{width:300px;flex:none;background:var(--side);color:var(--side-ink);position:sticky;top:0;height:100vh;overflow-y:auto;overscroll-behavior:contain;padding:16px 12px 40px}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 12px;color:#fff;text-decoration:none}
+.brand b{font-size:16px;line-height:1.2}
+.brand small{display:block;color:var(--side-mute);font-size:13px;font-weight:400}
+.logo{width:38px;height:38px;flex:none;border-radius:10px;background:var(--accent);display:grid;place-items:center;font-weight:800;color:#fff;font-size:18px}
+.subj-head{margin:4px 8px 12px;padding:12px;border-radius:12px;background:#1a2232}
+.subj-head .n{color:#fff;font-weight:700;font-size:15px;line-height:1.3}
+.subj-head .d{font-size:13px;color:var(--side-mute);margin-top:2px}
+.bar{height:6px;border-radius:99px;background:#273043;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.search{width:calc(100% - 16px);margin:0 8px 8px;padding:10px 12px;border-radius:9px;border:1px solid #2b3446;background:#1a2232;color:#fff;font:inherit;font-size:16px}
+.search::placeholder{color:var(--side-mute)}
+.grp{margin-top:14px}
+.grp h4{margin:0 8px 4px;font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--side-mute);font-weight:600;line-height:1.4}
+.nav a{display:flex;align-items:center;gap:9px;padding:9px 8px;min-height:40px;border-radius:8px;color:var(--side-ink);text-decoration:none;font-size:15.5px;line-height:1.35}
+.nav a:hover{background:#1c2536}
+.nav a.on{background:var(--accent);color:#fff}
+.nav a .dot{width:18px;height:18px;flex:none;border-radius:50%;border:2px solid #4b5563;display:grid;place-items:center;font-size:10px}
+.nav a.done .dot{background:var(--ok);border-color:var(--ok);color:#fff}
+.nav a.done .dot::after{content:"✓"}
+.nav a .num{width:18px;flex:none;text-align:center;color:var(--side-mute);font-size:13px}
+.nav a .vc{margin-left:auto;font-size:13px;color:var(--side-mute);white-space:nowrap}
+.nav a.on .vc,.nav a.on .num{color:#e0e7ff}
+.nav a.hide{display:none}
+.nav .back{color:var(--side-mute)}
+.backdrop{display:none}
+
+/* ---------- main ---------- */
+.main{flex:1;min-width:0}
+.top{display:none}
+.page{max-width:920px;margin:0 auto;padding:30px 28px 80px}
+.crumb{font-size:14px;color:var(--muted);margin-bottom:4px}
+.crumb a{text-decoration:none}
+.page h1{font-size:30px;line-height:1.2;margin:0 0 14px}
+.badge{display:inline-block;vertical-align:middle;font-size:13px;font-weight:700;background:#fef0c7;color:#93370d;padding:2px 9px;border-radius:99px;margin-left:6px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 14px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:14.5px;line-height:1.3;cursor:pointer;text-decoration:none;text-align:left}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.vid{background:#ff0033;border-color:#ff0033;color:#fff}
+.btn.vid:hover{background:#d9002b;color:#fff}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.ghost{color:var(--muted);cursor:default}
+.btn.ghost:hover{border-color:var(--line);color:var(--muted)}
+.btn small{opacity:.85}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 26px;margin-bottom:18px}
+.md{overflow-wrap:break-word}
+.md h1{display:none}
+.md h2{font-size:22px;margin:24px 0 10px}
+.md h3{font-size:18px;margin:26px 0 10px;padding:8px 12px;border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 8px 8px 0}
+.md h3:first-child{margin-top:0}
+.md h4{font-size:16px;margin:18px 0 6px}
+.md p{margin:8px 0}
+.md ul,.md ol{padding-left:24px;margin:6px 0}
+.md li{margin:4px 0}
+.md hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+.md code{background:#f2f4f7;padding:1px 5px;border-radius:5px;font-size:.9em}
+.md pre{background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow-x:auto;font:13.5px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;margin:10px 0;-webkit-overflow-scrolling:touch}
+.md pre code{background:none;padding:0;font-size:inherit;color:inherit}
+.md blockquote{margin:12px 0;padding:8px 16px;border-left:4px solid var(--line);color:var(--muted);background:#fafbfc}
+.tw{overflow-x:auto;margin:10px 0;-webkit-overflow-scrolling:touch;border-radius:8px}
+.md table{border-collapse:collapse;width:100%;font-size:15px}
+.md th,.md td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+.md th{background:#f2f4f7;color:#101828}
+.md strong{color:#0b1220}
+.md p.practice{margin-top:16px;font-weight:600;color:#7a2e0e}
+.md p.practice + ol,.md p.practice + ul{background:var(--warn-soft);border:1px solid #fedf89;border-radius:10px;padding:10px 14px 10px 36px}
+.md li.task{list-style:none;margin-left:-20px}
+.md li.task input{transform:scale(1.25);margin-right:8px;accent-color:var(--ok)}
+.ct{display:inline-block;background:var(--ct-soft);color:var(--ct);border:1px solid #fcceee;font-size:13px;font-weight:600;padding:0 8px;border-radius:99px;white-space:nowrap}
+.mk{display:inline-block;background:#eaecf0;color:#344054;font-size:13px;font-weight:600;padding:0 7px;border-radius:99px;white-space:nowrap}
+
+.note{background:var(--warn-soft);border:1px solid #fedf89;border-radius:12px;padding:14px 18px;margin:0 0 18px;font-size:15px}
+.note b:first-child{color:#b54708}
+.note.info{background:var(--accent-soft);border-color:#c7d2fe}
+.note.info b:first-child{color:var(--accent)}
+.note ul{margin:8px 0 0;padding-left:20px}
+
+h2.sec{font-size:20px;margin:30px 0 12px}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:12px}
+.q .qh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;font-size:13.5px;color:var(--muted);margin-bottom:6px}
+.q .qh a{text-decoration:none}
+.q p{margin:4px 0}
+.q:target{outline:3px solid var(--accent)}
+details.ans{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+details.ans summary{cursor:pointer;font-weight:600;color:#05603a;font-size:15px;list-style:none;display:inline-flex;align-items:center;gap:6px;padding:9px 14px;min-height:42px;border:1px solid #abefc6;background:#ecfdf3;border-radius:9px;user-select:none}
+details.ans summary::-webkit-details-marker{display:none}
+details.ans[open] summary{background:var(--ok);color:#fff;border-color:var(--ok)}
+details.ans .md{margin-top:10px}
+.ex{border-color:#abefc6}
+.ex > h2{margin:0 0 10px;font-size:20px;color:#067647}
+.ctq .qtext{font-weight:500}
+
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:30px}
+.pn a{flex:1;max-width:49%}
+.pn a.next{justify-content:flex-end;text-align:right;margin-left:auto}
+.pn small{display:block;color:var(--muted);font-size:13px}
+
+/* home pages */
+.hero{background:linear-gradient(135deg,var(--accent),#7c3aed);color:#fff;border-radius:18px;padding:26px 28px;margin-bottom:20px}
+.hero h1{margin:0 0 6px;font-size:30px}
+.hero p{margin:0;opacity:.93}
+.hero .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.hero .btn{background:#fff;border-color:#fff;color:#3730a3;font-weight:600}
+.hero .btn.alt{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.35);color:#fff}
+.pill{display:inline-block;background:rgba(255,255,255,.18);padding:3px 10px;border-radius:99px;font-size:13px;margin-bottom:10px}
+.subjects{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.scard{display:block;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;text-decoration:none;color:var(--ink);border-top:5px solid var(--c,var(--accent))}
+.scard:hover{box-shadow:0 8px 24px rgba(0,0,0,.07)}
+.scard .e{font-size:28px}
+.scard h3{margin:6px 0 2px;font-size:18px}
+.scard p{margin:0 0 10px;color:var(--muted);font-size:14px}
+.scard .meta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.scard .bar{background:#eef0f4}
+.scard.soon{opacity:.6;border-style:dashed;border-top-style:solid;border-top-color:#d0d5dd}
+.plan{margin-bottom:20px}
+.plan .ph{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 0 4px}
+.plan h2{font-size:19px;margin:0}
+.plan > p{margin:0 0 10px;color:var(--muted);font-size:14px}
+.tlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.tl{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:56px;text-decoration:none;color:var(--ink);font-size:15px;line-height:1.3}
+.tl:hover{border-color:var(--accent)}
+.tl .n{width:28px;height:28px;flex:none;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+.tl.done .n{background:var(--ok);color:#fff}
+.tl.done .t{color:var(--muted);text-decoration:line-through}
+.tl .s{margin-left:auto;font-size:13px;color:var(--muted);white-space:nowrap;text-align:right}
+.quick{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:22px}
+.quick a{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.quick a:hover{border-color:var(--accent)}
+.quick a b{display:block}
+.quick a span{font-size:13px;color:var(--muted)}
+details.card summary{cursor:pointer;font-weight:600;min-height:28px}
+
+/* videos */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.vcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;text-align:left;padding:0;font:inherit;color:inherit}
+.vcard:hover{border-color:#ff0033;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.thumb{position:relative;aspect-ratio:16/9;background:#000 center/cover no-repeat}
+.thumb::after{content:"▶";position:absolute;inset:0;margin:auto;width:52px;height:36px;border-radius:9px;background:rgba(255,0,51,.92);color:#fff;display:grid;place-items:center;font-size:16px}
+.thumb .len{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.8);color:#fff;font-size:12px;padding:0 5px;border-radius:4px}
+.vcard .vt{padding:10px 12px 4px;font-size:14px;font-weight:600;line-height:1.35}
+.vcard .tags{padding:0 12px 12px;display:flex;flex-wrap:wrap;gap:4px}
+.tag{font-size:13px;background:var(--accent-soft);color:var(--accent);padding:1px 7px;border-radius:99px}
+.tag.x{background:#f2f4f7;color:var(--muted)}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(10,12,20,.86);display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.mbox{width:min(1100px,100%);max-height:100%;overflow-y:auto;background:#0b0d12;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.mhead{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 14px;color:#fff}
+.mhead .mt{flex:1;min-width:0;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mhead a{color:#c7d2fe;font-size:13px;white-space:nowrap}
+.mhead button{flex:none;background:#222634;border:0;color:#fff;border-radius:10px;width:42px;height:42px;font-size:18px;cursor:pointer}
+.mhead button:hover{background:#ff0033}
+.frame{position:relative;aspect-ratio:16/9;background:#000}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.local{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#e5e7eb;padding:20px;gap:4px;font-size:14px}
+.local[hidden]{display:none}
+.local code{background:#222634;padding:1px 6px;border-radius:5px}
+.mfoot{display:flex;gap:8px;padding:10px 12px;flex-wrap:wrap}
+.mfoot:empty{display:none}
+.mfoot button{background:#1c2130;border:1px solid #2c3346;color:#d1d5db;border-radius:8px;padding:8px 12px;min-height:40px;font:inherit;font-size:13px;cursor:pointer}
+.mfoot button.on{background:#ff0033;border-color:#ff0033;color:#fff}
+
+/* bottom tab bar (phones) */
+.tabbar{display:none}
+.empty{color:var(--muted);font-size:15px}
+html[lang=bn] body{line-height:1.85}
+.sum{background:#f0f9ff;border:1px solid #b9e6fe;border-radius:14px;padding:16px 20px;margin-bottom:18px}
+.sum h2{margin:0 0 6px;font-size:18px;color:#065986}
+.sum ul{margin:0;padding-left:22px}
+.sum li{margin:5px 0}
+.langsw{display:inline-flex;background:#1a2232;border:1px solid #2b3446;border-radius:10px;padding:3px;gap:2px}
+.langsw button{background:none;border:0;color:#cbd5e1;font:inherit;font-size:14px;font-weight:600;padding:6px 12px;min-height:36px;border-radius:8px;cursor:pointer}
+.langsw button.on{background:#fff;color:#111827}
+.side .langsw{margin:0 8px 12px}
+
+/* ---------- tablet & phone ---------- */
+@media (max-width:900px){
+  .side{position:fixed;z-index:50;left:0;top:0;bottom:0;height:auto;width:min(86vw,320px);transform:translateX(-102%);transition:transform .22s ease;padding-bottom:calc(30px + var(--safe-b))}
+  .side.open{transform:none;box-shadow:0 0 40px rgba(0,0,0,.45)}
+  .backdrop{display:block;position:fixed;inset:0;z-index:45;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .2s}
+  .backdrop.open{opacity:1;pointer-events:auto}
+  .top{display:flex;position:sticky;top:0;z-index:30;background:var(--side);color:#fff;padding:8px 10px;align-items:center;gap:8px;min-height:54px}
+  .top button{background:none;border:0;color:#fff;font-size:22px;width:44px;height:44px;border-radius:10px;cursor:pointer;flex:none}
+  .top .tt{flex:1;min-width:0;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .top .langsw{flex:none}
+  .top .langsw button{padding:5px 9px;font-size:13px;min-height:34px}
+  .top a{color:#c7d2fe;font-size:13px;text-decoration:none;white-space:nowrap;padding:8px}
+  .page{padding:18px 14px calc(var(--tabbar) + 30px + var(--safe-b))}
+  .page h1{font-size:23px}
+  .hero{padding:20px 18px;border-radius:16px}
+  .hero h1{font-size:23px}
+  .hero .row .btn{flex:1 1 100%}
+  .card{padding:16px 14px;border-radius:12px}
+  .q{padding:12px 12px}
+  .md h3{font-size:16.5px}
+  .md table{font-size:14px}
+  .md th,.md td{padding:7px 8px}
+  .md pre{font-size:12.5px;padding:12px;margin-left:-2px;margin-right:-2px}
+  .md ul,.md ol{padding-left:20px}
+  .actions .btn{flex:1 1 100%}
+  .pn{flex-direction:column}
+  .pn a{max-width:none}
+  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);padding-bottom:var(--safe-b);box-shadow:0 -4px 16px rgba(0,0,0,.06)}
+  .tabbar a,.tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;height:var(--tabbar);background:none;border:0;font:inherit;font-size:12.5px;color:var(--muted);text-decoration:none;cursor:pointer}
+  .tabbar .i{font-size:20px;line-height:1}
+  .tabbar .on{color:var(--accent);font-weight:700}
+  .modal{padding:0;align-items:center}
+  .mbox{border-radius:0;width:100%}
+  .vgrid{grid-template-columns:1fr 1fr;gap:10px}
+  .vcard .vt{font-size:13px;padding:8px 10px 2px}
+  .vcard .tags{padding:0 10px 10px}
+}
+@media (max-width:420px){
+  body{font-size:16.5px}
+  .vgrid{grid-template-columns:1fr}
+  .tlist,.subjects,.quick{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side"></aside>
+  <div class="backdrop" id="backdrop"></div>
+  <main class="main">
+    <div class="top"><button id="menuBtn" aria-label="Open menu">☰</button><span class="tt" id="topTitle"></span><span class="langsw" id="topLang"></span><a id="topHome" href="#/">All subjects</a></div>
+    <div class="page" id="page"></div>
+  </main>
+</div>
+<nav class="tabbar" id="tabbar"></nav>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="mbox">
+    <div class="mhead"><span class="mt" id="mTitle"></span><a id="mYT" href="#" target="_blank" rel="noopener">YouTube ↗</a><button id="mClose" aria-label="Close">✕</button></div>
+    <div class="frame"><div id="mLocal" class="local" hidden><p><b>YouTube does not play videos inside pages opened straight from a file.</b></p><p>Use the website link or <code>Start-Hub.bat</code>, and videos will play here.</p><a id="mLocalYT" class="btn vid" target="_blank" rel="noopener" href="#">▶ Watch on YouTube ↗</a></div><iframe id="mFrame" title="YouTube video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    <div class="mfoot" id="mList"></div>
+  </div>
+</div>
+
+<script>
+const DATA = /*__DATA__*/;
+const $ = s => document.querySelector(s);
+
+/* ================= tiny markdown renderer ================= */
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const slug = s => s.toLowerCase().replace(/<[^>]+>/g,'').replace(/[^\w]+/g,'-').replace(/^-|-$/g,'');
+function inline(s){
+  s = esc(s);
+  s = s.replace(/`([^`]+)`/g,'<code>$1</code>');
+  s = s.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+  s = s.replace(/(^|[^*\w])\*(?!\s)(.+?)\*(?!\w)/g,'$1<em>$2</em>');
+  s = s.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+  s = s.replace(/<strong>\[(CT[^\]]*)\]<\/strong>/g,'<span class="ct">$1</span>');
+  s = s.replace(/\[(\d)\]/g,'<span class="mk">$1 '+T('marks')+'</span>');
+  return s;
+}
+const BLOCK = /^(\s*```|#{1,6}\s|\s*>|\s*\||\s*([-*+]|\d+\.)\s+|\s*(-{3,}|\*{3,})\s*$)/;
+function md(src){
+  const L = String(src||'').replace(/\r/g,'').split('\n'); const out=[]; let i=0, m;
+  while(i<L.length){
+    const l=L[i];
+    if(!l.trim()){i++;continue}
+    if(/^\s*```/.test(l)){const b=[];i++;while(i<L.length&&!/^\s*```/.test(L[i])){b.push(L[i]);i++}i++;out.push('<pre><code>'+esc(b.join('\n'))+'</code></pre>');continue}
+    if((m=l.match(/^(#{1,6})\s+(.*)$/))){const n=m[1].length;out.push(`<h${n} id="${slug(m[2])}">${inline(m[2])}</h${n}>`);i++;continue}
+    if(/^\s*(-{3,}|\*{3,})\s*$/.test(l)){out.push('<hr>');i++;continue}
+    if(/^\s*>/.test(l)){const b=[];while(i<L.length&&/^\s*>/.test(L[i])){b.push(L[i].replace(/^\s*>\s?/,''));i++}out.push('<blockquote>'+md(b.join('\n'))+'</blockquote>');continue}
+    if(/^\s*\|/.test(l)){const r=[];while(i<L.length&&/^\s*\|/.test(L[i])){r.push(L[i]);i++}out.push(table(r));continue}
+    if(/^\s*([-*+]|\d+\.)\s+/.test(l)){const it=[];while(i<L.length&&(/^\s*([-*+]|\d+\.)\s+/.test(L[i])||(/^\s{2,}\S/.test(L[i])&&it.length))){it.push(L[i]);i++}out.push(list(it));continue}
+    const p=[l]; i++;
+    while(i<L.length&&L[i].trim()&&!BLOCK.test(L[i])){p.push(L[i]);i++}
+    out.push(`<p${/^\s*📝/.test(p[0])?' class="practice"':''}>`+p.map(inline).join('<br>')+'</p>');
+  }
+  return out.join('\n');
+}
+function table(rows){
+  const cells=r=>r.trim().replace(/^\|/,'').replace(/\|$/,'').split(/(?<!\\)\|/).map(c=>c.trim().replace(/\\\|/g,'|'));
+  const sep = rows[1] && /^[\s|:-]+$/.test(rows[1]);
+  let h='<div class="tw"><table><thead><tr>'+cells(rows[0]).map(c=>'<th>'+inline(c)+'</th>').join('')+'</tr></thead><tbody>';
+  for(const r of rows.slice(sep?2:1)) h+='<tr>'+cells(r).map(c=>'<td>'+inline(c)+'</td>').join('')+'</tr>';
+  return h+'</tbody></table></div>';
+}
+function list(lines){
+  const items=[];
+  for(const ln of lines){
+    const m=ln.match(/^(\s*)([-*+]|\d+\.)\s+(.*)$/);
+    if(m) items.push({ind:m[1].length, ord:/\d/.test(m[2]), start:parseInt(m[2])||1, text:m[3]});
+    else if(items.length) items[items.length-1].text+=' '+ln.trim();
+  }
+  let pos=0;
+  function build(ind){
+    const f=items[pos]; let h=f.ord?`<ol${f.start>1?` start="${f.start}"`:''}>`:'<ul>';
+    while(pos<items.length && items[pos].ind>=ind){
+      const it=items[pos];
+      if(it.ind>ind){h+=build(it.ind);continue}
+      pos++;
+      let t=it.text, cb='';
+      const c=t.match(/^\[( |x)\]\s+(.*)$/i);
+      if(c){cb=`<input type="checkbox" class="cb"${c[1]!==' '?' checked':''}> `;t=c[2]}
+      h+='<li'+(c?' class="task"':'')+'>'+cb+inline(t);
+      if(pos<items.length && items[pos].ind>ind) h+=build(items[pos].ind);
+      h+='</li>';
+    }
+    return h+(f.ord?'</ol>':'</ul>');
+  }
+  let h=''; while(pos<items.length) h+=build(items[pos].ind); return h;
+}
+
+/* ================= storage ================= */
+const store={get(k,d){try{const v=localStorage.getItem('hub:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('hub:'+k,JSON.stringify(v))}catch(e){}}};
+
+/* ================= language ================= */
+let LANG=store.get('lang','en');
+const I18N={
+ en:{subjects:'Subjects',topicsDone:'{0} of {1} topics done',exam:'Exam',search:'Search topics…',subjectHome:'Subject home',videoLib:'Video library',allSubjects:'All subjects',mockTests:'Mock tests',answerKey:'Answer key + corrections',classTests:'Class tests',ctQA:'Class test questions + answers',revision:'Revision',checklist:'Final-check checklist',home:'Home',topics:'Topics',tests:'Tests',videos:'Videos',start:'Start',cont:'Continue',takeMock:'Take a mock test',allVideos:'All videos',markDone:'Mark as complete',completed:'✓ Completed',showAns:'💡 Show answer',toggleAll:'💡 Show / hide all answers',prev:'← Previous',next:'Next →',example:'🧪 Worked example',fromCT:'🎓 From your class tests',fromMock:'📝 From the mock papers',noVideo:'No video for this topic in the playlist',searchYT:'🔎 Search YouTube ↗',summary:'⚡ 1-minute summary',howTo:'<b>How to use it:</b> answer on paper first, then press <b>Show answer</b>. The topic link on each question opens the notes and video.',ctNote:'<b>Questions typed from photos of the papers.</b> Try each one on paper first, then open the answer.',ctTitle:'🎓 Class test questions & answers',keyTitle:'✅ Answer-key checkpoints',corrections:'Corrections and notes (checked by hand):',tapVideo:'Tap any video to watch it here. The tags show which topic each video covers.',vidsForTopics:'Videos for your topics',extraVids:'Extra videos',extra:'Extra',qsWithAns:'{0} questions with answers',ctCard:'{0} real questions with full answers',keyCard:'Self-marking checkpoints and corrections',checkCard:'Use it the evening before the exam',origPlan:'📚 Original study plan (index file)',noVid:'no video',daysToGo:'{0} days to go',tomorrow:'tomorrow',today:'today. Good luck!',finished:'finished',ofN:'{0} of {1}',marks:'marks',topic:'Topic',set:'Set',mockTest:'Mock test',selfMark:'Self-marking',realQs:'Real questions from your class tests',backPlan:'Back to the study plan',nMock:'{0} mock tests',nTopics:'{0}/{1} topics',soon:'Coming soon',nSubjects:'{0} subjects',finalExam:'Final exam',mockSet:'Mock Set {0}',classTestsCard:'🎓 Class tests',answerKeyCard:'✅ Answer key',checklistCard:'🏁 Final checklist',videoLibTitle:'▶️ Video library'},
+ bn:{subjects:'বিষয়সমূহ',topicsDone:'{1}টার মধ্যে {0}টা টপিক শেষ',exam:'পরীক্ষা',search:'টপিক খুঁজুন…',subjectHome:'বিষয়ের হোম',videoLib:'ভিডিও লাইব্রেরি',allSubjects:'সব বিষয়',mockTests:'মক টেস্ট',answerKey:'উত্তর ও সংশোধনী',classTests:'ক্লাস টেস্ট',ctQA:'ক্লাস টেস্টের প্রশ্ন ও উত্তর',revision:'রিভিশন',checklist:'ফাইনাল চেকলিস্ট',home:'হোম',topics:'টপিক',tests:'টেস্ট',videos:'ভিডিও',start:'শুরু করো',cont:'চালিয়ে যাও',takeMock:'মক টেস্ট দাও',allVideos:'সব ভিডিও',markDone:'শেষ হয়েছে চিহ্ন দাও',completed:'✓ শেষ হয়েছে',showAns:'💡 উত্তর দেখো',toggleAll:'💡 সব উত্তর দেখাও / লুকাও',prev:'← আগের',next:'পরের →',example:'🧪 উদাহরণসহ সমাধান',fromCT:'🎓 তোমাদের ক্লাস টেস্ট থেকে',fromMock:'📝 মক টেস্ট থেকে',noVideo:'এই টপিকের ভিডিও প্লেলিস্টে নেই',searchYT:'🔎 YouTube-এ খুঁজুন ↗',summary:'⚡ ১ মিনিটে সারসংক্ষেপ',howTo:'<b>কীভাবে ব্যবহার করবে:</b> আগে খাতায় উত্তর লেখো, তারপর <b>উত্তর দেখো</b> চাপো। প্রতিটি প্রশ্নের টপিক লিংকে নোট আর ভিডিও আছে।',ctNote:'<b>প্রশ্নগুলো প্রশ্নপত্রের ছবি থেকে টাইপ করা।</b> আগে নিজে খাতায় চেষ্টা করো, তারপর উত্তর দেখো।',ctTitle:'🎓 ক্লাস টেস্টের প্রশ্ন ও উত্তর',keyTitle:'✅ উত্তর মিলিয়ে দেখো',corrections:'সংশোধনী ও নোট (হাতে যাচাই করা):',tapVideo:'যেকোনো ভিডিওতে চাপ দিলে এখানেই চলবে। ট্যাগ দেখে বুঝবে কোন টপিকের ভিডিও।',vidsForTopics:'টপিকের ভিডিও',extraVids:'অতিরিক্ত ভিডিও',extra:'অতিরিক্ত',qsWithAns:'{0}টা প্রশ্ন, উত্তরসহ',ctCard:'{0}টা আসল প্রশ্ন, পূর্ণ উত্তরসহ',keyCard:'নিজে নম্বর মিলাও, সংশোধনীসহ',checkCard:'পরীক্ষার আগের সন্ধ্যায় ব্যবহার করো',origPlan:'📚 মূল স্টাডি প্ল্যান',noVid:'ভিডিও নেই',daysToGo:'আর {0} দিন বাকি',tomorrow:'আগামীকাল',today:'আজ। শুভকামনা!',finished:'শেষ',ofN:'{1}-এর মধ্যে {0}',marks:'নম্বর',topic:'টপিক',set:'সেট',mockTest:'মক টেস্ট',selfMark:'নিজে যাচাই',realQs:'তোমাদের ক্লাস টেস্টের আসল প্রশ্ন',backPlan:'স্টাডি প্ল্যানে ফেরো',nMock:'{0}টা মক টেস্ট',nTopics:'{0}/{1} টপিক',soon:'শীঘ্রই আসছে',nSubjects:'{0}টা বিষয়',finalExam:'ফাইনাল পরীক্ষা',mockSet:'মক সেট {0}',classTestsCard:'🎓 ক্লাস টেস্ট',answerKeyCard:'✅ উত্তর',checklistCard:'🏁 ফাইনাল চেকলিস্ট',videoLibTitle:'▶️ ভিডিও লাইব্রেরি'}
+};
+const T=(k,...a)=>{let s=(I18N[LANG]||{})[k]||I18N.en[k]||k; a.forEach((v,i)=>{s=s.split('{'+i+'}').join(v)}); return s};
+const L=(o,k)=>(o&&((LANG==='bn'&&o[k+'_bn'])||o[k]))||'';
+const langSw=()=>`<button data-lang="en" class="${LANG==='en'?'on':''}">EN</button><button data-lang="bn" class="${LANG==='bn'?'on':''}">বাংলা</button>`;
+/* ================= subject loader (parses each subject once) ================= */
+const cache={};
+function subject(id){
+  if(cache[id]) return cache[id];
+  const c=DATA.subjects.find(s=>s.id===id); if(!c) return null;
+  const S={c, id, T:{}, DAYS:[], CHECK:'', SETS:{}, Q:{}, KEY:'', VID:{}, Q2T:{}, V2T:{}};
+  // outline → topics
+  let day=null, cur=null, inCheck=false; const check=[];
+  const flush=()=>{ if(cur){ cur.body=cur.lines.join('\n').replace(/(\n\s*-{3,}\s*)+\s*$/,''); delete cur.lines; } };
+  for(const l of (c.outline||'').replace(/\r/g,'').split('\n')){
+    let m;
+    if((m=l.match(/^# BLOCK (\d+) \(([^,]+), ([^)]+)\):\s*(.*)$/))){flush();cur=null;inCheck=false;day={label:m[2],date:m[3],title:m[4].trim(),topics:[]};S.DAYS.push(day);continue}
+    if((m=l.match(/^## (?!#)(.*)$/))){
+      flush(); cur=null;
+      if(/Final-Check/i.test(m[1])){inCheck=true;continue}
+      inCheck=false;
+      const t=m[1].trim(), tid=(t.match(/^(\d+(?:\.\d+)?)\s/)||[,t])[1];
+      const meta=(c.topics||{})[tid]||{};
+      cur={id:tid, title:t.replace(/^\d+(?:\.\d+)?\s*/,'').replace(/\s*(—\s*your items?.*|\(your items?[^)]*\))\s*$/i,''), day, lines:[], ...meta, videos:meta.videos||[], qs:meta.qs||[]};
+      if(!cur.short) cur.short=cur.title.split(/\s+[—(]/)[0];
+      if(day) day.topics.push(cur); S.T[tid]=cur; continue;
+    }
+    if(inCheck) check.push(l); else if(cur) cur.lines.push(l);
+  }
+  flush(); S.CHECK=check.join('\n');
+  // study plan → ordered groups
+  const all=Object.values(S.T);
+  if(c.plan&&c.plan.length){
+    S.GROUPS=c.plan.map(g=>({title:g.title,title_bn:g.title_bn,note:g.note||'',note_bn:g.note_bn,topics:g.topics.map(x=>S.T[x]).filter(Boolean)}));
+    const used=new Set(S.GROUPS.flatMap(g=>g.topics.map(t=>t.id)));
+    const rest=all.filter(t=>!used.has(t.id)); if(rest.length) S.GROUPS.push({title:'Other topics',note:'',topics:rest});
+  } else S.GROUPS=S.DAYS.map(d=>({title:`${d.label} · ${d.date}`,note:d.title,topics:d.topics}));
+  S.ORDER=S.GROUPS.flatMap(g=>g.topics);
+  S.ORDER.forEach((t,i)=>{t.n=i+1; t.group=S.GROUPS.find(g=>g.topics.includes(t))});
+  // mock tests
+  for(const p of (c.test||'').replace(/\r/g,'').split(/\n(?=## )/)){
+    const m=p.match(/^## MOCK TEST — SET ([A-Z0-9]+)\s*(?:\(([^)]*)\))?/);
+    if(m){
+      const sid=m[1], set={id:sid, focus:(m[2]||'').replace(/ focus$/,''), intro:'', qs:[], total:''};
+      const chunks=p.split('\n').slice(1).join('\n').replace(/\n-{3,}\s*$/,'').split(/\n(?=\*\*Q\d+\.\*\*)/);
+      set.intro=chunks[0].trim().startsWith('**Q')?'':chunks.shift();
+      for(let ch of chunks){
+        const n=ch.trim().match(/^\*\*Q(\d+)\.\*\*/); if(!n) continue;
+        const tot=ch.match(/\n\*\*Total[^\n]*/); if(tot){set.total=tot[0].replace(/\*/g,'').trim(); ch=ch.replace(tot[0],'')}
+        const q={id:sid+n[1], set:sid, n:+n[1], body:ch.trim().replace(/^\*\*Q\d+\.\*\*\s*/,'')};
+        set.qs.push(q); S.Q[q.id]=q;
+      }
+      S.SETS[sid]=set;
+    } else if(/^## ✅/.test(p)) S.KEY=p.split('\n').slice(1).join('\n');
+  }
+  all.forEach(t=>t.qs.forEach(q=>(S.Q2T[q]=S.Q2T[q]||[]).push(t)));
+  (c.videos||[]).forEach(([vid,title,len],i)=>S.VID[vid]={id:vid,title,len:len||'',n:i+1});
+  all.forEach(t=>t.videos.forEach(v=>(S.V2T[v]=S.V2T[v]||[]).push(t)));
+  S.CT=c.classtests||[];
+  return cache[id]=S;
+}
+const doneOf=sid=>store.get(sid+':done',{});
+function progress(S){const d=doneOf(S.id);const n=S.ORDER.filter(t=>d[t.id]).length;return {n,total:S.ORDER.length,pct:S.ORDER.length?100*n/S.ORDER.length:0}}
+function examInfo(c){
+  if(!c.exam) return '';
+  const [y,mo,d]=c.exam.split('-').map(Number), E=new Date(y,mo-1,d);
+  const days=Math.round((E-new Date(new Date().toDateString()))/864e5);
+  const when=days>1?T('daysToGo',days):days===1?T('tomorrow'):days===0?T('today'):T('finished');
+  return `${E.toDateString()} · ${when}`;
+}
+
+/* ================= helpers ================= */
+const H=(sid,...p)=>'#/'+[sid,...p].join('/');
+const shortTitle=t=>t.replace(/\s*\|\s*DSA by.*$/,'').replace(/\s*-\s*Greedy Method$/,'').replace(/ by Dr\..*$/,'').replace(/^L-\d+\.\d+:\s*/,'').replace(/ with Examples in Hindi \| Algorithm/,'').replace(/\s*-\s*Recursion and Dynamic Programming$/,'').slice(0,60);
+const ansBlock=a=>a?`<details class="ans"><summary>${T('showAns')}</summary><div class="md">${md(a)}</div></details>`:'';
+const toggleAll=()=>`<button class="btn" data-toggle-ans>${T('toggleAll')}</button>`;
+function videoBtns(S,t){
+  const ids=t.videos.filter(v=>S.VID[v]);
+  return ids.map((v,i)=>`<button class="btn vid" data-play="${v}" data-list="${ids.join(',')}">▶ ${ids.length>1?(t.videoLabel||'Video')+' '+(i+1)+': ':''}${esc(shortTitle(S.VID[v].title))} <small>(${S.VID[v].len})</small></button>`).join('');
+}
+function qCard(S,q,showTopic=true){
+  const ts=S.Q2T[q.id]||[];
+  return `<div class="q" id="q-${q.id}"><div class="qh"><a href="${H(S.id,'test',q.set)}">${T('set')} ${q.set} · Q${q.n}</a>${showTopic&&ts.length?`<span>${T('topic')}: ${ts.map(t=>`<a href="${H(S.id,'t',t.id)}">${esc(t.short)}</a>`).join(', ')}</span>`:''}</div><div class="md">${md(q.body)}</div>${ansBlock(S.c.answers&&S.c.answers[q.id])}</div>`;
+}
+const ctKey=c=>c.test+'|'+c.q;
+function ctCard(S,c,showTopic=true){
+  const ts=((S.c.classtestTopics||{})[ctKey(c)]||[]).map(x=>S.T[x]).filter(Boolean);
+  return `<div class="q ctq"><div class="qh"><a href="${H(S.id,'ct')}">${esc(c.test)} · ${esc(c.q)}</a><span>${showTopic&&ts.length?T('topic')+': '+ts.map(t=>`<a href="${H(S.id,'t',t.id)}">${esc(t.short)}</a>`).join(', ')+' · ':''}<span class="mk">${esc(c.marks)} ${T('marks')}</span></span></div><div class="qtext md">${md(c.question)}</div>${ansBlock(c.answer)}</div>`;
+}
+
+/* ================= sidebar, top bar, tab bar ================= */
+let CUR=null;
+function renderChrome(S){
+  const h=location.hash||'#/';
+  const a=(href,label,cls='')=>`<a href="${href}" class="${cls}${h===href?' on':''}" data-s="${esc(label.replace(/<[^>]+>|&nbsp;/g,' ').toLowerCase())}">${label}</a>`;
+  let html=`<a class="brand" href="#/"><span class="logo">3</span><b>${esc(L(DATA.site,'title'))}<small>${esc(L(DATA.site,'subtitle'))}</small></b></a><div class="langsw">${langSw()}</div>`;
+  if(!S){
+    html+=`<nav class="nav"><div class="grp"><h4>${T('subjects')}</h4>`;
+    for(const c of DATA.subjects){const s=subject(c.id),p=progress(s);html+=`<a href="${H(c.id)}"><span class="num">${c.emoji||'📘'}</span>${esc(L(c,'name'))}<span class="vc">${p.n}/${p.total}</span></a>`}
+    html+='</div></nav>';
+  } else {
+    const c=S.c, p=progress(S), d=doneOf(S.id);
+    html+=`<div class="subj-head"><div class="n">${c.emoji||'📘'} ${esc(L(c,'name'))}</div><div class="d">${T('topicsDone',p.n,p.total)}${c.exam?' · '+T('exam')+' '+esc(examInfo(c).split(' · ')[0]):''}</div><div class="bar"><i style="width:${p.pct}%"></i></div></div>`;
+    html+=`<input class="search" id="search" type="search" placeholder="${T('search')}" aria-label="${T('search')}"><nav class="nav" id="nav">`;
+    html+='<div class="grp">'+a(H(S.id),'🏠&nbsp; '+T('subjectHome'))+(Object.keys(S.VID).length?a(H(S.id,'videos'),'▶️&nbsp; '+T('videoLib')):'')+a('#/','⬅&nbsp; '+T('allSubjects'),'back ')+'</div>';
+    for(const g of S.GROUPS){
+      html+=`<div class="grp"><h4>${esc(L(g,'title'))}</h4>`;
+      for(const t of g.topics){
+        const href=H(S.id,'t',t.id), search=(t.short+' '+t.title+' '+t.body).toLowerCase();
+        html+=`<a href="${href}" class="${d[t.id]?'done':''}${h===href?' on':''}" data-s="${esc(search)}"><span class="dot"></span>${t.n}. ${esc(t.short)}${t.badge?' ⭐':''}<span class="vc">${t.videos.length?'▶'+t.videos.length:''}</span></a>`;
+      }
+      html+='</div>';
+    }
+    if(Object.keys(S.SETS).length){
+      html+=`<div class="grp"><h4>${T('mockTests')}</h4>`;
+      for(const sid in S.SETS) html+=a(H(S.id,'test',sid),'📝&nbsp; '+T('set')+' '+sid+(S.SETS[sid].focus?': '+esc(S.SETS[sid].focus):''));
+      if(S.KEY||(c.keyNotes||[]).length) html+=a(H(S.id,'key'),'✅&nbsp; '+T('answerKey'));
+      html+='</div>';
+    }
+    if(S.CT.length) html+=`<div class="grp"><h4>${T('classTests')}</h4>`+a(H(S.id,'ct'),'🎓&nbsp; '+T('ctQA'))+'</div>';
+    if(S.CHECK.trim()) html+=`<div class="grp"><h4>${T('revision')}</h4>`+a(H(S.id,'checklist'),'🏁&nbsp; '+T('checklist'))+'</div>';
+    html+='</nav>';
+  }
+  $('#side').innerHTML=html;
+  const se=$('#search'); if(se) se.addEventListener('input',filterNav);
+  // top bar + tabs
+  $('#topTitle').textContent=S?`${S.c.emoji||''} ${S.c.short||L(S.c,'name')}`:L(DATA.site,'title');
+  $('#topHome').style.display=S?'':'none'; $('#topHome').textContent=T('allSubjects'); $('#topLang').innerHTML=langSw();
+  const tab=(href,i,label,extra='')=>`<a href="${href}" class="${h===href||(extra&&h.startsWith(extra))?'on':''}"><span class="i">${i}</span>${label}</a>`;
+  let tb='';
+  if(S){
+    const first=Object.keys(S.SETS)[0];
+    tb+=tab(H(S.id),'🏠',T('home'));
+    tb+=`<button id="tabTopics"><span class="i">📚</span>${T('topics')}</button>`;
+    if(first) tb+=tab(H(S.id,'test',first),'📝',T('tests'),H(S.id,'test'));
+    if(S.CT.length) tb+=tab(H(S.id,'ct'),'🎓',T('classTests'));
+    if(Object.keys(S.VID).length) tb+=tab(H(S.id,'videos'),'▶️',T('videos'));
+  } else tb+=tab('#/','🏫',T('subjects'));
+  $('#tabbar').innerHTML=tb;
+  const tt=$('#tabTopics'); if(tt) tt.onclick=openSide;
+}
+function filterNav(){
+  const q=($('#search')||{value:''}).value.trim().toLowerCase();
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('hide',!!q&&!(a.dataset.s||'').includes(q)));
+}
+function openSide(){$('#side').classList.add('open');$('#backdrop').classList.add('open')}
+function closeSide(){$('#side').classList.remove('open');$('#backdrop').classList.remove('open')}
+
+/* ================= pages ================= */
+function pageHub(){
+  let h=`<div class="hero"><span class="pill">🎓 ${T('nSubjects',DATA.subjects.length)}</span><h1>${esc(L(DATA.site,'title'))}</h1><p>${esc(L(DATA.site,'tagline'))}</p></div><div class="subjects">`;
+  for(const c of DATA.subjects){
+    const S=subject(c.id), p=progress(S);
+    h+=`<a class="scard" href="${H(c.id)}" style="--c:${esc(c.color||'#4f46e5')}"><div class="e">${c.emoji||'📘'}</div><h3>${esc(L(c,'name'))}</h3><p>${esc(L(c,'description'))}</p><div class="meta"><span>${T('nTopics',p.n,p.total)} · ${T('nMock',Object.keys(S.SETS).length)}</span><span>${c.exam?'📅 '+esc(examInfo(c).split(' · ')[1]):''}</span></div><div class="bar"><i style="width:${p.pct}%"></i></div></a>`;
+  }
+  for(const n of (DATA.site.comingSoon||[])) h+=`<div class="scard soon"><div class="e">📘</div><h3>${esc(n)}</h3><p>${T('soon')}</p></div>`;
+  return h+'</div>';
+}
+function pageSubject(S){
+  const c=S.c, d=doneOf(S.id), first=S.ORDER.find(t=>!d[t.id])||S.ORDER[0], started=S.ORDER.some(t=>d[t.id]);
+  const firstSet=Object.keys(S.SETS)[0];
+  let h=`<div class="hero"><span class="pill">📅 ${esc(examInfo(c)||T('finalExam'))}</span><h1>${c.emoji||''} ${esc(L(c,'name'))}</h1><p>${esc(L(c,'description'))}</p><div class="row">`;
+  if(first) h+=`<a class="btn" href="${H(S.id,'t',first.id)}">${started?T('cont'):T('start')}: ${first.n}. ${esc(first.short)} →</a>`;
+  if(firstSet) h+=`<a class="btn alt" href="${H(S.id,'test',firstSet)}">${T('takeMock')}</a>`;
+  if(Object.keys(S.VID).length) h+=`<a class="btn alt" href="${H(S.id,'videos')}">${T('allVideos')}</a>`;
+  h+='</div></div>';
+  for(const g of S.GROUPS){
+    h+=`<div class="plan"><div class="ph"><h2>${esc(L(g,'title'))}</h2></div>${g.note?`<p>${esc(L(g,'note'))}</p>`:''}<div class="tlist">`;
+    for(const t of g.topics) h+=`<a class="tl ${d[t.id]?'done':''}" href="${H(S.id,'t',t.id)}"><span class="n">${d[t.id]?'✓':t.n}</span><span class="t">${esc(t.short)}${t.badge?`<span class="badge">${esc(t.badge)}</span>`:''}</span><span class="s">${t.videos.length?'▶ '+t.videos.length:T('noVid')}</span></a>`;
+    h+='</div></div>';
+  }
+  h+='<div class="quick">';
+  for(const sid in S.SETS) h+=`<a href="${H(S.id,'test',sid)}"><b>📝 ${T('mockSet',sid)}</b><span>${esc(S.SETS[sid].focus)} · ${T('qsWithAns',S.SETS[sid].qs.length)}</span></a>`;
+  if(S.CT.length) h+=`<a href="${H(S.id,'ct')}"><b>${T('classTestsCard')}</b><span>${T('ctCard',S.CT.length)}</span></a>`;
+  if(S.KEY||(c.keyNotes||[]).length) h+=`<a href="${H(S.id,'key')}"><b>${T('answerKeyCard')}</b><span>${T('keyCard')}</span></a>`;
+  if(S.CHECK.trim()) h+=`<a href="${H(S.id,'checklist')}"><b>${T('checklistCard')}</b><span>${T('checkCard')}</span></a>`;
+  h+='</div>';
+  if(c.index) h+=`<details class="card"><summary>${T('origPlan')}</summary><div class="md" style="margin-top:12px">${md(c.index.replace(/^#[^\n]*\n/,'').replace(/\n## Files[\s\S]*$/,''))}</div></details>`;
+  return h;
+}
+function pageTopic(S,id){
+  const t=S.T[id]; if(!t) return pageSubject(S);
+  const i=S.ORDER.indexOf(t), prev=S.ORDER[i-1], next=S.ORDER[i+1], d=doneOf(S.id);
+  let h=`<div class="crumb"><a href="${H(S.id)}">${esc(S.c.short||S.c.name)}</a> · ${esc(t.group?L(t.group,'title'):'')} · ${T('ofN',t.n,S.ORDER.length)}</div><h1>${esc(t.title)}${t.badge?`<span class="badge">${esc(t.badge)}</span>`:''}</h1><div class="actions">`;
+  h+=t.videos.length?videoBtns(S,t):`<span class="btn ghost">${T('noVideo')}</span><a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(t.search||t.title)}">${T('searchYT')}</a>`;
+  h+=`<button class="btn ${d[t.id]?'done':''}" data-done="${t.id}">${d[t.id]?T('completed'):T('markDone')}</button></div>`;
+  if(t.videoNote) h+=`<div class="note info">${t.videoNote}</div>`;
+  if(t.note) h+=`<div class="note">${t.note}</div>`;
+  const sm=S.c.summaries&&S.c.summaries[t.id];
+  if(sm&&(sm[LANG]||sm.en)) h+=`<div class="sum"><h2>${T('summary')}</h2><div class="md">${md(sm[LANG]||sm.en)}</div></div>`;
+  h+=`<div class="card md">${md(t.body)}</div>`;
+  const ex=S.c.examples&&S.c.examples[t.id];
+  if(ex) h+=`<div class="card ex"><h2>${T('example')}</h2><div class="md">${md(ex)}</div></div>`;
+  const cts=S.CT.filter(c=>((S.c.classtestTopics||{})[ctKey(c)]||[]).includes(t.id));
+  if(cts.length) h+=`<h2 class="sec">${T('fromCT')} (${cts.length})</h2>`+cts.map(c=>ctCard(S,c,false)).join('');
+  const qs=t.qs.map(q=>S.Q[q]).filter(Boolean);
+  if(qs.length) h+=`<h2 class="sec">${T('fromMock')} (${qs.length})</h2>`+qs.map(q=>qCard(S,q,false)).join('');
+  const firstSet=Object.keys(S.SETS)[0];
+  h+=`<div class="pn">${prev?`<a class="btn" href="${H(S.id,'t',prev.id)}"><span><small>${T('prev')}</small>${prev.n}. ${esc(prev.short)}</span></a>`:'<span></span>'}${next?`<a class="btn next" href="${H(S.id,'t',next.id)}"><span><small>${T('next')}</small>${next.n}. ${esc(next.short)}</span></a>`:firstSet?`<a class="btn next" href="${H(S.id,'test',firstSet)}"><span><small>${T('next')}</small>${T('mockTests')}</span></a>`:''}</div>`;
+  return h;
+}
+function pageTest(S,id){
+  const s=S.SETS[id]; if(!s) return pageSubject(S);
+  const ids=Object.keys(S.SETS), k=ids.indexOf(id);
+  let h=`<div class="crumb"><a href="${H(S.id)}">${esc(S.c.short||S.c.name)}</a> · ${T('mockTest')}${s.total?' · '+esc(s.total.replace(/^Total:\s*/,'')):''}</div><h1>${T('set')} ${id}${s.focus?': '+esc(s.focus):''}</h1>`;
+  h+=`<div class="note info">${T('howTo')}</div>`;
+  if(s.intro.trim()) h+=`<div class="md">${md(s.intro)}</div>`;
+  h+=`<div class="actions">${toggleAll()}</div>`+s.qs.map(q=>qCard(S,q)).join('');
+  if(s.total) h+=`<p><b>${esc(s.total)}</b></p>`;
+  h+=`<div class="pn">${k>0?`<a class="btn" href="${H(S.id,'test',ids[k-1])}"><span><small>${T('prev')}</small>${T('set')} ${ids[k-1]}</span></a>`:'<span></span>'}${k<ids.length-1?`<a class="btn next" href="${H(S.id,'test',ids[k+1])}"><span><small>${T('next')}</small>${T('set')} ${ids[k+1]}</span></a>`:`<a class="btn next" href="${H(S.id,'key')}"><span><small>${T('next')}</small>${T('answerKeyCard')}</span></a>`}</div>`;
+  return h;
+}
+function pageKey(S){
+  const notes=S.c.keyNotes||[];
+  return `<div class="crumb"><a href="${H(S.id)}">${esc(S.c.short||S.c.name)}</a> · ${T('selfMark')}</div><h1>${T('keyTitle')}</h1>${S.KEY?`<div class="card md">${md(S.KEY)}</div>`:''}${notes.length?`<div class="note"><b>${T('corrections')}</b><ul>${notes.map(n=>'<li>'+n+'</li>').join('')}</ul></div>`:''}<div class="actions">${Object.keys(S.SETS).map(x=>`<a class="btn" href="${H(S.id,'test',x)}">📝 ${T('set')} ${x}</a>`).join('')}</div>`;
+}
+function pageCT(S){
+  const tests=[...new Set(S.CT.map(c=>c.test))];
+  let h=`<div class="crumb"><a href="${H(S.id)}">${esc(S.c.short||S.c.name)}</a> · ${T('realQs')}</div><h1>${T('ctTitle')}</h1><div class="note info">${T('ctNote')}</div><div class="actions">${toggleAll()}</div>`;
+  for(const t of tests) h+=`<h2 class="sec">${esc(t)}</h2>`+S.CT.filter(c=>c.test===t).map(c=>ctCard(S,c)).join('');
+  return h;
+}
+function pageChecklist(S){
+  const st=store.get(S.id+':check',{}); let n=0;
+  const html=md(S.CHECK).replace(/<input type="checkbox" class="cb"( checked)?>/g,()=>{const i=n++;return `<input type="checkbox" class="cb" data-ck="${i}"${st[i]?' checked':''}>`});
+  const firstSet=Object.keys(S.SETS)[0];
+  return `<div class="crumb"><a href="${H(S.id)}">${esc(S.c.short||S.c.name)}</a> · ${T('revision')}</div><h1>🏁 ${T('checklist')}</h1><div class="card md">${html}</div><div class="actions">${firstSet?`<a class="btn primary" href="${H(S.id,'test',firstSet)}">${T('takeMock')}</a>`:''}<a class="btn" href="${H(S.id)}">${T('backPlan')}</a></div>`;
+}
+function pageVideos(S){
+  const all=(S.c.videos||[]).map(v=>v[0]), extra=S.c.extraVideos||[];
+  const card=v=>{const x=S.VID[v], ts=S.V2T[v]||[];return `<button class="vcard" data-play="${v}" data-list="${all.join(',')}"><div class="thumb" style="background-image:url(https://i.ytimg.com/vi/${v}/mqdefault.jpg)"><span class="len">${esc(x.len)}</span></div><div class="vt">${esc(x.title)}</div><div class="tags">${ts.length?ts.map(t=>`<span class="tag">${esc(t.short)}</span>`).join(''):'<span class="tag x">'+T('extra')+'</span>'}</div></button>`};
+  const mapped=all.filter(v=>!extra.includes(v));
+  return `<div class="crumb"><a href="${H(S.id)}">${esc(S.c.short||S.c.name)}</a> · ${S.c.playlistName?`Playlist "${esc(S.c.playlistName)}" · `:''}${all.length} ${T('videos')}</div><h1>${T('videoLibTitle')}</h1><p class="empty">${T('tapVideo')}</p><h2 class="sec">${T('vidsForTopics')}</h2><div class="vgrid">${mapped.map(card).join('')}</div>${extra.length?`<h2 class="sec">${T('extraVids')}</h2><div class="vgrid">${extra.filter(v=>S.VID[v]).map(card).join('')}</div>`:''}`;
+}
+
+/* ================= router ================= */
+function route(){
+  const h=location.hash||'#/', p=h.slice(2).split('/').filter(Boolean);
+  let S=null;
+  if(p[0]) S=subject(decodeURIComponent(p[0]));
+  if(!S && DATA.subjects.length===1 && !p[0]) S=null;
+  CUR=S;
+  document.documentElement.style.setProperty('--accent',S&&S.c.color?S.c.color:'#4f46e5');
+  let html;
+  if(!S) html=pageHub();
+  else if(p[1]==='t') html=pageTopic(S,p[2]);
+  else if(p[1]==='test') html=pageTest(S,p[2]);
+  else if(p[1]==='key') html=pageKey(S);
+  else if(p[1]==='ct') html=pageCT(S);
+  else if(p[1]==='checklist') html=pageChecklist(S);
+  else if(p[1]==='videos') html=pageVideos(S);
+  else html=pageSubject(S);
+  $('#page').innerHTML=html;
+  document.title=S?`${S.c.short||S.c.name} · ${L(DATA.site,'title')}`:L(DATA.site,'title');
+  document.documentElement.lang=LANG;
+  renderChrome(S);
+  closeSide();
+}
+window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
+
+/* ================= video modal ================= */
+let mList=[];
+function play(id,list){
+  const S=CUR; if(!S) return; const v=S.VID[id]; if(!v) return;
+  mList=list&&list.length?list:[id];
+  $('#mTitle').textContent=v.title;
+  $('#mYT').href=`https://www.youtube.com/watch?v=${id}${S.c.playlist?'&list='+S.c.playlist:''}`;
+  const local=location.protocol==='file:';
+  $('#mLocal').hidden=!local; $('#mFrame').hidden=local; $('#mLocalYT').href=$('#mYT').href;
+  if(!local) $('#mFrame').src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+  $('#mList').innerHTML=mList.length>1?mList.map((x,i)=>`<button class="${x===id?'on':''}" data-play="${x}">${i+1}. ${esc(shortTitle(S.VID[x].title))}</button>`).join(''):'';
+  $('#modal').classList.add('open'); document.body.style.overflow='hidden';
+}
+function closeModal(){$('#modal').classList.remove('open');$('#mFrame').src='about:blank';document.body.style.overflow=''}
+$('#mClose').onclick=closeModal;
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeSide()}});
+
+/* ================= events ================= */
+document.addEventListener('click',e=>{
+  const pl=e.target.closest('[data-play]');
+  if(pl){e.preventDefault();play(pl.dataset.play,pl.closest('#mList')?mList:(pl.dataset.list||'').split(',').filter(Boolean));return}
+  const lg=e.target.closest('[data-lang]');
+  if(lg){LANG=lg.dataset.lang;store.set('lang',LANG);const y=window.scrollY;route();window.scrollTo(0,y);return}
+  if(e.target.closest('[data-toggle-ans]')){const all=[...document.querySelectorAll('details.ans')];const open=!all.every(x=>x.open);all.forEach(x=>x.open=open);return}
+  const d=e.target.closest('[data-done]');
+  if(d&&CUR){const k=CUR.id+':done',v=store.get(k,{});v[d.dataset.done]=!v[d.dataset.done];store.set(k,v);route();return}
+});
+document.addEventListener('change',e=>{
+  if(CUR&&e.target.dataset&&e.target.dataset.ck!==undefined){const k=CUR.id+':check',st=store.get(k,{});st[e.target.dataset.ck]=e.target.checked;store.set(k,st)}
+});
+$('#menuBtn').onclick=openSide;
+$('#backdrop').onclick=closeSide;
+// swipe left on the open drawer to close it
+(()=>{let x0=null;const s=$('#side');s.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});s.addEventListener('touchend',e=>{if(x0!==null&&x0-e.changedTouches[0].clientX>60)closeSide();x0=null},{passive:true})})();
+
+route();
+</script>
+</body>
+</html>

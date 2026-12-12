@@ -1,0 +1,242 @@
+{
+  "id": "dsa",
+  "order": 1,
+  "name": "Data Structures & Algorithms",
+  "short": "DSA",
+  "emoji": "🌳",
+  "color": "#4f46e5",
+  "exam": "2026-12-13",
+  "description": "Theory only, no coding. Trees, heaps, graphs, MST, Huffman, LCS.",
+  "playlist": "PLYmtd6kHKkS4",
+  "playlistName": "DSA SF",
+  "files": {
+    "index": "index.md",
+    "outline": [
+      "outline.md",
+      "outline_extra.md"
+    ],
+    "tests": [
+      "tests.md",
+      "tests_extra.md"
+    ],
+    "answers": "answers.md",
+    "examples": "examples.md",
+    "classtests": "classtests.md",
+    "videos": "videos.json",
+    "summaries": "summaries.md"
+  },
+  "plan": [
+    {
+      "title": "⭐ Teacher's list: study in this order",
+      "note": "The course teacher's suggested list of the most likely topics. The order goes from basics up: tree terms → BST → heap → graph → traversals → spanning tree, Prim and Kruskal → Huffman → LCS.",
+      "topics": [
+        "1.1",
+        "1.2",
+        "6.1",
+        "2.1",
+        "2.2",
+        "4.2",
+        "5.2",
+        "6.2"
+      ],
+      "title_bn": "⭐ টিচারের তালিকা: এই ক্রমে পড়ো",
+      "note_bn": "কোর্স টিচারের দেওয়া সবচেয়ে গুরুত্বপূর্ণ টপিক। সহজ থেকে কঠিন ক্রমে সাজানো: tree terms → BST → heap → graph → traversal → spanning tree, Prim ও Kruskal → Huffman → LCS।"
+    },
+    {
+      "title": "Also useful (not on the teacher's list)",
+      "note": "Not on the teacher's list. Class Test 04 asked about AVL and Red-Black trees, so skim them if you have time.",
+      "topics": [
+        "4.1",
+        "5.1",
+        "3.1",
+        "3.2"
+      ],
+      "title_bn": "এগুলোও কাজে লাগবে (টিচারের তালিকার বাইরে)",
+      "note_bn": "টিচারের তালিকায় নেই। তবে Class Test 04-এ AVL আর Red-Black এসেছিল, তাই সময় থাকলে একবার দেখে নিও।"
+    }
+  ],
+  "topics": {
+    "1.1": {
+      "short": "Binary Tree Terms",
+      "videos": [
+        "pYT9F8_LFTM"
+      ],
+      "qs": [
+        "A4",
+        "B10"
+      ]
+    },
+    "1.2": {
+      "short": "Binary Search Tree",
+      "videos": [
+        "pYT9F8_LFTM"
+      ],
+      "qs": [
+        "A3",
+        "A6",
+        "A9",
+        "B3",
+        "D9"
+      ]
+    },
+    "6.1": {
+      "short": "Heap (Min & Max)",
+      "videos": [
+        "elwGURJmLhs",
+        "HqPJF2L5h9U"
+      ],
+      "qs": [
+        "D1",
+        "D2",
+        "D3",
+        "D4"
+      ]
+    },
+    "2.1": {
+      "short": "Graph Basics",
+      "videos": [
+        "QMmA_BMDvIQ"
+      ],
+      "qs": [
+        "A1",
+        "A2",
+        "A7",
+        "A8"
+      ]
+    },
+    "2.2": {
+      "short": "BFS & DFS",
+      "videos": [
+        "N2P7w22tN9c"
+      ],
+      "qs": [
+        "A5",
+        "B3"
+      ]
+    },
+    "4.2": {
+      "short": "Spanning Tree, Prim's & Kruskal's",
+      "videos": [
+        "h6cUkkaKNHw",
+        "4ZlRH0eK-qQ"
+      ],
+      "qs": [
+        "A10",
+        "C3",
+        "C4",
+        "C5",
+        "D7"
+      ],
+      "note": "<b>Checked: Kruskal worked example.</b> After BC(1), DE(1) and AC(2), edge AB(4) would close the cycle A–C–B, so it is <b>skipped</b>. CE(4) is accepted instead. MST = {BC, DE, AC, CE}. The total weight is still <b>8</b>. Prim from A picks AC(2), CB(1), CE(4), ED(1), so it gives the same tree and the same weight of 8."
+    },
+    "5.2": {
+      "short": "Huffman Coding",
+      "videos": [
+        "co4_ahEDCho"
+      ],
+      "qs": [
+        "C9",
+        "C10",
+        "D8"
+      ]
+    },
+    "6.2": {
+      "short": "LCS",
+      "badge": "5–6 marks",
+      "videos": [
+        "sSno9rV8Rhg"
+      ],
+      "qs": [
+        "D5",
+        "D6"
+      ],
+      "note": "<b>Teacher's note:</b> LCS is for self-study (\"নিজেরা পড়তে হবে\") and is expected as a <b>5–6 mark</b> question. Practise filling the full DP table and the traceback. See the worked example below and mock Set D Q5."
+    },
+    "4.1": {
+      "short": "Greedy Algorithm",
+      "videos": [
+        "4ZlRH0eK-qQ",
+        "XB4MIexjvY0",
+        "co4_ahEDCho"
+      ],
+      "videoLabel": "Greedy example",
+      "qs": [
+        "C1",
+        "C2"
+      ],
+      "videoNote": "<b>About these videos:</b> the playlist has no general greedy-method video. The Prim/Kruskal, Dijkstra and Huffman videos are all greedy algorithms, so they show the idea in practice."
+    },
+    "5.1": {
+      "short": "Dijkstra's Algorithm",
+      "videos": [
+        "XB4MIexjvY0"
+      ],
+      "qs": [
+        "C6",
+        "C7",
+        "C8"
+      ]
+    },
+    "3.1": {
+      "short": "AVL Rotations",
+      "videos": [],
+      "search": "AVL tree rotations LL RR LR RL",
+      "qs": [
+        "B1",
+        "B2",
+        "B5",
+        "B7",
+        "B8"
+      ],
+      "note": "<b>Checked: sorted insertion.</b> Inserting 10, 20, 30, 40, 50 into an AVL tree needs <b>2</b> left rotations (after 30 and after 50), not 3. Inserting 40 causes no rotation.<br><br><b>Checked: AVL minimum-node table.</b> N(h) for h = 0…7 is 1, 2, 4, 7, 12, 20, 33, 54. Because N(7) = 54, an AVL tree with 54 nodes can have height up to <b>7</b>. The answer key says \"≤ 5\", but 5 is the <i>minimum</i> height (⌈log₂55⌉ − 1 = 5)."
+    },
+    "3.2": {
+      "short": "Red-Black Tree",
+      "videos": [],
+      "search": "Red Black tree properties insertion",
+      "qs": [
+        "B2",
+        "B4",
+        "B6",
+        "B9"
+      ],
+      "note": "<b>Checked: rotation count.</b> For 10, 20, 30, 40, 50, AVL needs <b>2</b> rotations and Red-Black also needs <b>2</b> rotations (plus one recolouring). The two are equal for this input; Red-Black only needs fewer on longer input (1…7: AVL 4, RB 3). I checked this by simulation."
+    }
+  },
+  "classtestTopics": {
+    "Class Test 03|Q1": [
+      "2.1"
+    ],
+    "Class Test 03|Q2": [
+      "2.1"
+    ],
+    "Class Test 03|Q3": [
+      "1.2"
+    ],
+    "Class Test 04 (Set A)|Q1": [
+      "3.1"
+    ],
+    "Class Test 04 (Set A)|Q2": [
+      "3.1",
+      "3.2"
+    ],
+    "Class Test 04 (Set A)|Q3": [
+      "1.2",
+      "2.2"
+    ]
+  },
+  "extraVideos": [
+    "9TlHvipP5yA",
+    "A03oI0znAoc"
+  ],
+  "keyNotes": [
+    "<b>Set B Q2:</b> AVL needs <b>2</b> rotations, not 3. Red-Black also needs 2 (plus one recolouring). They are equal for these 5 keys.",
+    "<b>Set B Q7:</b> 54 nodes means the height is at most <b>7</b> (N(7) = 54), not 5. The minimum height is 5.",
+    "<b>Set C Q4a:</b> the accepted edges are BC(1), DE(1), AC(2), <b>CE(4)</b>. AB(4) makes a cycle and is skipped. The weight is still 8.",
+    "<b>Set C Q10:</b> with the Q9 tree, 0110 decodes to \"f\" followed by an <b>incomplete</b> code (110 is an internal node). 01100 = \"fa\".",
+    "<b>Set A Q7:</b> the degree sum must be even, so x is even. x = 2 is the intended answer (it gives E = 8).",
+    "<b>Set D</b> was added for the teacher's list (Heap, LCS, BST deletion, spanning trees, Huffman). Every answer there has full worked steps."
+  ],
+  "name_bn": "ডেটা স্ট্রাকচার ও অ্যালগরিদম",
+  "description_bn": "শুধু থিওরি, কোডিং নেই। Tree, heap, graph, MST, Huffman, LCS।"
+}
