@@ -94,7 +94,7 @@ Each topic has 4 categories: **Basic Theory → Intermediate Theory → Advanced
 ### Math & Worked Examples
 - **Search complexity:** best O(1) (root hit), average O(log n) for random insertion, worst O(n) for sorted input.
 - Height of balanced BST with n nodes: h ≈ **⌊log2 n⌋**.
-- Worked example (CT03 Q3 style): insert **5, 50, 21, 33, 10, 8, 3, 0** step by step → tree with root 5, right chain to 50, left subtree 3,0 and right subtree 21 (10,8 on left; 33 on right). In-order = 0,3,5,8,10,21,33,50 ✓ sorted.
+- Worked example (CT03 Q3 style): insert **5, 50, 21, 33, 10, 8, 3, 0** step by step → root 5; left child 3 (with left child 0); right child 50; 21 is the left child of 50; 21 has left child 10 (whose left child is 8) and right child 33. In-order = 0,3,5,8,10,21,33,50 ✓ sorted.
 - Number of edges = n − 1 for any tree.
 
 📝 **Practice questions (Math):**
@@ -230,7 +230,7 @@ Each topic has 4 categories: **Basic Theory → Intermediate Theory → Advanced
 - **CT04 Q1 worked solution (memorize this pattern):**
   - Tree: 30 (root), left child 15 (with children 10, 20), right child 40, and 18 as left child of 10. Empty height = −1.
   - BF(18) = 0; BF(10) = +1; BF(20) = 0; BF(15) = +1; BF(40) = 0; BF(30) = +2 → **first unbalanced node bottom-up = 30** (Q1-b answer), case = **Left-Left at 30 → single right rotation**; result: 15 becomes root of that subtree, 10 (with its left child 18) and 30 (with right child 40 and left child 20) hang below. (Q1-c answer)
-- Sorted insertion [10,20,30,40,50] into AVL: RR case at each step → single left rotations; total **3 left rotations** (after inserting 30, 40, 50).
+- Sorted insertion [10,20,30,40,50] into AVL: RR case where imbalance occurs → single left rotation; total **2 left rotations** (after inserting 30 and after inserting 50; inserting 40 causes no rotation).
 - Compare: the same sorted sequence into a plain BST gives a chain of height 4 and 0 rotations (no self-balancing) — the CT04 Q2 conceptual point.
 
 📝 **Practice questions (Math):**
@@ -265,7 +265,7 @@ Each topic has 4 categories: **Basic Theory → Intermediate Theory → Advanced
 
 ### Advanced Theory — AVL vs Red-Black (CT04 Q2 core)
 - RB trees allow **looser balance**: height ≤ **2·log2(n+1)** (black-height h, total height at most 2h), vs AVL's 1.44·log n. Slightly slower search, but **fewer rotations during insertion** — recoloring (no structural change) is preferred.
-- Empirical result for sorted input [10,20,30,40,50]: AVL needs **3 left rotations**; a standard RB insertion needs **fewer structural changes** (recolorings + at most 2 rotations) — *conceptually, RB trades a little search depth for much cheaper updates.*
+- Empirical result for sorted input [10,20,30,40,50]: AVL needs **2 left rotations**; a standard RB insertion also needs **2 rotations + 1 recoloring**, so they are equal for these 5 keys. RB needs fewer only on longer sequences (1…7: AVL 4, RB 3) — *conceptually, RB trades a little search depth for much cheaper updates.*
 - Real-world use: RB in C++ `map`/`set`, Java `TreeMap`, Linux scheduler — insertion/deletion-heavy workloads.
 
 📝 **Practice questions (Advanced):**
@@ -275,7 +275,7 @@ Each topic has 4 categories: **Basic Theory → Intermediate Theory → Advanced
 
 ### Math & Worked Examples
 - Height bound: n ≥ 2^h − 1 where h = black-height → height ≤ 2 log2(n+1). Worked: n = 15 → AVL height ≤ 1.44·log2(17) ≈ 5.8 → ≤5; RB ≤ 2·log2(16) = 8.
-- Rotation count comparison (sorted input): AVL 3 rotations; RB: 0–2 rotations + recolorings.
+- Rotation count comparison (sorted input 10…50): AVL 2 rotations; RB 2 rotations + 1 recoloring.
 
 📝 **Practice questions (Math):**
 1. A Red-Black tree has black-height 3. What are the minimum and maximum possible number of nodes? What is the maximum height? [4]
@@ -351,7 +351,7 @@ Each topic has 4 categories: **Basic Theory → Intermediate Theory → Advanced
 2. Can Prim's and Kruskal's produce different MSTs for the same graph? Under what condition? [3]
 
 ### Math & Worked Examples
-- Worked example (typical 4-mark question): graph with vertices A–E and edges AB=4, AC=2, BC=1, BD=5, CD=8, DE=1, CE=4 → Kruskal order: BC(1), DE(1), AC(2), AB(4) [CE(4) skipped: cycle A-C-B-A? careful — accept in order, skip if cycle], CD(8) skipped → MST weight = 1+1+2+4 = 8 with edges {BC, DE, AC, AB}.
+- Worked example (typical 4-mark question): graph with vertices A–E and edges AB=4, AC=2, BC=1, BD=5, CD=8, DE=1, CE=4 → Kruskal order: BC(1) accept, DE(1) accept, AC(2) accept, AB(4) **reject** (cycle A–C–B), CE(4) accept → 4 edges, stop. MST = {BC, DE, AC, CE}, weight = 1+1+2+4 = **8**.
 - MST edge count check: 5 vertices → 4 edges ✓.
 
 📝 **Practice questions (Math):**

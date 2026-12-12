@@ -198,6 +198,16 @@ html[lang=bn] body{line-height:1.85}
 .langsw button{background:none;border:0;color:#cbd5e1;font:inherit;font-size:14px;font-weight:600;padding:6px 12px;min-height:36px;border-radius:8px;cursor:pointer}
 .langsw button.on{background:#fff;color:#111827}
 .side .langsw{margin:0 8px 12px}
+.btn.listen{background:#0b4a6f;border-color:#0b4a6f;color:#fff}
+.btn.listen:hover{background:#065986;color:#fff}
+.speaking{background:#fef7c3 !important;box-shadow:0 0 0 6px #fef7c3;border-radius:6px;transition:background .2s}
+.ttsbar{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:55;display:flex;align-items:center;gap:6px;background:#0b1220;color:#fff;border-radius:16px;padding:8px 10px 8px 14px;box-shadow:0 10px 30px rgba(0,0,0,.35);width:min(560px,calc(100vw - 24px))}
+.ttsbar[hidden]{display:none}
+.ttsbar .ttl{flex:1;min-width:0;font-size:14px;line-height:1.3}
+.ttsbar .ttl small{display:block;color:#fde68a;font-size:13px}
+.ttsbar button,.ttsbar select{flex:none;height:44px;min-width:44px;border-radius:12px;border:0;background:#1f2a3d;color:#fff;font:inherit;font-size:17px;cursor:pointer}
+.ttsbar select{font-size:14px;padding:0 6px}
+.ttsbar button.main{background:#f79009}
 
 /* ---------- tablet & phone ---------- */
 @media (max-width:900px){
@@ -232,6 +242,7 @@ html[lang=bn] body{line-height:1.85}
   .tabbar .on{color:var(--accent);font-weight:700}
   .modal{padding:0;align-items:center}
   .mbox{border-radius:0;width:100%}
+  .ttsbar{bottom:calc(var(--tabbar) + var(--safe-b) + 10px)}
   .vgrid{grid-template-columns:1fr 1fr;gap:10px}
   .vcard .vt{font-size:13px;padding:8px 10px 2px}
   .vcard .tags{padding:0 10px 10px}
@@ -253,6 +264,7 @@ html[lang=bn] body{line-height:1.85}
   </main>
 </div>
 <nav class="tabbar" id="tabbar"></nav>
+<div class="ttsbar" id="ttsbar" hidden><span class="ttl" id="ttsLabel"></span><button class="main" id="ttsToggle" aria-label="Pause">⏸</button><button id="ttsStop" aria-label="Stop">⏹</button><select id="ttsRate" aria-label="Speed"><option value="0.8">0.8×</option><option value="1">1×</option><option value="1.2">1.2×</option><option value="1.5">1.5×</option></select></div>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true">
   <div class="mbox">
@@ -336,8 +348,8 @@ const store={get(k,d){try{const v=localStorage.getItem('hub:'+k);return v==null?
 /* ================= language ================= */
 let LANG=store.get('lang','en');
 const I18N={
- en:{subjects:'Subjects',topicsDone:'{0} of {1} topics done',exam:'Exam',search:'Search topics…',subjectHome:'Subject home',videoLib:'Video library',allSubjects:'All subjects',mockTests:'Mock tests',answerKey:'Answer key + corrections',classTests:'Class tests',ctQA:'Class test questions + answers',revision:'Revision',checklist:'Final-check checklist',home:'Home',topics:'Topics',tests:'Tests',videos:'Videos',start:'Start',cont:'Continue',takeMock:'Take a mock test',allVideos:'All videos',markDone:'Mark as complete',completed:'✓ Completed',showAns:'💡 Show answer',toggleAll:'💡 Show / hide all answers',prev:'← Previous',next:'Next →',example:'🧪 Worked example',fromCT:'🎓 From your class tests',fromMock:'📝 From the mock papers',noVideo:'No video for this topic in the playlist',searchYT:'🔎 Search YouTube ↗',summary:'⚡ 1-minute summary',howTo:'<b>How to use it:</b> answer on paper first, then press <b>Show answer</b>. The topic link on each question opens the notes and video.',ctNote:'<b>Questions typed from photos of the papers.</b> Try each one on paper first, then open the answer.',ctTitle:'🎓 Class test questions & answers',keyTitle:'✅ Answer-key checkpoints',corrections:'Corrections and notes (checked by hand):',tapVideo:'Tap any video to watch it here. The tags show which topic each video covers.',vidsForTopics:'Videos for your topics',extraVids:'Extra videos',extra:'Extra',qsWithAns:'{0} questions with answers',ctCard:'{0} real questions with full answers',keyCard:'Self-marking checkpoints and corrections',checkCard:'Use it the evening before the exam',origPlan:'📚 Original study plan (index file)',noVid:'no video',daysToGo:'{0} days to go',tomorrow:'tomorrow',today:'today. Good luck!',finished:'finished',ofN:'{0} of {1}',marks:'marks',topic:'Topic',set:'Set',mockTest:'Mock test',selfMark:'Self-marking',realQs:'Real questions from your class tests',backPlan:'Back to the study plan',nMock:'{0} mock tests',nTopics:'{0}/{1} topics',soon:'Coming soon',nSubjects:'{0} subjects',finalExam:'Final exam',mockSet:'Mock Set {0}',classTestsCard:'🎓 Class tests',answerKeyCard:'✅ Answer key',checklistCard:'🏁 Final checklist',videoLibTitle:'▶️ Video library'},
- bn:{subjects:'বিষয়সমূহ',topicsDone:'{1}টার মধ্যে {0}টা টপিক শেষ',exam:'পরীক্ষা',search:'টপিক খুঁজুন…',subjectHome:'বিষয়ের হোম',videoLib:'ভিডিও লাইব্রেরি',allSubjects:'সব বিষয়',mockTests:'মক টেস্ট',answerKey:'উত্তর ও সংশোধনী',classTests:'ক্লাস টেস্ট',ctQA:'ক্লাস টেস্টের প্রশ্ন ও উত্তর',revision:'রিভিশন',checklist:'ফাইনাল চেকলিস্ট',home:'হোম',topics:'টপিক',tests:'টেস্ট',videos:'ভিডিও',start:'শুরু করো',cont:'চালিয়ে যাও',takeMock:'মক টেস্ট দাও',allVideos:'সব ভিডিও',markDone:'শেষ হয়েছে চিহ্ন দাও',completed:'✓ শেষ হয়েছে',showAns:'💡 উত্তর দেখো',toggleAll:'💡 সব উত্তর দেখাও / লুকাও',prev:'← আগের',next:'পরের →',example:'🧪 উদাহরণসহ সমাধান',fromCT:'🎓 তোমাদের ক্লাস টেস্ট থেকে',fromMock:'📝 মক টেস্ট থেকে',noVideo:'এই টপিকের ভিডিও প্লেলিস্টে নেই',searchYT:'🔎 YouTube-এ খুঁজুন ↗',summary:'⚡ ১ মিনিটে সারসংক্ষেপ',howTo:'<b>কীভাবে ব্যবহার করবে:</b> আগে খাতায় উত্তর লেখো, তারপর <b>উত্তর দেখো</b> চাপো। প্রতিটি প্রশ্নের টপিক লিংকে নোট আর ভিডিও আছে।',ctNote:'<b>প্রশ্নগুলো প্রশ্নপত্রের ছবি থেকে টাইপ করা।</b> আগে নিজে খাতায় চেষ্টা করো, তারপর উত্তর দেখো।',ctTitle:'🎓 ক্লাস টেস্টের প্রশ্ন ও উত্তর',keyTitle:'✅ উত্তর মিলিয়ে দেখো',corrections:'সংশোধনী ও নোট (হাতে যাচাই করা):',tapVideo:'যেকোনো ভিডিওতে চাপ দিলে এখানেই চলবে। ট্যাগ দেখে বুঝবে কোন টপিকের ভিডিও।',vidsForTopics:'টপিকের ভিডিও',extraVids:'অতিরিক্ত ভিডিও',extra:'অতিরিক্ত',qsWithAns:'{0}টা প্রশ্ন, উত্তরসহ',ctCard:'{0}টা আসল প্রশ্ন, পূর্ণ উত্তরসহ',keyCard:'নিজে নম্বর মিলাও, সংশোধনীসহ',checkCard:'পরীক্ষার আগের সন্ধ্যায় ব্যবহার করো',origPlan:'📚 মূল স্টাডি প্ল্যান',noVid:'ভিডিও নেই',daysToGo:'আর {0} দিন বাকি',tomorrow:'আগামীকাল',today:'আজ। শুভকামনা!',finished:'শেষ',ofN:'{1}-এর মধ্যে {0}',marks:'নম্বর',topic:'টপিক',set:'সেট',mockTest:'মক টেস্ট',selfMark:'নিজে যাচাই',realQs:'তোমাদের ক্লাস টেস্টের আসল প্রশ্ন',backPlan:'স্টাডি প্ল্যানে ফেরো',nMock:'{0}টা মক টেস্ট',nTopics:'{0}/{1} টপিক',soon:'শীঘ্রই আসছে',nSubjects:'{0}টা বিষয়',finalExam:'ফাইনাল পরীক্ষা',mockSet:'মক সেট {0}',classTestsCard:'🎓 ক্লাস টেস্ট',answerKeyCard:'✅ উত্তর',checklistCard:'🏁 ফাইনাল চেকলিস্ট',videoLibTitle:'▶️ ভিডিও লাইব্রেরি'}
+ en:{subjects:'Subjects',topicsDone:'{0} of {1} topics done',exam:'Exam',search:'Search topics…',subjectHome:'Subject home',videoLib:'Video library',allSubjects:'All subjects',mockTests:'Mock tests',answerKey:'Answer key + corrections',classTests:'Class tests',ctQA:'Class test questions + answers',revision:'Revision',checklist:'Final-check checklist',home:'Home',topics:'Topics',tests:'Tests',videos:'Videos',start:'Start',cont:'Continue',takeMock:'Take a mock test',allVideos:'All videos',markDone:'Mark as complete',completed:'✓ Completed',showAns:'💡 Show answer',toggleAll:'💡 Show / hide all answers',prev:'← Previous',next:'Next →',example:'🧪 Worked example',fromCT:'🎓 From your class tests',fromMock:'📝 From the mock papers',noVideo:'No video for this topic in the playlist',searchYT:'🔎 Search YouTube ↗',summary:'⚡ 1-minute summary',howTo:'<b>How to use it:</b> answer on paper first, then press <b>Show answer</b>. The topic link on each question opens the notes and video.',ctNote:'<b>Questions typed from photos of the papers.</b> Try each one on paper first, then open the answer.',ctTitle:'🎓 Class test questions & answers',keyTitle:'✅ Answer-key checkpoints',corrections:'Corrections and notes (checked by hand):',tapVideo:'Tap any video to watch it here. The tags show which topic each video covers.',vidsForTopics:'Videos for your topics',extraVids:'Extra videos',extra:'Extra',qsWithAns:'{0} questions with answers',ctCard:'{0} real questions with full answers',keyCard:'Self-marking checkpoints and corrections',checkCard:'Use it the evening before the exam',origPlan:'📚 Original study plan (index file)',noVid:'no video',daysToGo:'{0} days to go',tomorrow:'tomorrow',today:'today. Good luck!',finished:'finished',ofN:'{0} of {1}',marks:'marks',topic:'Topic',set:'Set',mockTest:'Mock test',selfMark:'Self-marking',realQs:'Real questions from your class tests',backPlan:'Back to the study plan',nMock:'{0} mock tests',nTopics:'{0}/{1} topics',soon:'Coming soon',nSubjects:'{0} subjects',finalExam:'Final exam',mockSet:'Mock Set {0}',classTestsCard:'🎓 Class tests',answerKeyCard:'✅ Answer key',checklistCard:'🏁 Final checklist',videoLibTitle:'▶️ Video library',listen:'🔊 Listen',reading:'Reading {0} of {1}',paused:'Paused',noBnVoice:'No Bangla voice on this device. Use Chrome on Android or Microsoft Edge on PC.',noTTS:'Voice is not supported in this browser.'},
+ bn:{subjects:'বিষয়সমূহ',topicsDone:'{1}টার মধ্যে {0}টা টপিক শেষ',exam:'পরীক্ষা',search:'টপিক খুঁজুন…',subjectHome:'বিষয়ের হোম',videoLib:'ভিডিও লাইব্রেরি',allSubjects:'সব বিষয়',mockTests:'মক টেস্ট',answerKey:'উত্তর ও সংশোধনী',classTests:'ক্লাস টেস্ট',ctQA:'ক্লাস টেস্টের প্রশ্ন ও উত্তর',revision:'রিভিশন',checklist:'ফাইনাল চেকলিস্ট',home:'হোম',topics:'টপিক',tests:'টেস্ট',videos:'ভিডিও',start:'শুরু করো',cont:'চালিয়ে যাও',takeMock:'মক টেস্ট দাও',allVideos:'সব ভিডিও',markDone:'শেষ হয়েছে চিহ্ন দাও',completed:'✓ শেষ হয়েছে',showAns:'💡 উত্তর দেখো',toggleAll:'💡 সব উত্তর দেখাও / লুকাও',prev:'← আগের',next:'পরের →',example:'🧪 উদাহরণসহ সমাধান',fromCT:'🎓 তোমাদের ক্লাস টেস্ট থেকে',fromMock:'📝 মক টেস্ট থেকে',noVideo:'এই টপিকের ভিডিও প্লেলিস্টে নেই',searchYT:'🔎 YouTube-এ খুঁজুন ↗',summary:'⚡ ১ মিনিটে সারসংক্ষেপ',howTo:'<b>কীভাবে ব্যবহার করবে:</b> আগে খাতায় উত্তর লেখো, তারপর <b>উত্তর দেখো</b> চাপো। প্রতিটি প্রশ্নের টপিক লিংকে নোট আর ভিডিও আছে।',ctNote:'<b>প্রশ্নগুলো প্রশ্নপত্রের ছবি থেকে টাইপ করা।</b> আগে নিজে খাতায় চেষ্টা করো, তারপর উত্তর দেখো।',ctTitle:'🎓 ক্লাস টেস্টের প্রশ্ন ও উত্তর',keyTitle:'✅ উত্তর মিলিয়ে দেখো',corrections:'সংশোধনী ও নোট (হাতে যাচাই করা):',tapVideo:'যেকোনো ভিডিওতে চাপ দিলে এখানেই চলবে। ট্যাগ দেখে বুঝবে কোন টপিকের ভিডিও।',vidsForTopics:'টপিকের ভিডিও',extraVids:'অতিরিক্ত ভিডিও',extra:'অতিরিক্ত',qsWithAns:'{0}টা প্রশ্ন, উত্তরসহ',ctCard:'{0}টা আসল প্রশ্ন, পূর্ণ উত্তরসহ',keyCard:'নিজে নম্বর মিলাও, সংশোধনীসহ',checkCard:'পরীক্ষার আগের সন্ধ্যায় ব্যবহার করো',origPlan:'📚 মূল স্টাডি প্ল্যান',noVid:'ভিডিও নেই',daysToGo:'আর {0} দিন বাকি',tomorrow:'আগামীকাল',today:'আজ। শুভকামনা!',finished:'শেষ',ofN:'{1}-এর মধ্যে {0}',marks:'নম্বর',topic:'টপিক',set:'সেট',mockTest:'মক টেস্ট',selfMark:'নিজে যাচাই',realQs:'তোমাদের ক্লাস টেস্টের আসল প্রশ্ন',backPlan:'স্টাডি প্ল্যানে ফেরো',nMock:'{0}টা মক টেস্ট',nTopics:'{0}/{1} টপিক',soon:'শীঘ্রই আসছে',nSubjects:'{0}টা বিষয়',finalExam:'ফাইনাল পরীক্ষা',mockSet:'মক সেট {0}',classTestsCard:'🎓 ক্লাস টেস্ট',answerKeyCard:'✅ উত্তর',checklistCard:'🏁 ফাইনাল চেকলিস্ট',videoLibTitle:'▶️ ভিডিও লাইব্রেরি',listen:'🔊 শুনুন',reading:'{1}-এর মধ্যে {0} পড়ছে',paused:'থামানো আছে',noBnVoice:'এই ডিভাইসে বাংলা ভয়েস নেই। Android-এ Chrome বা PC-তে Microsoft Edge ব্যবহার করো।',noTTS:'এই ব্রাউজারে ভয়েস সাপোর্ট নেই।'}
 };
 const T=(k,...a)=>{let s=(I18N[LANG]||{})[k]||I18N.en[k]||k; a.forEach((v,i)=>{s=s.split('{'+i+'}').join(v)}); return s};
 const L=(o,k)=>(o&&((LANG==='bn'&&o[k+'_bn'])||o[k]))||'';
@@ -396,6 +408,14 @@ function subject(id){
   (c.videos||[]).forEach(([vid,title,len],i)=>S.VID[vid]={id:vid,title,len:len||'',n:i+1});
   all.forEach(t=>t.videos.forEach(v=>(S.V2T[v]=S.V2T[v]||[]).push(t)));
   S.CT=c.classtests||[];
+  S.BN={bodies:{},check:''};
+  if(c.outline_bn){let k=null,inC=false;const ck=[],b={};
+    for(const l of c.outline_bn.replace(/\r/g,'').split('\n')){let m;
+      if(/^# BLOCK /.test(l)){k=null;inC=false;continue}
+      if((m=l.match(/^## (?!#)(.*)$/))){if(/Final-Check/i.test(m[1])){inC=true;k=null;continue}inC=false;const t=m[1].trim();k=(t.match(/^(\d+(?:\.\d+)?)\s/)||[,t])[1];b[k]=[];continue}
+      if(inC) ck.push(l); else if(k) b[k].push(l);}
+    for(const x in b) S.BN.bodies[x]=b[x].join('\n').replace(/(\n\s*-{3,}\s*)+\s*$/,'');
+    S.BN.check=ck.join('\n');}
   return cache[id]=S;
 }
 const doneOf=sid=>store.get(sid+':done',{});
@@ -522,13 +542,13 @@ function pageTopic(S,id){
   const i=S.ORDER.indexOf(t), prev=S.ORDER[i-1], next=S.ORDER[i+1], d=doneOf(S.id);
   let h=`<div class="crumb"><a href="${H(S.id)}">${esc(S.c.short||S.c.name)}</a> · ${esc(t.group?L(t.group,'title'):'')} · ${T('ofN',t.n,S.ORDER.length)}</div><h1>${esc(t.title)}${t.badge?`<span class="badge">${esc(t.badge)}</span>`:''}</h1><div class="actions">`;
   h+=t.videos.length?videoBtns(S,t):`<span class="btn ghost">${T('noVideo')}</span><a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(t.search||t.title)}">${T('searchYT')}</a>`;
-  h+=`<button class="btn ${d[t.id]?'done':''}" data-done="${t.id}">${d[t.id]?T('completed'):T('markDone')}</button></div>`;
+  h+=`<button class="btn ${d[t.id]?'done':''}" data-done="${t.id}">${d[t.id]?T('completed'):T('markDone')}</button><button class="btn listen" data-tts>${T('listen')}</button></div>`;
   if(t.videoNote) h+=`<div class="note info">${t.videoNote}</div>`;
   if(t.note) h+=`<div class="note">${t.note}</div>`;
   const sm=S.c.summaries&&S.c.summaries[t.id];
   if(sm&&(sm[LANG]||sm.en)) h+=`<div class="sum"><h2>${T('summary')}</h2><div class="md">${md(sm[LANG]||sm.en)}</div></div>`;
-  h+=`<div class="card md">${md(t.body)}</div>`;
-  const ex=S.c.examples&&S.c.examples[t.id];
+  h+=`<div class="card md lesson">${md((LANG==='bn'&&S.BN.bodies[t.id])||t.body)}</div>`;
+  const ex=(LANG==='bn'&&S.c.examples_bn&&S.c.examples_bn[t.id])||(S.c.examples&&S.c.examples[t.id]);
   if(ex) h+=`<div class="card ex"><h2>${T('example')}</h2><div class="md">${md(ex)}</div></div>`;
   const cts=S.CT.filter(c=>((S.c.classtestTopics||{})[ctKey(c)]||[]).includes(t.id));
   if(cts.length) h+=`<h2 class="sec">${T('fromCT')} (${cts.length})</h2>`+cts.map(c=>ctCard(S,c,false)).join('');
@@ -561,7 +581,7 @@ function pageCT(S){
 }
 function pageChecklist(S){
   const st=store.get(S.id+':check',{}); let n=0;
-  const html=md(S.CHECK).replace(/<input type="checkbox" class="cb"( checked)?>/g,()=>{const i=n++;return `<input type="checkbox" class="cb" data-ck="${i}"${st[i]?' checked':''}>`});
+  const html=md((LANG==='bn'&&S.BN.check.trim())?S.BN.check:S.CHECK).replace(/<input type="checkbox" class="cb"( checked)?>/g,()=>{const i=n++;return `<input type="checkbox" class="cb" data-ck="${i}"${st[i]?' checked':''}>`});
   const firstSet=Object.keys(S.SETS)[0];
   return `<div class="crumb"><a href="${H(S.id)}">${esc(S.c.short||S.c.name)}</a> · ${T('revision')}</div><h1>🏁 ${T('checklist')}</h1><div class="card md">${html}</div><div class="actions">${firstSet?`<a class="btn primary" href="${H(S.id,'test',firstSet)}">${T('takeMock')}</a>`:''}<a class="btn" href="${H(S.id)}">${T('backPlan')}</a></div>`;
 }
@@ -589,6 +609,7 @@ function route(){
   else if(p[1]==='checklist') html=pageChecklist(S);
   else if(p[1]==='videos') html=pageVideos(S);
   else html=pageSubject(S);
+  ttsStop();
   $('#page').innerHTML=html;
   document.title=S?`${S.c.short||S.c.name} · ${L(DATA.site,'title')}`:L(DATA.site,'title');
   document.documentElement.lang=LANG;
@@ -615,10 +636,47 @@ $('#mClose').onclick=closeModal;
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeSide()}});
 
+/* ================= voice (Web Speech API) ================= */
+const synth=window.speechSynthesis||null;
+const TTS={els:[],i:0,state:'idle',tok:0,rate:+store.get('rate',1)};
+$('#ttsRate').value=String(TTS.rate);
+function pickVoice(){const vs=synth?synth.getVoices():[];const re=LANG==='bn'?/^bn/i:/^en/i;const l=vs.filter(v=>re.test(v.lang));return l.find(v=>/natural|online|google/i.test(v.name))||l.find(v=>/bd/i.test(v.lang))||l[0]||null}
+function ttsBlocks(){return [...document.querySelectorAll('#page .sum h2,#page .sum li,#page .lesson h3,#page .lesson h4,#page .lesson p,#page .lesson li,#page .ex h2,#page .ex .md p,#page .ex .md li,#page .ex .md h3')].filter(e=>!e.closest('pre,table'))}
+function speakable(el){const c=el.cloneNode(true);c.querySelectorAll('ul,ol,pre,table,input').forEach(x=>x.remove());
+  return c.textContent.replace(/[→⟶]/g,LANG==='bn'?', তারপর ':', then ').replace(/[←↑↖⚡🧪📝💡✓✗]/g,' ').replace(/≤/g,LANG==='bn'?' ছোট বা সমান ':' less than or equal to ').replace(/≥/g,LANG==='bn'?' বড় বা সমান ':' greater than or equal to ').replace(/\s+/g,' ').trim()}
+function ttsBar(msg){$('#ttsbar').hidden=TTS.state==='idle';$('#ttsToggle').textContent=TTS.state==='playing'?'⏸':'▶';
+  const n=TTS.els.length;$('#ttsLabel').innerHTML=(TTS.state==='paused'?T('paused'):T('reading',Math.min(TTS.i+1,n),n))+(msg?`<small>${msg}</small>`:'')}
+function ttsStart(){
+  if(!synth){alert(T('noTTS'));return}
+  synth.cancel();TTS.els=ttsBlocks();TTS.i=0;TTS.state='playing';
+  ttsBar(LANG==='bn'&&!pickVoice()?T('noBnVoice'):'');ttsSpeak();
+}
+function ttsSpeak(){
+  document.querySelectorAll('.speaking').forEach(e=>e.classList.remove('speaking'));
+  if(TTS.state!=='playing') return;
+  while(TTS.i<TTS.els.length&&!speakable(TTS.els[TTS.i])) TTS.i++;
+  if(TTS.i>=TTS.els.length){ttsStop();return}
+  const el=TTS.els[TTS.i];el.classList.add('speaking');el.scrollIntoView({block:'center',behavior:'smooth'});
+  const u=new SpeechSynthesisUtterance(speakable(el)),v=pickVoice(),tok=++TTS.tok;
+  if(v)u.voice=v;u.lang=v?v.lang:(LANG==='bn'?'bn-BD':'en-US');u.rate=TTS.rate;
+  u.onend=()=>{if(tok===TTS.tok&&TTS.state==='playing'){TTS.i++;ttsSpeak()}};
+  u.onerror=e=>{if(tok!==TTS.tok||/interrupt|cancel/.test(e.error))return;TTS.i++;ttsSpeak()};
+  synth.speak(u);ttsBar($('#ttsLabel small')?$('#ttsLabel small').textContent:'');
+}
+function ttsPause(){if(TTS.state!=='playing')return;TTS.state='paused';TTS.tok++;synth.cancel();ttsBar()}
+function ttsResume(){if(TTS.state!=='paused')return;TTS.state='playing';ttsSpeak()}
+function ttsStop(){if(TTS.state==='idle')return;TTS.state='idle';TTS.tok++;if(synth)synth.cancel();document.querySelectorAll('.speaking').forEach(e=>e.classList.remove('speaking'));ttsBar()}
+if(synth&&'onvoiceschanged' in synth) synth.onvoiceschanged=()=>{};
+$('#ttsToggle').onclick=()=>TTS.state==='playing'?ttsPause():ttsResume();
+$('#ttsStop').onclick=ttsStop;
+$('#ttsRate').onchange=e=>{TTS.rate=+e.target.value;store.set('rate',TTS.rate);if(TTS.state==='playing'){TTS.tok++;synth.cancel();ttsSpeak()}};
+window.addEventListener('pagehide',()=>{if(synth)synth.cancel()});
+
 /* ================= events ================= */
 document.addEventListener('click',e=>{
   const pl=e.target.closest('[data-play]');
   if(pl){e.preventDefault();play(pl.dataset.play,pl.closest('#mList')?mList:(pl.dataset.list||'').split(',').filter(Boolean));return}
+  if(e.target.closest('[data-tts]')){TTS.state==='idle'?ttsStart():ttsStop();return}
   const lg=e.target.closest('[data-lang]');
   if(lg){LANG=lg.dataset.lang;store.set('lang',LANG);const y=window.scrollY;route();window.scrollTo(0,y);return}
   if(e.target.closest('[data-toggle-ans]')){const all=[...document.querySelectorAll('details.ans')];const open=!all.every(x=>x.open);all.forEach(x=>x.open=open);return}

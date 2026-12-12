@@ -23,7 +23,13 @@
     "examples": "examples.md",
     "classtests": "classtests.md",
     "videos": "videos.json",
-    "summaries": "summaries.md"
+    "summaries": "summaries.md",
+    "outline_bn": [
+      "bn/outline_1.md",
+      "bn/outline_2.md",
+      "bn/outline_extra.md"
+    ],
+    "examples_bn": "bn/examples.md"
   },
   "plan": [
     {

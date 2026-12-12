@@ -39,6 +39,8 @@ def load_subject(folder: Path):
     cfg["test"] = read("tests", "tests.md")
     cfg["answers"] = answers
     cfg["examples"] = sections(read("examples", "examples.md"))
+    cfg["outline_bn"] = read("outline_bn")
+    cfg["examples_bn"] = sections(read("examples_bn"))
 
     summaries = {}
     for key, body in sections(read("summaries", "summaries.md")).items():
