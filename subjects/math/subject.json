@@ -1,0 +1,94 @@
+{
+  "id": "math",
+  "order": 2,
+  "name": "Mathematics",
+  "name_bn": "গণিত (Mathematics)",
+  "short": "Math",
+  "emoji": "🧮",
+  "color": "#0e7490",
+  "exam": "2026-12-15",
+  "examTime": "14:00",
+  "description": "Linear Algebra (1 Q) + Complex Analysis (2 Q) + Statistics (3 Q). Built from the class notes and the teacher's suggestion.",
+  "description_bn": "Linear Algebra (১টা প্রশ্ন) + Complex Analysis (২টা) + Statistics (৩টা)। Class note আর teacher-এর suggestion থেকে বানানো।",
+  "files": {
+    "index": "index.md",
+    "outline": ["outline_A.md", "outline_B.md", "outline_C.md"],
+    "tests": "tests.md",
+    "answers": ["answers_A.md", "answers_B.md", "answers_C.md"],
+    "examples": ["examples_A.md", "examples_B.md", "examples_C.md"],
+    "summaries": ["summaries_A.md", "summaries_B.md", "summaries_C.md"],
+    "outline_bn": ["bn/outline_A.md", "bn/outline_B.md", "bn/outline_C.md"],
+    "examples_bn": ["bn/examples_A.md", "bn/examples_B.md", "bn/examples_C.md"],
+    "answers_bn": ["bn/answers_A.md", "bn/answers_B.md", "bn/answers_C.md"]
+  },
+  "plan": [
+    {
+      "title": "🌙 Now · Mon 14 Dec, 02:40–03:15 · Read this, then sleep",
+      "title_bn": "🌙 এখন · সোম ১৪ ডিসেম্বর, ০২:৪০–০৩:১৫ · এটা পড়ো, তারপর ঘুম",
+      "note": "35 minutes: learn the exam pattern and what to prioritise. Then sleep until about 09:00. A tired brain cannot do residues.",
+      "note_bn": "৩৫ মিনিট: exam pattern আর কোনটা আগে পড়তে হবে সেটা জেনে নাও। তারপর ০৯:০০ পর্যন্ত ঘুমাও। ক্লান্ত মাথায় residue হয় না।",
+      "topics": ["0.1"]
+    },
+    {
+      "title": "⏰ Block 1 · Mon 14 Dec, 09:30–12:30 · Part A: Linear Algebra (1 question)",
+      "title_bn": "⏰ Block 1 · সোম ১৪ ডিসেম্বর, ০৯:৩০–১২:৩০ · Part A: Linear Algebra (১টা প্রশ্ন)",
+      "note": "3 hours. A1 Determinants 20 min → A2 Systems 15 min → A3 Inverse 40 min → A4 Cramer 25 min → A5 Linear transformation 20 min → A6 Eigenvalues 60 min (a possible big λ question). Lunch 12:30–13:30.",
+      "note_bn": "৩ ঘণ্টা। A1 Determinant ২০ মি → A2 System ১৫ মি → A3 Inverse ৪০ মি → A4 Cramer ২৫ মি → A5 Linear transformation ২০ মি → A6 Eigenvalue ৬০ মি (big λ question হতে পারে)। Lunch ১২:৩০–১৩:৩০।",
+      "topics": ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6"]
+    },
+    {
+      "title": "⏰ Block 2 · Mon 14 Dec, 13:30–18:30 · Part B: Complex Analysis (2 questions)",
+      "title_bn": "⏰ Block 2 · সোম ১৪ ডিসেম্বর, ১৩:৩০–১৮:৩০ · Part B: Complex Analysis (২টা প্রশ্ন)",
+      "note": "5 hours, the biggest block, because every class problem here can come. B1 15 min → B2 10 → B3 C-R 50 → B4 f(z), harmonic 50 (Problem 9 is a must) → B5 Taylor 20 → B6 Zeros 20 → B7 Singularities 35 → B8 Residues 25 → B9 Residue theorem 55. Take a 10-minute break every hour. Dinner 18:30–19:30.",
+      "note_bn": "৫ ঘণ্টা, সবচেয়ে বড় block, কারণ এখানের সব class problem আসতে পারে। B1 ১৫ মি → B2 ১০ → B3 C-R ৫০ → B4 f(z), harmonic ৫০ (Problem 9 must) → B5 Taylor ২০ → B6 Zero ২০ → B7 Singularity ৩৫ → B8 Residue ২৫ → B9 Residue theorem ৫৫। প্রতি ঘণ্টায় ১০ মিনিট break। Dinner ১৮:৩০–১৯:৩০।",
+      "topics": ["2.1", "2.2", "2.3", "2.4", "2.5", "2.6", "2.7", "2.8", "2.9"]
+    },
+    {
+      "title": "⏰ Block 3 · Mon 14 Dec, 19:30–23:00 · Part C: Statistics (3 questions)",
+      "title_bn": "⏰ Block 3 · সোম ১৪ ডিসেম্বর, ১৯:৩০–২৩:০০ · Part C: Statistics (৩টা প্রশ্ন)",
+      "note": "3.5 hours. C1 Binomial theorem 20 min → C2 Dice 30 → C3 Mean & variance 20 → C4a Binomial distribution 30 → C4b Poisson 60 (the likely big λ question: learn both proofs) → C4c Normal 40. Then sleep 23:30 → 06:30. Sleep is part of the plan.",
+      "note_bn": "৩.৫ ঘণ্টা। C1 Binomial theorem ২০ মি → C2 Dice ৩০ → C3 Mean, variance ২০ → C4a Binomial distribution ৩০ → C4b Poisson ৬০ (big λ question হওয়ার chance বেশি: দুটো proof-ই শেখো) → C4c Normal ৪০। তারপর ঘুম ২৩:৩০ → ০৬:৩০। ঘুমও plan-এর অংশ।",
+      "topics": ["3.1", "3.2", "3.3", "3.4", "3.5", "3.6"]
+    },
+    {
+      "title": "🎯 Block 4 · Tue 15 Dec, 07:00–12:00 · Mock paper + revision",
+      "title_bn": "🎯 Block 4 · মঙ্গল ১৫ ডিসেম্বর, ০৭:০০–১২:০০ · Mock paper + revision",
+      "note": "07:00–09:00 write Mock Test Set D (the full exam pattern) with a timer, no peeking. 09:00–10:00 check it against the answers and redo every mistake. 10:00–11:00 re-solve your Class Test questions. 11:00–12:00 the 1-minute summaries + Final-Check checklist. Lunch at 12:00, leave by 13:15. Exam at 14:00.",
+      "note_bn": "০৭:০০–০৯:০০ timer দিয়ে Mock Test Set D (পুরো exam pattern) লেখো, উত্তর দেখবে না। ০৯:০০–১০:০০ answer মিলিয়ে প্রতিটা ভুল আবার করো। ১০:০০–১১:০০ Class Test-এর প্রশ্নগুলো আবার solve করো। ১১:০০–১২:০০ ১ মিনিটের summary আর Final-Check checklist। ১২:০০-তে lunch, ১৩:১৫-এর মধ্যে বের হও। Exam ১৪:০০-তে।",
+      "topics": []
+    }
+  ],
+  "topics": {
+    "0.1": {"short": "Start Here: Exam Pattern", "qs": []},
+    "1.1": {"short": "A1 Determinants", "qs": ["A1"]},
+    "1.2": {"short": "A2 Systems & Augmented Matrix", "qs": ["A2"]},
+    "1.3": {"short": "A3 Inverse Matrix", "qs": ["A3", "A5"]},
+    "1.4": {"short": "A4 Cramer's Rule", "qs": ["A4"], "badge": "Must know"},
+    "1.5": {"short": "A5 Linear Transformation", "qs": ["A6", "D1"]},
+    "1.6": {"short": "A6 Eigenvalues & Eigenvectors", "qs": ["A7", "A8", "A9", "D1"], "badge": "Big λ?"},
+    "2.1": {"short": "B1 Complex Number Basics", "qs": []},
+    "2.2": {"short": "B2 Analytic / Holomorphic", "qs": ["B7"]},
+    "2.3": {"short": "B3 Cauchy–Riemann Equations", "qs": ["B1", "B2", "B3", "B4"]},
+    "2.4": {"short": "B4 Finding f(z), Harmonic", "qs": ["B5", "B6", "D2"], "badge": "Must Q"},
+    "2.5": {"short": "B5 Taylor Series", "qs": ["B9"]},
+    "2.6": {"short": "B6 Zeros", "qs": ["B8"]},
+    "2.7": {"short": "B7 Singularities", "qs": ["B7", "D2"]},
+    "2.8": {"short": "B8 Residues", "qs": ["B10", "D3"]},
+    "2.9": {"short": "B9 Residue Theorem", "qs": ["B10", "B11", "B12", "D3"]},
+    "3.1": {"short": "C1 Binomial Theorem", "qs": ["C1", "D6"]},
+    "3.2": {"short": "C2 Probability with Dice", "qs": ["C2", "D4"]},
+    "3.3": {"short": "C3 Mean & Variance", "qs": ["C3"]},
+    "3.4": {"short": "C4a Binomial Distribution", "qs": ["C4", "C5", "D4"]},
+    "3.5": {"short": "C4b Poisson (λ)", "qs": ["C6", "C7", "C8", "C9", "D5"], "badge": "Big λ"},
+    "3.6": {"short": "C4c Normal (Gaussian)", "qs": ["C10", "D6"]}
+  },
+  "keyNotes": [
+    "<b>Eigenvectors (class example 2):</b> the note gets v = (0, 0, 0) for λ = 6 and λ = 3. That is impossible: z is free. The right answers are (0, 0, 1) and (3, −3, 7). The note also writes 5 − λ instead of 6 − λ in the corner.",
+    "<b>f(z) Problem 8:</b> u = x³ − 3x²y + 3xy² + y³ is not harmonic, so no analytic f exists. The intended u = x³ − 3x²y − 3xy² + y³ gives f(z) = (1 + i)z³ + C.",
+    "<b>Residue Problem 4:</b> the answer is iπ²/2 (residue π/4), not π²(π + 1)i/4.",
+    "<b>Inverse example 1:</b> the third row is 30 − 3 − 6 = 21, not 31. The final answer (1, 2, 3) is still right.",
+    "<b>Inverse example 2:</b> the factor is 1/21, not 1/25.",
+    "<b>4-variable system:</b> the last row of the augmented matrix is +5, not −5.",
+    "<b>4×4 determinant:</b> with 9 in the top-right corner the answer is 1586 (with 3 it would be 422)."
+  ]
+}

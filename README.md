@@ -28,4 +28,6 @@ A one-page study site for final exams: notes, 1-minute summaries (English and �
 
 Markdown supported: headings, **bold**, *italic*, lists, tables, `> quotes`, `- [ ]` checkboxes, and fenced code blocks (``` … ```) for tree and graph diagrams. `[3]` becomes a "3 marks" badge.
 
-**Maths:** write powers as `2^i`, `2^(h+1)` or `n²`, and log bases as `log2 n`, `log_k n` or `log₂ n`. The page shows them in textbook form: 2<sup>i</sup>, 2<sup>h+1</sup>, log<sub>2</sub> n. Code blocks are left as they are.
+**Maths:** for maths-heavy subjects, write LaTeX between dollar signs and the page draws it like a textbook (KaTeX, stored in `vendor/katex`, works offline): inline `$\dfrac{1}{|A|}\,\text{adj}(A)$`, display `$$\oint_C f(z)\,dz = 2\pi i \sum \text{Res}$$` (keep a `$$` formula on one line). Matrices: `\begin{bmatrix} 1 & 2 \\ 5 & 4 \end{bmatrix}`. Inside a table, use `\lvert A \rvert` instead of `|A|`. Plain text like `2^i`, `log2 n` or `n²` is also shown as a superscript or subscript.
+
+**Exam time:** add `"examTime": "14:00"` next to `"exam"` in subject.json and the countdown shows hours and minutes on the last days.

@@ -253,6 +253,9 @@ html[lang=bn] body{line-height:1.85}
   .tlist,.subjects,.quick{grid-template-columns:1fr}
 }
 .md sup,.md sub,.sum sup,.sum sub{font-size:.75em;line-height:0;position:relative;vertical-align:baseline}.md sup,.sum sup{top:-.5em}.md sub,.sum sub{top:.3em}
+.km.kd{display:block;overflow-x:auto;overflow-y:hidden;margin:8px 0;padding:4px 0;-webkit-overflow-scrolling:touch}
+.km .katex{font-size:1.08em}.km.kd .katex{font-size:1.12em}td .km .katex,th .km .katex{font-size:1em}
+.km:not(.kx){font-family:ui-monospace,monospace;font-size:.92em;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -275,6 +278,8 @@ html[lang=bn] body{line-height:1.85}
   </div>
 </div>
 
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script src="vendor/katex/katex.min.js"></script>
 <script>
 const DATA = /*__DATA__*/;
 const $ = s => document.querySelector(s);
@@ -283,6 +288,8 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const slug = s => s.toLowerCase().replace(/<[^>]+>/g,'').replace(/[^\w]+/g,'-').replace(/^-|-$/g,'');
 function inline(s){
+  const M=[];
+  s = String(s).replace(/\$\$([^$]+)\$\$|\$([^$\n]+?)\$/g,(_,d,t)=>{M.push([d!=null,d!=null?d:t]);return '\u0001'+(M.length-1)+'\u0002'});
   s = esc(s);
   s = s.replace(/`([^`]+)`/g,'<code>$1</code>');
   s = s.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
@@ -290,8 +297,21 @@ function inline(s){
   s = s.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
   s = s.replace(/<strong>\[(CT[^\]]*)\]<\/strong>/g,'<span class="ct">$1</span>');
   s = s.replace(/\[(\d)\]/g,'<span class="mk">$1 '+T('marks')+'</span>');
-  return s.split(/(<code>[\s\S]*?<\/code>)/).map((x,i)=>i%2?x:mathify(x)).join('');
+  s = s.split(/(<code>[\s\S]*?<\/code>)/).map((x,i)=>i%2?x:mathify(x)).join('');
+  return s.replace(/\u0001(\d+)\u0002/g,(_,k)=>{const [d,t]=M[k];return `<span class="km${d?' kd':''}" data-tex="${esc(t)}">${esc(d?'$$'+t+'$$':'$'+t+'$')}</span>`});
 }
+/* KaTeX: draw every .km span (falls back to the raw TeX if KaTeX did not load) */
+function typeset(root){
+  if(!window.katex) return;
+  root.querySelectorAll('.km:not(.kx)').forEach(e=>{try{katex.render(e.dataset.tex,e,{displayMode:e.classList.contains('kd'),throwOnError:false,output:'html',strict:false})}catch(x){}e.classList.add('kx')});
+  requestAnimationFrame(()=>fitMath(root));
+}
+/* shrink a display formula that is wider than the phone screen (down to 70%), scroll beyond that */
+function fitMath(root){root.querySelectorAll('.km.kd').forEach(e=>{const k=e.querySelector('.katex');if(!k||!e.clientWidth)return;k.style.fontSize='';
+  const r=e.clientWidth/k.scrollWidth;if(r<1)k.style.fontSize=(1.12*Math.max(r*0.98,0.7))+'em'})}
+addEventListener('resize',()=>fitMath(document))
+document.addEventListener('toggle',e=>{if(e.target.open)fitMath(e.target)},true);
+
 /* textbook maths: 2^i, 2^(h+1), V², 2ʰ⁺¹ -> superscript; log2, log₂, log_k -> subscript */
 const SUP={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','ⁱ':'i','ⁿ':'n','ᵐ':'m','ʰ':'h','ᵏ':'k','⁺':'+','⁻':'−','⁽':'(','⁾':')'};
 const SUB={'₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9','ᵢ':'i','ₙ':'n','ₖ':'k','ₘ':'m','₊':'+','₋':'−'};
@@ -301,7 +321,7 @@ function mathify(s){
   s = s.replace(/\^\(([^()]+)\)/g,'<sup>$1</sup>').replace(/\^([\w.+\-−]*\w)/g,'<sup>$1</sup>');
   s = s.replace(SUPRX,m=>'<sup>'+[...m].map(c=>SUP[c]).join('')+'</sup>');
   s = s.replace(SUBRX,m=>'<sub>'+[...m].map(c=>SUB[c]).join('')+'</sub>');
-  s = s.replace(/\blog_?(\d+|[a-z](?![a-z]))/g,'log<sub>$1</sub>');
+  s = s.replace(/\blog(?:_([a-z0-9]+)|(\d+))/g,(_,a,b)=>'log<sub>'+(a||b)+'</sub>');
   return s;
 }
 const BLOCK = /^(\s*```|#{1,6}\s|\s*>|\s*\||\s*([-*+]|\d+\.)\s+|\s*(-{3,}|\*{3,})\s*$)/;
@@ -323,7 +343,9 @@ function md(src){
   return out.join('\n');
 }
 function table(rows){
-  const cells=r=>r.trim().replace(/^\|/,'').replace(/\|$/,'').split(/(?<!\\)\|/).map(c=>c.trim().replace(/\\\|/g,'|'));
+  const cells=r=>{const t=r.trim().replace(/^\|/,'').replace(/\|$/,'');const o=[];let cur='',inM=false;
+    for(let i=0;i<t.length;i++){const ch=t[i];if(ch==='$')inM=!inM;if(ch==='|'&&!inM&&t[i-1]!=='\\'){o.push(cur);cur='';continue}cur+=ch}
+    o.push(cur);return o.map(c=>c.trim().replace(/\\\|/g,'|'))};
   const sep = rows[1] && /^[\s|:-]+$/.test(rows[1]);
   let h='<div class="tw"><table><thead><tr>'+cells(rows[0]).map(c=>'<th>'+inline(c)+'</th>').join('')+'</tr></thead><tbody>';
   for(const r of rows.slice(sep?2:1)) h+='<tr>'+cells(r).map(c=>'<td>'+inline(c)+'</td>').join('')+'</tr>';
@@ -361,8 +383,8 @@ const store={get(k,d){try{const v=localStorage.getItem('hub:'+k);return v==null?
 /* ================= language ================= */
 let LANG=store.get('lang','en');
 const I18N={
- en:{subjects:'Subjects',topicsDone:'{0} of {1} topics done',exam:'Exam',search:'Search topics…',subjectHome:'Subject home',videoLib:'Video library',allSubjects:'All subjects',mockTests:'Mock tests',answerKey:'Answer key + corrections',classTests:'Class tests',ctQA:'Class test questions + answers',revision:'Revision',checklist:'Final-check checklist',home:'Home',topics:'Topics',tests:'Tests',videos:'Videos',start:'Start',cont:'Continue',takeMock:'Take a mock test',allVideos:'All videos',markDone:'Mark as complete',completed:'✓ Completed',showAns:'💡 Show answer',toggleAll:'💡 Show / hide all answers',prev:'← Previous',next:'Next →',example:'🧪 Worked example',fromCT:'🎓 From your class tests',fromMock:'📝 From the mock papers',noVideo:'No video for this topic in the playlist',searchYT:'🔎 Search YouTube ↗',summary:'⚡ 1-minute summary',howTo:'<b>How to use it:</b> answer on paper first, then press <b>Show answer</b>. The topic link on each question opens the notes and video.',ctNote:'<b>Questions typed from photos of the papers.</b> Try each one on paper first, then open the answer.',ctTitle:'🎓 Class test questions & answers',keyTitle:'✅ Answer-key checkpoints',corrections:'Corrections and notes (checked by hand):',tapVideo:'Tap any video to watch it here. The tags show which topic each video covers.',vidsForTopics:'Videos for your topics',extraVids:'Extra videos',extra:'Extra',qsWithAns:'{0} questions with answers',ctCard:'{0} real questions with full answers',keyCard:'Self-marking checkpoints and corrections',checkCard:'Use it the evening before the exam',origPlan:'📚 Original study plan (index file)',noVid:'no video',daysToGo:'{0} days to go',tomorrow:'tomorrow',today:'today. Good luck!',finished:'finished',ofN:'{0} of {1}',marks:'marks',topic:'Topic',set:'Set',mockTest:'Mock test',selfMark:'Self-marking',realQs:'Real questions from your class tests',backPlan:'Back to the study plan',nMock:'{0} mock tests',nTopics:'{0}/{1} topics',soon:'Coming soon',nSubjects:'{0} subjects',finalExam:'Final exam',mockSet:'Mock Set {0}',classTestsCard:'🎓 Class tests',answerKeyCard:'✅ Answer key',checklistCard:'🏁 Final checklist',videoLibTitle:'▶️ Video library',listen:'🔊 Listen',reading:'Reading {0} of {1}',paused:'Paused',noBnVoice:'No Bangla voice on this device. Use Chrome on Android or Microsoft Edge on PC.',noTTS:'Voice is not supported in this browser.'},
- bn:{subjects:'বিষয়সমূহ',topicsDone:'{1}টার মধ্যে {0}টা টপিক শেষ',exam:'পরীক্ষা',search:'টপিক খুঁজুন…',subjectHome:'বিষয়ের হোম',videoLib:'ভিডিও লাইব্রেরি',allSubjects:'সব বিষয়',mockTests:'মক টেস্ট',answerKey:'উত্তর ও সংশোধনী',classTests:'ক্লাস টেস্ট',ctQA:'ক্লাস টেস্টের প্রশ্ন ও উত্তর',revision:'রিভিশন',checklist:'ফাইনাল চেকলিস্ট',home:'হোম',topics:'টপিক',tests:'টেস্ট',videos:'ভিডিও',start:'শুরু করো',cont:'চালিয়ে যাও',takeMock:'মক টেস্ট দাও',allVideos:'সব ভিডিও',markDone:'শেষ হয়েছে চিহ্ন দাও',completed:'✓ শেষ হয়েছে',showAns:'💡 উত্তর দেখো',toggleAll:'💡 সব উত্তর দেখাও / লুকাও',prev:'← আগের',next:'পরের →',example:'🧪 উদাহরণসহ সমাধান',fromCT:'🎓 তোমাদের ক্লাস টেস্ট থেকে',fromMock:'📝 মক টেস্ট থেকে',noVideo:'এই টপিকের ভিডিও প্লেলিস্টে নেই',searchYT:'🔎 YouTube-এ খুঁজুন ↗',summary:'⚡ ১ মিনিটে সারসংক্ষেপ',howTo:'<b>কীভাবে ব্যবহার করবে:</b> আগে খাতায় উত্তর লেখো, তারপর <b>উত্তর দেখো</b> চাপো। প্রতিটি প্রশ্নের টপিক লিংকে নোট আর ভিডিও আছে।',ctNote:'<b>প্রশ্নগুলো প্রশ্নপত্রের ছবি থেকে টাইপ করা।</b> আগে নিজে খাতায় চেষ্টা করো, তারপর উত্তর দেখো।',ctTitle:'🎓 ক্লাস টেস্টের প্রশ্ন ও উত্তর',keyTitle:'✅ উত্তর মিলিয়ে দেখো',corrections:'সংশোধনী ও নোট (হাতে যাচাই করা):',tapVideo:'যেকোনো ভিডিওতে চাপ দিলে এখানেই চলবে। ট্যাগ দেখে বুঝবে কোন টপিকের ভিডিও।',vidsForTopics:'টপিকের ভিডিও',extraVids:'অতিরিক্ত ভিডিও',extra:'অতিরিক্ত',qsWithAns:'{0}টা প্রশ্ন, উত্তরসহ',ctCard:'{0}টা আসল প্রশ্ন, পূর্ণ উত্তরসহ',keyCard:'নিজে নম্বর মিলাও, সংশোধনীসহ',checkCard:'পরীক্ষার আগের সন্ধ্যায় ব্যবহার করো',origPlan:'📚 মূল স্টাডি প্ল্যান',noVid:'ভিডিও নেই',daysToGo:'আর {0} দিন বাকি',tomorrow:'আগামীকাল',today:'আজ। শুভকামনা!',finished:'শেষ',ofN:'{1}-এর মধ্যে {0}',marks:'নম্বর',topic:'টপিক',set:'সেট',mockTest:'মক টেস্ট',selfMark:'নিজে যাচাই',realQs:'তোমাদের ক্লাস টেস্টের আসল প্রশ্ন',backPlan:'স্টাডি প্ল্যানে ফেরো',nMock:'{0}টা মক টেস্ট',nTopics:'{0}/{1} টপিক',soon:'শীঘ্রই আসছে',nSubjects:'{0}টা বিষয়',finalExam:'ফাইনাল পরীক্ষা',mockSet:'মক সেট {0}',classTestsCard:'🎓 ক্লাস টেস্ট',answerKeyCard:'✅ উত্তর',checklistCard:'🏁 ফাইনাল চেকলিস্ট',videoLibTitle:'▶️ ভিডিও লাইব্রেরি',listen:'🔊 শুনুন',reading:'{1}-এর মধ্যে {0} পড়ছে',paused:'থামানো আছে',noBnVoice:'এই ডিভাইসে বাংলা ভয়েস নেই। Android-এ Chrome বা PC-তে Microsoft Edge ব্যবহার করো।',noTTS:'এই ব্রাউজারে ভয়েস সাপোর্ট নেই।'}
+ en:{subjects:'Subjects',topicsDone:'{0} of {1} topics done',exam:'Exam',search:'Search topics…',subjectHome:'Subject home',videoLib:'Video library',allSubjects:'All subjects',mockTests:'Mock tests',answerKey:'Answer key + corrections',classTests:'Class tests',ctQA:'Class test questions + answers',revision:'Revision',checklist:'Final-check checklist',home:'Home',topics:'Topics',tests:'Tests',videos:'Videos',start:'Start',cont:'Continue',takeMock:'Take a mock test',allVideos:'All videos',markDone:'Mark as complete',completed:'✓ Completed',showAns:'💡 Show answer',toggleAll:'💡 Show / hide all answers',prev:'← Previous',next:'Next →',example:'🧪 Worked example',fromCT:'🎓 From your class tests',fromMock:'📝 From the mock papers',noVideo:'No video for this topic in the playlist',searchYT:'🔎 Search YouTube ↗',summary:'⚡ 1-minute summary',howTo:'<b>How to use it:</b> answer on paper first, then press <b>Show answer</b>. The topic link on each question opens the notes and video.',ctNote:'<b>Questions typed from photos of the papers.</b> Try each one on paper first, then open the answer.',ctTitle:'🎓 Class test questions & answers',keyTitle:'✅ Answer-key checkpoints',corrections:'Corrections and notes (checked by hand):',tapVideo:'Tap any video to watch it here. The tags show which topic each video covers.',vidsForTopics:'Videos for your topics',extraVids:'Extra videos',extra:'Extra',qsWithAns:'{0} questions with answers',ctCard:'{0} real questions with full answers',keyCard:'Self-marking checkpoints and corrections',checkCard:'Use it the evening before the exam',origPlan:'📚 Original study plan (index file)',noVid:'no video',daysToGo:'{0} days to go',hoursToGo:'{0} h {1} min to go',tomorrow:'tomorrow',today:'today. Good luck!',finished:'finished',ofN:'{0} of {1}',marks:'marks',topic:'Topic',set:'Set',mockTest:'Mock test',selfMark:'Self-marking',realQs:'Real questions from your class tests',backPlan:'Back to the study plan',nMock:'{0} mock tests',nTopics:'{0}/{1} topics',soon:'Coming soon',nSubjects:'{0} subjects',finalExam:'Final exam',mockSet:'Mock Set {0}',classTestsCard:'🎓 Class tests',answerKeyCard:'✅ Answer key',checklistCard:'🏁 Final checklist',videoLibTitle:'▶️ Video library',listen:'🔊 Listen',reading:'Reading {0} of {1}',paused:'Paused',noBnVoice:'No Bangla voice on this device. Use Chrome on Android or Microsoft Edge on PC.',noTTS:'Voice is not supported in this browser.'},
+ bn:{subjects:'বিষয়সমূহ',topicsDone:'{1}টার মধ্যে {0}টা টপিক শেষ',exam:'পরীক্ষা',search:'টপিক খুঁজুন…',subjectHome:'বিষয়ের হোম',videoLib:'ভিডিও লাইব্রেরি',allSubjects:'সব বিষয়',mockTests:'মক টেস্ট',answerKey:'উত্তর ও সংশোধনী',classTests:'ক্লাস টেস্ট',ctQA:'ক্লাস টেস্টের প্রশ্ন ও উত্তর',revision:'রিভিশন',checklist:'ফাইনাল চেকলিস্ট',home:'হোম',topics:'টপিক',tests:'টেস্ট',videos:'ভিডিও',start:'শুরু করো',cont:'চালিয়ে যাও',takeMock:'মক টেস্ট দাও',allVideos:'সব ভিডিও',markDone:'শেষ হয়েছে চিহ্ন দাও',completed:'✓ শেষ হয়েছে',showAns:'💡 উত্তর দেখো',toggleAll:'💡 সব উত্তর দেখাও / লুকাও',prev:'← আগের',next:'পরের →',example:'🧪 উদাহরণসহ সমাধান',fromCT:'🎓 তোমাদের ক্লাস টেস্ট থেকে',fromMock:'📝 মক টেস্ট থেকে',noVideo:'এই টপিকের ভিডিও প্লেলিস্টে নেই',searchYT:'🔎 YouTube-এ খুঁজুন ↗',summary:'⚡ ১ মিনিটে সারসংক্ষেপ',howTo:'<b>কীভাবে ব্যবহার করবে:</b> আগে খাতায় উত্তর লেখো, তারপর <b>উত্তর দেখো</b> চাপো। প্রতিটি প্রশ্নের টপিক লিংকে নোট আর ভিডিও আছে।',ctNote:'<b>প্রশ্নগুলো প্রশ্নপত্রের ছবি থেকে টাইপ করা।</b> আগে নিজে খাতায় চেষ্টা করো, তারপর উত্তর দেখো।',ctTitle:'🎓 ক্লাস টেস্টের প্রশ্ন ও উত্তর',keyTitle:'✅ উত্তর মিলিয়ে দেখো',corrections:'সংশোধনী ও নোট (হাতে যাচাই করা):',tapVideo:'যেকোনো ভিডিওতে চাপ দিলে এখানেই চলবে। ট্যাগ দেখে বুঝবে কোন টপিকের ভিডিও।',vidsForTopics:'টপিকের ভিডিও',extraVids:'অতিরিক্ত ভিডিও',extra:'অতিরিক্ত',qsWithAns:'{0}টা প্রশ্ন, উত্তরসহ',ctCard:'{0}টা আসল প্রশ্ন, পূর্ণ উত্তরসহ',keyCard:'নিজে নম্বর মিলাও, সংশোধনীসহ',checkCard:'পরীক্ষার আগের সন্ধ্যায় ব্যবহার করো',origPlan:'📚 মূল স্টাডি প্ল্যান',noVid:'ভিডিও নেই',daysToGo:'আর {0} দিন বাকি',hoursToGo:'আর {0} ঘণ্টা {1} মিনিট বাকি',tomorrow:'আগামীকাল',today:'আজ। শুভকামনা!',finished:'শেষ',ofN:'{1}-এর মধ্যে {0}',marks:'নম্বর',topic:'টপিক',set:'সেট',mockTest:'মক টেস্ট',selfMark:'নিজে যাচাই',realQs:'তোমাদের ক্লাস টেস্টের আসল প্রশ্ন',backPlan:'স্টাডি প্ল্যানে ফেরো',nMock:'{0}টা মক টেস্ট',nTopics:'{0}/{1} টপিক',soon:'শীঘ্রই আসছে',nSubjects:'{0}টা বিষয়',finalExam:'ফাইনাল পরীক্ষা',mockSet:'মক সেট {0}',classTestsCard:'🎓 ক্লাস টেস্ট',answerKeyCard:'✅ উত্তর',checklistCard:'🏁 ফাইনাল চেকলিস্ট',videoLibTitle:'▶️ ভিডিও লাইব্রেরি',listen:'🔊 শুনুন',reading:'{1}-এর মধ্যে {0} পড়ছে',paused:'থামানো আছে',noBnVoice:'এই ডিভাইসে বাংলা ভয়েস নেই। Android-এ Chrome বা PC-তে Microsoft Edge ব্যবহার করো।',noTTS:'এই ব্রাউজারে ভয়েস সাপোর্ট নেই।'}
 };
 const T=(k,...a)=>{let s=(I18N[LANG]||{})[k]||I18N.en[k]||k; a.forEach((v,i)=>{s=s.split('{'+i+'}').join(v)}); return s};
 const L=(o,k)=>(o&&((LANG==='bn'&&o[k+'_bn'])||o[k]))||'';
@@ -436,6 +458,10 @@ function progress(S){const d=doneOf(S.id);const n=S.ORDER.filter(t=>d[t.id]).len
 function examInfo(c){
   if(!c.exam) return '';
   const [y,mo,d]=c.exam.split('-').map(Number), E=new Date(y,mo-1,d);
+  if(c.examTime){const [hh,mi]=c.examTime.split(':').map(Number);const X=new Date(y,mo-1,d,hh,mi);const h=(X-new Date())/36e5;
+    const tm=X.toLocaleTimeString(LANG==='bn'?'bn-BD':'en-US',{hour:'numeric',minute:'2-digit'});
+    if(h>0&&h<72) return `${E.toDateString()}, ${tm} · ${T('hoursToGo',Math.floor(h),Math.floor((h%1)*60))}`;
+    if(h<=0&&h>-3) return `${E.toDateString()}, ${tm} · ${T('today')}`;}
   const days=Math.round((E-new Date(new Date().toDateString()))/864e5);
   const when=days>1?T('daysToGo',days):days===1?T('tomorrow'):days===0?T('today'):T('finished');
   return `${E.toDateString()} · ${when}`;
@@ -538,7 +564,7 @@ function pageSubject(S){
   h+='</div></div>';
   for(const g of S.GROUPS){
     h+=`<div class="plan"><div class="ph"><h2>${esc(L(g,'title'))}</h2></div>${g.note?`<p>${esc(L(g,'note'))}</p>`:''}<div class="tlist">`;
-    for(const t of g.topics) h+=`<a class="tl ${d[t.id]?'done':''}" href="${H(S.id,'t',t.id)}"><span class="n">${d[t.id]?'✓':t.n}</span><span class="t">${esc(t.short)}${t.badge?`<span class="badge">${esc(t.badge)}</span>`:''}</span><span class="s">${t.videos.length?'▶ '+t.videos.length:T('noVid')}</span></a>`;
+    for(const t of g.topics) h+=`<a class="tl ${d[t.id]?'done':''}" href="${H(S.id,'t',t.id)}"><span class="n">${d[t.id]?'✓':t.n}</span><span class="t">${esc(t.short)}${t.badge?`<span class="badge">${esc(t.badge)}</span>`:''}</span><span class="s">${t.videos.length?'▶ '+t.videos.length:(Object.keys(S.VID).length?T('noVid'):'')}</span></a>`;
     h+='</div></div>';
   }
   h+='<div class="quick">';
@@ -554,7 +580,7 @@ function pageTopic(S,id){
   const t=S.T[id]; if(!t) return pageSubject(S);
   const i=S.ORDER.indexOf(t), prev=S.ORDER[i-1], next=S.ORDER[i+1], d=doneOf(S.id);
   let h=`<div class="crumb"><a href="${H(S.id)}">${esc(S.c.short||S.c.name)}</a> · ${esc(t.group?L(t.group,'title'):'')} · ${T('ofN',t.n,S.ORDER.length)}</div><h1>${esc(t.title)}${t.badge?`<span class="badge">${esc(t.badge)}</span>`:''}</h1><div class="actions">`;
-  h+=t.videos.length?videoBtns(S,t):`<span class="btn ghost">${T('noVideo')}</span><a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(t.search||t.title)}">${T('searchYT')}</a>`;
+  h+=t.videos.length?videoBtns(S,t):`${Object.keys(S.VID).length?`<span class="btn ghost">${T('noVideo')}</span>`:''}<a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(t.search||t.title)}">${T('searchYT')}</a>`;
   h+=`<button class="btn ${d[t.id]?'done':''}" data-done="${t.id}">${d[t.id]?T('completed'):T('markDone')}</button><button class="btn listen" data-tts>${T('listen')}</button></div>`;
   if(t.videoNote) h+=`<div class="note info">${t.videoNote}</div>`;
   if(t.note) h+=`<div class="note">${mathify(t.note)}</div>`;
@@ -623,7 +649,7 @@ function route(){
   else if(p[1]==='videos') html=pageVideos(S);
   else html=pageSubject(S);
   ttsStop();
-  $('#page').innerHTML=html;
+  $('#page').innerHTML=html; typeset($('#page'));
   document.title=S?`${S.c.short||S.c.name} · ${L(DATA.site,'title')}`:L(DATA.site,'title');
   document.documentElement.lang=LANG;
   renderChrome(S);
@@ -655,7 +681,20 @@ const TTS={els:[],i:0,state:'idle',tok:0,rate:+store.get('rate',1)};
 $('#ttsRate').value=String(TTS.rate);
 function pickVoice(){const vs=synth?synth.getVoices():[];const re=LANG==='bn'?/^bn/i:/^en/i;const l=vs.filter(v=>re.test(v.lang));return l.find(v=>/natural|online|google/i.test(v.name))||l.find(v=>/bd/i.test(v.lang))||l[0]||null}
 function ttsBlocks(){return [...document.querySelectorAll('#page .sum h2,#page .sum li,#page .lesson h3,#page .lesson h4,#page .lesson p,#page .lesson li,#page .ex h2,#page .ex .md p,#page .ex .md li,#page .ex .md h3')].filter(e=>!e.closest('pre,table'))}
+function texSpeak(t){
+  return ' '+t.replace(/\\left\[\\begin\{array\}[\s\S]*?\\end\{array\}\\right\]/g,' the augmented matrix ')
+   .replace(/\\begin\{vmatrix\}[\s\S]*?\\end\{vmatrix\}/g,' the determinant ').replace(/\\begin\{[bp]?matrix\}[\s\S]*?\\end\{[bp]?matrix\}/g,' the matrix ')
+   .replace(/\\binom\{([^{}]*)\}\{([^{}]*)\}/g,' $1 choose $2 ')
+   .replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g,' $1 over $2 ').replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g,' $1 over $2 ')
+   .replace(/\^\{([^{}]*)\}/g,' to the power $1 ').replace(/\^(\\?\w+)/g,' to the power $1 ').replace(/_\{([^{}]*)\}/g,' $1 ').replace(/_(\w)/g,' $1 ')
+   .replace(/\\bar\{([^{}]*)\}/g,' $1 bar ').replace(/\\text\{([^{}]*)\}/g,' $1 ')
+   .replace(/\\partial/g,' partial ').replace(/\\oint/g,' contour integral ').replace(/\\int/g,' integral ').replace(/\\sum/g,' sum ').replace(/\\lim/g,' limit ')
+   .replace(/\\sqrt/g,' root ').replace(/\\infty/g,' infinity ').replace(/\\to\b/g,' tends to ').replace(/\\(cdot|times)\b/g,' times ').replace(/\\neq?\b/g,' not equal to ')
+   .replace(/\\leq?\b/g,' ≤ ').replace(/\\geq?\b/g,' ≥ ').replace(/\\Rightarrow/g,' so ').replace(/\\approx/g,' approximately ')
+   .replace(/\\(lambda|alpha|beta|theta|pi|sigma|mu|phi|Phi|Delta)\b/g,' $1 ').replace(/\\[a-zA-Z]+/g,' ').replace(/[{}\\&]/g,' ')
+   .replace(/=/g,' equals ').replace(/[−-]/g,' minus ').replace(/\+/g,' plus ').replace(/\//g,' over ')+' '}
 function speakable(el){const c=el.cloneNode(true);c.querySelectorAll('ul,ol,pre,table,input').forEach(x=>x.remove());
+  c.querySelectorAll('.km').forEach(x=>x.textContent=texSpeak(x.dataset.tex||''));
   const bn=LANG==='bn';c.querySelectorAll('sup').forEach(x=>x.textContent=(bn?' টু দ্য পাওয়ার ':' to the power ')+x.textContent+' ');
   c.querySelectorAll('sub').forEach(x=>{const pv=x.previousSibling;x.textContent=(pv&&/log\s*$/.test(pv.textContent)?(bn?' বেস ':' base '):' ')+x.textContent+' '});
   return c.textContent.replace(/[→⟶]/g,LANG==='bn'?', তারপর ':', then ').replace(/[←↑↖⚡🧪📝💡✓✗]/g,' ').replace(/≤/g,LANG==='bn'?' ছোট বা সমান ':' less than or equal to ').replace(/≥/g,LANG==='bn'?' বড় বা সমান ':' greater than or equal to ').replace(/\s+/g,' ').trim()}
