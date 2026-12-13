@@ -1,6 +1,6 @@
 ## 3.1
 
-**$\left(2x^2 - \dfrac{1}{x}\right)^9$-এর expansion-এ term independent of $x$ বের করো।**
+**Term independent of $x$ বের করো, $\left(2x^2 - \dfrac{1}{x}\right)^9$-এর expansion-এ।**
 
 **পদ্ধতি:** general term লেখো, $x$-এর power-গুলো একসাথে করো, power-কে $0$ ধরো।
 
@@ -30,7 +30,7 @@
 
 ## 3.3
 
-**একটা discrete random variable-এর জন্য $x = 1, 2, 3, 4$-এ $P(X = x) = kx$। $k$, $E(X)$, $\text{Var}(X)$ আর $P(X \ge 3)$ বের করো। এরপর $Y = 2X + 3$-এর mean আর variance বের করো।**
+**একটা discrete random variable-এর জন্য $P(X = x) = kx$, যেখানে $x = 1, 2, 3, 4$। $k$, $E(X)$, $\text{Var}(X)$ আর $P(X \ge 3)$ বের করো। এরপর $Y = 2X + 3$-এর mean আর variance বের করো।**
 
 **পদ্ধতি:** total probability $= 1$, তারপর $E(X)$, $E(X^2)$, আর linear rule।
 

@@ -18,7 +18,7 @@
 ### Class-এর problem
 এটা একটা prerequisite step। নিচের সব problem-এ এটা লাগে, যেমন $z^2 = (x + iy)^2 = (x^2 - y^2) + i(2xy)$, তাই $u = x^2 - y^2$ আর $v = 2xy$।
 
-📝 **Practice:** (1) $f(z) = z^3$-এর জন্য $u$ আর $v$ বের করো। (2) $z = -1 + i$-কে polar form-এ লেখো। (3) দেখাও যে $z\bar{z} = x^2 + y^2 = r^2$।
+📝 **Practice:** (1) $u$ আর $v$ বের করো, যখন $f(z) = z^3$। (2) $z = -1 + i$-কে polar form-এ লেখো। (3) দেখাও যে $z\bar{z} = x^2 + y^2 = r^2$।
 
 ## 2.2 Analytic (Holomorphic) Function
 
@@ -100,7 +100,7 @@ $$\dfrac{\partial u}{\partial r} = \dfrac{1}{r}\,\dfrac{\partial v}{\partial \th
 
 **উত্তর:** $f$ **analytic না**।
 
-**Problem 10:** $z \ne 0$-এর জন্য $f(z) = \dfrac{x^2 - y^2}{x^2 + y^2} + i\,\dfrac{2xy}{x^2 + y^2}$ কি C-R satisfy করে?
+**Problem 10:** $f(z) = \dfrac{x^2 - y^2}{x^2 + y^2} + i\,\dfrac{2xy}{x^2 + y^2}$ কি $z \ne 0$-এর জন্য C-R satisfy করে?
 1. 2.1 use করো: $u = \cos 2\theta$, $v = \sin 2\theta$ (কোনো $r$ নেই)।
 2. $u_r = 0$, কিন্তু $\dfrac{1}{r}v_\theta = \dfrac{2\cos 2\theta}{r}$।
 3. $v_r = 0$, কিন্তু $-\dfrac{1}{r}u_\theta = \dfrac{2\sin 2\theta}{r}$।
@@ -175,7 +175,7 @@ $$\dfrac{\partial u}{\partial r} = \dfrac{1}{r}\,\dfrac{\partial v}{\partial \th
 
 **উত্তর:** $v = e^x\sin y$ আর $f = e^x(\cos y + i\sin y) = e^z$।
 
-📝 **Practice:** (1) দেখাও যে $u = 2xy$ harmonic আর $f(z)$ বের করো। (2) $u = x^2 - y^2 - y$ হলে $f(z)$ বের করো। (3) দেওয়া আছে $u_x = 3x^2 - 3y^2$ আর $v_x = 6xy$, Milne–Thomson দিয়ে $f(z)$ বের করো।
+📝 **Practice:** (1) দেখাও যে $u = 2xy$ harmonic আর $f(z)$ বের করো। (2) $f(z)$ বের করো যদি $u = x^2 - y^2 - y$ হয়। (3) দেওয়া আছে $u_x = 3x^2 - 3y^2$ আর $v_x = 6xy$, Milne–Thomson দিয়ে $f(z)$ বের করো।
 
 ## 2.5 Taylor Series
 
@@ -192,21 +192,21 @@ Open disk-এর ভেতরে series-টা $f(z)$-তে converge করে�
 5. **Laurent series** (singularity আর residue-র জন্য লাগে): Taylor series-এর মতোই, কিন্তু negative power-ও থাকে: $$f(z) = \sum_{n=-\infty}^{\infty} a_n (z - z_0)^n$$
 
 ### Class-এর problem
-**$z = 0$-এর চারপাশে $e^z$-এর Taylor series:**
-1. প্রতিটা $n$-এর জন্য $f^{(n)}(z) = e^z$, তাই $f^{(n)}(0) = 1$ আর $a_n = \dfrac{1}{n!}$।
+**$e^z$-এর Taylor series, $z = 0$-এর চারপাশে:**
+1. $f^{(n)}(z) = e^z$, প্রতিটা $n$-এর জন্য, তাই $f^{(n)}(0) = 1$ আর $a_n = \dfrac{1}{n!}$।
 2. $e^z = \sum_{n=0}^{\infty} \dfrac{z^n}{n!} = 1 + z + \dfrac{z^2}{2!} + \dfrac{z^3}{3!} + \cdots$
 3. $R = \lim \left\lvert \dfrac{1/n!}{1/(n+1)!} \right\rvert = \lim (n + 1) = \infty$।
 
 **উত্তর:** series-টা প্রতিটা $z$-এর জন্য converge করে ($R = \infty$)।
 
-📝 **Practice:** (1) Complex function-এর জন্য Taylor's theorem state করো। (2) $z = 0$-এর চারপাশে $\dfrac{1}{1 - z}$-এর Taylor series আর এর radius of convergence বের করো। (3) $z = 0$-এর চারপাশে $\sin(2z)$-এর প্রথম তিনটা non-zero term লেখো।
+📝 **Practice:** (1) Complex function-এর জন্য Taylor's theorem state করো। (2) $\dfrac{1}{1 - z}$-এর Taylor series $z = 0$-এর চারপাশে আর এর radius of convergence বের করো। (3) $\sin(2z)$-এর প্রথম তিনটা non-zero term লেখো, $z = 0$-এর চারপাশে।
 
 ## 2.6 Zeros of a Complex Function
 
 ### মূল ধারণা
-**Definition (class note):** একটা analytic function $f(z)$-এর zero হলো $f$-এর domain-এর যেকোনো value $z = z_0$ যেখানে $f(z_0) = 0$।
+**Definition (class note):** একটা analytic function $f(z)$-এর zero হলো যেকোনো value $z = z_0$, যেটা $f$-এর domain-এ আছে আর যেখানে $f(z_0) = 0$।
 
-**Zero-র order:** $f$-এর $z = a$-তে **order $k$**-এর zero আছে যদি $f(a) = f'(a) = \cdots = f^{(k-1)}(a) = 0$ কিন্তু $f^{(k)}(a) \ne 0$। Order 1-এর zero-কে বলে **simple zero**।
+**Zero-র order:** $f$-এর **order $k$**-এর zero আছে $z = a$-তে যদি $f(a) = f'(a) = \cdots = f^{(k-1)}(a) = 0$ কিন্তু $f^{(k)}(a) \ne 0$। Order 1-এর zero-কে বলে **simple zero**।
 
 ### Formula / Method
 1. Zero-গুলো বের করতে $f(z) = 0$ solve করো।
@@ -224,7 +224,7 @@ Open disk-এর ভেতরে series-টা $f(z)$-তে converge করে�
 
 ✓ Shortcut: $z\sin(z^2) = z\left(z^2 - \dfrac{z^6}{3!} + \cdots\right) = z^3 - \dfrac{z^7}{3!} + \dfrac{z^{11}}{5!} - \cdots$। সবচেয়ে ছোট power হলো $z^3$, তাই order 3।
 
-📝 **Practice:** (1) Zero-র order define করো। (2) $z = 0$-তে $f(z) = z^2\sin z$-এর zero-র order বের করো। (3) $f(z) = (z - 2)^3(z^2 + 9)$-এর zero-গুলো আর তাদের order বের করো।
+📝 **Practice:** (1) Zero-র order define করো। (2) $f(z) = z^2\sin z$-এর zero-র order বের করো $z = 0$-তে। (3) $f(z) = (z - 2)^3(z^2 + 9)$-এর zero-গুলো আর তাদের order বের করো।
 
 ## 2.7 Singularities
 
@@ -233,7 +233,7 @@ Open disk-এর ভেতরে series-টা $f(z)$-তে converge করে�
 1. **Removable singularity:** point-টাতে $f(z)$-কে নতুন করে define করে holomorphic বানানো যায়।
 2. **Pole:** এমন একটা point যেখানে function infinity-তে চলে যায়।
    - **Simple pole:** যদি $\lim_{z \to c} (z - c)f(z)$ finite আর non-zero হয়, তাহলে $z = c$ একটা simple pole।
-   - **Order $n$-এর pole:** যদি কোনো integer $n \ge 1$-এর জন্য $\lim_{z \to c} (z - c)^n f(z)$ finite আর non-zero হয়, তাহলে $z = c$ হলো order $n$-এর pole।
+   - **Order $n$-এর pole:** যদি $\lim_{z \to c} (z - c)^n f(z)$ finite আর non-zero হয় কোনো integer $n \ge 1$-এর জন্য, তাহলে $z = c$ হলো order $n$-এর pole।
 3. **Essential (isolated) singularity:** function-এর behaviour chaotic। Laurent series-এ **infinitely many** negative power থাকে।
 
 ### Formula / Method
@@ -243,7 +243,7 @@ Open disk-এর ভেতরে series-টা $f(z)$-তে converge করে�
 3. Infinitely many negative power: **essential**।
 
 ### Class-এর problem
-**Example 1 (removable):** $z = 0$-তে $\dfrac{\sin z}{z}$।
+**Example 1 (removable):** $\dfrac{\sin z}{z}$, $z = 0$-তে।
 $$\dfrac{\sin z}{z} = 1 - \dfrac{z^2}{3!} + \dfrac{z^4}{5!} - \cdots \to 1 \text{ as } z \to 0$$
 **উত্তর:** কোনো negative power নেই, তাই $z = 0$ একটা **removable** singularity ($f(0) = 1$ define করো)।
 
@@ -251,11 +251,11 @@ $$\dfrac{\sin z}{z} = 1 - \dfrac{z^2}{3!} + \dfrac{z^4}{5!} - \cdots \to 1 \text
 $$\lim_{z \to 5} (z - 5)^3 \cdot \dfrac{1}{(z - 5)^3} = 1 \ne 0$$
 **উত্তর:** **$z = 5$-এ order 3-এর pole**।
 
-**Example 3 (essential):** $z = 0$-তে $e^{1/z}$, আর $z = a$-তে $\sin\dfrac{1}{z - a}$।
+**Example 3 (essential):** $e^{1/z}$, $z = 0$-তে, আর $\sin\dfrac{1}{z - a}$, $z = a$-তে।
 $$\sin\dfrac{1}{z - a} = \dfrac{1}{z - a} - \dfrac{1}{3!\,(z - a)^3} + \dfrac{1}{5!\,(z - a)^5} - \cdots$$
 **উত্তর:** infinitely many negative power, তাই **$z = a$-তে essential singularity** আছে (একইভাবে $e^{1/z} = 1 + \dfrac{1}{z} + \dfrac{1}{2!\,z^2} + \cdots$-এর $z = 0$-তে একটা আছে)।
 
-📝 **Practice:** (1) Singularity define করো আর তিনটা type-এর নাম বলো। (2) $z = 0$-তে $\dfrac{1 - \cos z}{z}$-এর singularity classify করো। (3) $\dfrac{z}{(z - 1)^2(z + 4)}$-এর singularity-গুলো বের করো আর classify করো।
+📝 **Practice:** (1) Singularity define করো আর তিনটা type-এর নাম বলো। (2) $\dfrac{1 - \cos z}{z}$-এর singularity classify করো $z = 0$-তে। (3) $\dfrac{z}{(z - 1)^2(z + 4)}$-এর singularity-গুলো বের করো আর classify করো।
 
 ## 2.8 Residues
 
@@ -280,7 +280,7 @@ Class problem-গুলোর residue 2.9-এ solve করা আছে। Quick
 | $\dfrac{5z - 2}{z(z - 1)}$ | $z = 1$ | $3$ |
 | $\dfrac{\sin(\pi z)}{(z - 1)^3(z - 3)}$ | $z = 1$ | $\dfrac{\pi}{4}$ |
 
-📝 **Practice:** (1) Residue define করো। (2) $z = 1$-এ $\dfrac{z + 2}{z(z - 1)}$-এর residue বের করো। (3) $z = 0$-তে $\dfrac{e^z}{z^3}$-এর residue বের করো।
+📝 **Practice:** (1) Residue define করো। (2) $\dfrac{z + 2}{z(z - 1)}$-এর residue বের করো $z = 1$-এ। (3) $\dfrac{e^z}{z^3}$-এর residue বের করো $z = 0$-তে।
 
 ## 2.9 Residue Theorem & Contour Integration
 
@@ -300,7 +300,7 @@ Sum-টা হয় contour $C$-এর **ভেতরের** residue-গুল
 
 **Problem 1:** $f(z) = \dfrac{1}{z^2 + 1}$-এর residue-গুলো বের করো আর origin-কে center করে radius 2-এর circle-এর ওপর $\oint_C f(z)\,dz$ evaluate করো।
 1. $z^2 + 1 = 0$ থেকে পাই $z = \pm i$। দুইটারই $\lvert z \rvert = 1 < 2$, তাই দুইটাই ভেতরে।
-2. $q' = 2z$ দিয়ে $p/q$ rule: $\operatorname{Res}(i) = \dfrac{1}{2i}$, $\operatorname{Res}(-i) = \dfrac{1}{-2i} = -\dfrac{1}{2i}$।
+2. $p/q$ rule, $q' = 2z$ দিয়ে: $\operatorname{Res}(i) = \dfrac{1}{2i}$, $\operatorname{Res}(-i) = \dfrac{1}{-2i} = -\dfrac{1}{2i}$।
 3. $\oint_C f\,dz = 2\pi i\left(\dfrac{1}{2i} - \dfrac{1}{2i}\right)$।
 
 **উত্তর:** $0$
@@ -308,7 +308,7 @@ Sum-টা হয় contour $C$-এর **ভেতরের** residue-গুল
 **Problem 2:** $\oint_C \dfrac{e^z}{z^2 - 3z}\,dz$।
 1. $z^2 - 3z = z(z - 3) = 0$ থেকে পাই $z = 0$ আর $z = 3$।
 2. শুধু $z = 0$ ভেতরে, কারণ $3$ radius 2-এর বাইরে।
-3. $q' = 2z - 3$ দিয়ে $p/q$ rule: $\operatorname{Res}(0) = \dfrac{e^0}{2 \cdot 0 - 3} = -\dfrac{1}{3}$।
+3. $p/q$ rule, $q' = 2z - 3$ দিয়ে: $\operatorname{Res}(0) = \dfrac{e^0}{2 \cdot 0 - 3} = -\dfrac{1}{3}$।
 4. Integral $= 2\pi i \cdot \left(-\dfrac{1}{3}\right)$।
 
 **উত্তর:** $-\dfrac{2\pi i}{3}$

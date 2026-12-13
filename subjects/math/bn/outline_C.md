@@ -5,7 +5,7 @@
 ## 3.1 Binomial Theorem
 
 ### মূল ধারণা
-Binomial theorem দিয়ে দুই-পদের একটা expression-এর power, $(a + b)^n$, গুণ না করেই expand করা যায়। Coefficient-গুলো হলো binomial coefficient $\binom{n}{k}$, মানে "$n$ থেকে $k$ টা choose করো"-র সেই একই সংখ্যাগুলো। Binomial distribution (3.4)-এর পেছনেও এই counting tool-টাই কাজ করে।
+Binomial theorem দিয়ে দুই-পদের একটা expression-এর power, $(a + b)^n$, গুণ না করেই expand করা যায়। Coefficient-গুলো হলো binomial coefficient $\binom{n}{k}$, মানে "choose $k$ from $n$"-এর সেই একই counting সংখ্যাগুলো। Binomial distribution (3.4)-এর পেছনেও এই counting tool-টাই কাজ করে।
 
 ### Formula / পদ্ধতি
 $$(a + b)^n = \sum_{k=0}^{n} \binom{n}{k} a^{n-k} b^{k}, \qquad \binom{n}{k} = \dfrac{n!}{k!\,(n-k)!}$$
@@ -18,13 +18,13 @@ $$(a + b)^n = \sum_{k=0}^{n} \binom{n}{k} a^{n-k} b^{k}, \qquad \binom{n}{k} = \
 **"$x^r$-এর coefficient বের করো" বা "term independent of $x$" টাইপ প্রশ্নের পদ্ধতি:**
 1. General term $T_{k+1}$ লেখো।
 2. $x$-এর সব power একসাথে করে একটা power $x^{(\dots)}$ বানাও।
-3. ওই power-কে $r$-এর সমান ধরো (term independent of $x$ হলে $0$-এর সমান) এবং $k$ বের করো।
+3. ওই power-কে $r$-এর সমান ধরো (অথবা $0$-এর সমান, যদি term independent of $x$ চায়) এবং $k$ বের করো।
 4. $k$-এর মান $T_{k+1}$-এ বসাও।
 
 ⚠️ Sign ঠিক রাখো: $(a - b)^n$-এ $b \to -b$ ধরো, তাই term-এ $(-1)^k$ থাকবে।
 
 ### উদাহরণ
-**উদাহরণ 1 (class mock).** $(1 + 2x)^5$-এ $x^3$-এর coefficient বের করো।
+**উদাহরণ 1 (class mock).** $x^3$-এর coefficient বের করো, $(1 + 2x)^5$-এ।
 1. $T_{k+1} = \binom{5}{k} 1^{5-k} (2x)^k = \binom{5}{k} 2^k x^k$।
 2. $x$-এর power হলো $k$, তাই $k = 3$।
 3. Coefficient $= \binom{5}{3} \cdot 2^3 = 10 \cdot 8 = 80$।
@@ -35,14 +35,14 @@ $$(a + b)^n = \sum_{k=0}^{n} \binom{n}{k} a^{n-k} b^{k}, \qquad \binom{n}{k} = \
 $$(1 + x)^4 = \binom{4}{0} + \binom{4}{1}x + \binom{4}{2}x^2 + \binom{4}{3}x^3 + \binom{4}{4}x^4 = 1 + 4x + 6x^2 + 4x^3 + x^4$$
 ✓ Coefficient-গুলোর যোগফল $= 16 = 2^4$।
 
-**উদাহরণ 3.** $\left(x^2 - \dfrac{2}{x}\right)^6$-এ term independent of $x$ বের করো।
+**উদাহরণ 3.** Term independent of $x$ বের করো, $\left(x^2 - \dfrac{2}{x}\right)^6$-এ।
 1. $T_{k+1} = \binom{6}{k} (x^2)^{6-k} \left(-\dfrac{2}{x}\right)^k = \binom{6}{k} (-2)^k x^{12 - 3k}$।
 2. $x$-বর্জিত হতে হলে: $12 - 3k = 0 \Rightarrow k = 4$।
 3. $T_5 = \binom{6}{4} (-2)^4 = 15 \cdot 16 = 240$।
 
 **উত্তর:** $240$
 
-📝 **Practice:** (1) $(1 - x)^8$-এ $x^5$-এর coefficient বের করো। *(উত্তর: $-56$)* (2) $(x + 2)^8$-এর middle term বের করো। *(উত্তর: $T_5 = 1120x^4$)* (3) $\left(x + \dfrac{1}{x}\right)^6$-এ term independent of $x$ বের করো। *(উত্তর: $20$)*
+📝 **Practice:** (1) $x^5$-এর coefficient বের করো, $(1 - x)^8$-এ। *(উত্তর: $-56$)* (2) $(x + 2)^8$-এর middle term বের করো। *(উত্তর: $T_5 = 1120x^4$)* (3) Term independent of $x$ বের করো, $\left(x + \dfrac{1}{x}\right)^6$-এ। *(উত্তর: $20$)*
 
 ## 3.2 Probability with Dice
 
@@ -56,7 +56,7 @@ $$(1 + x)^4 = \binom{4}{0} + \binom{4}{1}x + \binom{4}{2}x^2 + \binom{4}{3}x^3 +
 - **Classical probability:** $$P(A) = \dfrac{n(A)}{n(S)} = \dfrac{\text{favourable outcomes}}{\text{total outcomes}}, \qquad 0 \le P(A) \le 1$$
 - **Complement:** $P(A^c) = 1 - P(A)$। "অন্তত একটা (at least one)" টাইপ প্রশ্নে এটা ব্যবহার করো।
 - **Addition rule:** $P(A \cup B) = P(A) + P(B) - P(A \cap B)$। $A$, $B$ যদি mutually exclusive হয় ($A \cap B = \emptyset$): $P(A \cup B) = P(A) + P(B)$।
-- **Conditional probability** ($B$ ঘটেছে জানা থাকলে $A$-এর probability): $$P(A \mid B) = \dfrac{P(A \cap B)}{P(B)}, \qquad P(B) > 0$$ Dice-এর প্রশ্নে শুধু reduced sample space $B$-এর ভেতরে গোনো: $P(A \mid B) = \dfrac{n(A \cap B)}{n(B)}$।
+- **Conditional probability** ($A$-এর probability, যখন জানি $B$ ঘটেছে): $$P(A \mid B) = \dfrac{P(A \cap B)}{P(B)}, \qquad P(B) > 0$$ Dice-এর প্রশ্নে শুধু reduced sample space $B$-এর ভেতরে গোনো: $P(A \mid B) = \dfrac{n(A \cap B)}{n(B)}$।
 - **Multiplication rule:** $P(A \cap B) = P(B)\,P(A \mid B)$।
 - **Independent events:** $A$ আর $B$ independent হবে যদি $$P(A \cap B) = P(A)\,P(B)$$ (একইভাবে $P(A \mid B) = P(A)$)। একটা die-এর আলাদা আলাদা throw independent।
 
@@ -66,7 +66,7 @@ $$(1 + x)^4 = \binom{4}{0} + \binom{4}{1}x + \binom{4}{2}x^2 + \binom{4}{3}x^3 +
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | উপায় | 1 | 2 | 3 | 4 | 5 | **6** | 5 | 4 | 3 | 2 | 1 |
 
-💡 Sum $s$ হলে উপায় $= 6 - \lvert s - 7 \rvert$। Table-টা $7$-এর দুই পাশে symmetric, আর $7$-ই সবচেয়ে সম্ভাব্য sum। ✓ মোট $= 36$।
+💡 উপায় $= 6 - \lvert s - 7 \rvert$, যেখানে sum হলো $s$। Table-টা $7$-এর দুই পাশে symmetric, আর এটাই সবচেয়ে সম্ভাব্য sum। ✓ মোট $= 36$।
 
 ⚠️ Mutually exclusive আর independent এক জিনিস **না**। Non-zero probability-র দুইটা exclusive event কখনো independent হতে পারে না।
 
@@ -120,7 +120,7 @@ $$\text{Var}(X) = E\big[(X - \mu)^2\big] = E(X^2) - [E(X)]^2, \qquad \sigma = \s
 
 ### উদাহরণ
 **উদাহরণ 1 (class mock).** একটা fair die-এর score $X$-এর mean আর variance বের করো।
-1. $x = 1, \dots, 6$-এর জন্য $p(x) = \frac{1}{6}$।
+1. $p(x) = \frac{1}{6}$, যেখানে $x = 1, \dots, 6$।
 2. $E(X) = \dfrac{1 + 2 + 3 + 4 + 5 + 6}{6} = \dfrac{21}{6} = 3.5$।
 3. $E(X^2) = \dfrac{1 + 4 + 9 + 16 + 25 + 36}{6} = \dfrac{91}{6}$।
 4. $\text{Var}(X) = \dfrac{91}{6} - \left(\dfrac{7}{2}\right)^2 = \dfrac{182 - 147}{12} = \dfrac{35}{12}$।
@@ -135,7 +135,7 @@ $$\text{Var}(X) = E\big[(X - \mu)^2\big] = E(X^2) - [E(X)]^2, \qquad \sigma = \s
 
 **উত্তর:** $E(X) = 1.5$, $\text{Var}(X) = 0.75$
 
-**উদাহরণ 3 (pdf).** $0 \le x \le 2$-এর জন্য $f(x) = kx$, অন্যথায় $0$। $k$, $E(X)$ আর $\text{Var}(X)$ বের করো।
+**উদাহরণ 3 (pdf).** $f(x) = kx$ যখন $0 \le x \le 2$, অন্যথায় $0$। $k$, $E(X)$ আর $\text{Var}(X)$ বের করো।
 1. $\int_0^2 kx\,dx = 2k = 1 \Rightarrow k = \frac{1}{2}$।
 2. $E(X) = \int_0^2 x \cdot \frac{x}{2}\,dx = \left[\frac{x^3}{6}\right]_0^2 = \frac{4}{3}$।
 3. $E(X^2) = \int_0^2 \frac{x^3}{2}\,dx = \left[\frac{x^4}{8}\right]_0^2 = 2$।
@@ -143,7 +143,7 @@ $$\text{Var}(X) = E\big[(X - \mu)^2\big] = E(X^2) - [E(X)]^2, \qquad \sigma = \s
 
 **উত্তর:** $k = \dfrac{1}{2}$, $E(X) = \dfrac{4}{3}$, $\text{Var}(X) = \dfrac{2}{9}$
 
-📝 **Practice:** (1) দুইটা die-এর sum-এর mean আর variance বের করো। *(উত্তর: $7$, $\frac{35}{6}$)* (2) $[0, 1]$-এ $f(x) = 3x^2$: $E(X)$ আর $\text{Var}(X)$ বের করো। *(উত্তর: $\frac{3}{4}$, $\frac{3}{80}$)* (3) যদি $E(X) = 3.5$ এবং $\text{Var}(X) = \frac{35}{12}$ হয়, তাহলে $E(2X + 1)$ আর $\text{Var}(2X + 1)$ বের করো। *(উত্তর: $8$, $\frac{35}{3}$)*
+📝 **Practice:** (1) দুইটা die-এর sum-এর mean আর variance বের করো। *(উত্তর: $7$, $\frac{35}{6}$)* (2) $f(x) = 3x^2$, $[0, 1]$-এ: $E(X)$ আর $\text{Var}(X)$ বের করো। *(উত্তর: $\frac{3}{4}$, $\frac{3}{80}$)* (3) যদি $E(X) = 3.5$ এবং $\text{Var}(X) = \frac{35}{12}$ হয়, তাহলে $E(2X + 1)$ আর $\text{Var}(2X + 1)$ বের করো। *(উত্তর: $8$, $\frac{35}{3}$)*
 
 ## 3.4 Binomial Distribution
 
@@ -198,7 +198,7 @@ $$E(X) = \sum_{k=1}^{n} k\binom{n}{k} p^k q^{n-k} = np \sum_{k=1}^{n} \binom{n-1
 ### মূল ধারণা
 Poisson distribution একটা fixed interval-এ (সময়, দৈর্ঘ্য, ক্ষেত্রফল বা আয়তন) কয়টা event ঘটবে তার probability দেয়, যখন event-গুলো independently এবং একটা constant average rate $\lambda$-তে ঘটে। উদাহরণ: switchboard-এ মিনিটে কয়টা call, সপ্তাহে কয়টা accident, প্রতি page-এ কয়টা printing error, বড় batch-এ কয়টা defective item।
 
-**Definition.** $0, 1, 2, \dots$ value নেওয়া একটা discrete random variable $X$ parameter $\lambda > 0$ সহ Poisson distribution follow করে, লেখা হয় $X \sim P(\lambda)$, যদি
+**Definition.** একটা discrete random variable $X$, যেটা $0, 1, 2, \dots$ value নেয়, parameter $\lambda > 0$ সহ Poisson distribution follow করে, লেখা হয় $X \sim P(\lambda)$, যদি
 $$P(X = k) = \dfrac{e^{-\lambda} \lambda^{k}}{k!}, \qquad k = 0, 1, 2, \dots$$
 
 **Conditions (কখন ব্যবহার করবে):**
@@ -233,7 +233,7 @@ $$\sum_{k=0}^{\infty} \dfrac{e^{-\lambda}\lambda^k}{k!} = e^{-\lambda} \sum_{k=0
 
 **Proof 3: Binomial-এর limit হিসেবে Poisson।** ধরো $X \sim B(n, p)$, যেখানে $n \to \infty$, $p \to 0$, আর $np = \lambda$ fixed, তাই $p = \dfrac{\lambda}{n}$।
 1. Binomial pmf থেকে শুরু করো: $$P(X = k) = \binom{n}{k} p^k (1 - p)^{n-k} = \dfrac{n(n-1)(n-2)\cdots(n-k+1)}{k!} \left(\dfrac{\lambda}{n}\right)^k \left(1 - \dfrac{\lambda}{n}\right)^{n-k}$$
-2. ওপরের $k$ টা factor-এর প্রতিটাকে $n^k$ থেকে একটা করে $n$ দিয়ে ভাগ করো: $$P(X = k) = \dfrac{\lambda^k}{k!} \cdot \left[1 \cdot \left(1 - \dfrac{1}{n}\right)\left(1 - \dfrac{2}{n}\right)\cdots\left(1 - \dfrac{k-1}{n}\right)\right] \cdot \left(1 - \dfrac{\lambda}{n}\right)^{n} \cdot \left(1 - \dfrac{\lambda}{n}\right)^{-k}$$
+2. ওপরের $k$ টা factor-এর প্রতিটাকে একটা করে $n$ দিয়ে ভাগ করো, $n^k$ থেকে নিয়ে: $$P(X = k) = \dfrac{\lambda^k}{k!} \cdot \left[1 \cdot \left(1 - \dfrac{1}{n}\right)\left(1 - \dfrac{2}{n}\right)\cdots\left(1 - \dfrac{k-1}{n}\right)\right] \cdot \left(1 - \dfrac{\lambda}{n}\right)^{n} \cdot \left(1 - \dfrac{\lambda}{n}\right)^{-k}$$
 3. $n \to \infty$ limit নাও ($k$ আর $\lambda$ fixed):
    - Bracket-এর প্রতিটা factor $\left(1 - \frac{r}{n}\right) \to 1$, আর এরকম factor মাত্র $k$ টা, তাই bracket $\to 1$।
    - $\left(1 - \frac{\lambda}{n}\right)^{n} \to e^{-\lambda}$ (standard limit $\lim_{n \to \infty} \left(1 + \frac{x}{n}\right)^n = e^x$, যেখানে $x = -\lambda$)।
