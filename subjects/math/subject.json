@@ -168,7 +168,10 @@
     },
     "2.1": {
       "short": "B1 Complex Number Basics",
-      "qs": []
+      "qs": [],
+      "videos": [
+        "wP3UGFCk6Cs"
+      ]
     },
     "2.2": {
       "short": "B2 Analytic / Holomorphic",
@@ -329,7 +332,10 @@
     },
     "3.0": {
       "short": "C0 Probability Basics",
-      "qs": []
+      "qs": [],
+      "videos": [
+        "DM_a4kgYqnM"
+      ]
     },
     "3.7": {
       "short": "C4d Hypergeometric",
