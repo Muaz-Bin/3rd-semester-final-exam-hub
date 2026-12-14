@@ -49,7 +49,8 @@
       "bn/answers_C.md"
     ],
     "classtests": "classtests.md",
-    "classtests_bn": "bn/classtests.md"
+    "classtests_bn": "bn/classtests.md",
+    "videos": "videos.json"
   },
   "plan": [
     {
@@ -173,6 +174,9 @@
       "short": "B2 Analytic / Holomorphic",
       "qs": [
         "B7"
+      ],
+      "videos": [
+        "t9xW7UaZwZ0"
       ]
     },
     "2.3": {
@@ -182,6 +186,9 @@
         "B2",
         "B3",
         "B4"
+      ],
+      "videos": [
+        "t9xW7UaZwZ0"
       ]
     },
     "2.4": {
@@ -191,12 +198,21 @@
         "B6",
         "D2"
       ],
-      "badge": "Must Q"
+      "badge": "Must Q",
+      "videos": [
+        "OQQqbV32b78",
+        "ABNW9FcZ5zQ"
+      ]
     },
     "2.5": {
       "short": "B5 Taylor Series",
       "qs": [
         "B9"
+      ],
+      "videos": [
+        "xls_5Ly7VA4",
+        "gUmIrJRXDSs",
+        "L2ex8Irwr3M"
       ]
     },
     "2.6": {
@@ -210,6 +226,12 @@
       "qs": [
         "B7",
         "D2"
+      ],
+      "videos": [
+        "G1Wc5gGAZ8A",
+        "SjKwEox2-W8",
+        "aWY2xmUerys",
+        "3qPuKs71ELc"
       ]
     },
     "2.8": {
@@ -217,6 +239,10 @@
       "qs": [
         "B10",
         "D3"
+      ],
+      "videos": [
+        "4yC4IXcMKJg",
+        "Bf6VFTA2ccE"
       ]
     },
     "2.9": {
@@ -226,6 +252,12 @@
         "B11",
         "B12",
         "D3"
+      ],
+      "videos": [
+        "4yC4IXcMKJg",
+        "xaKTNENeJdA",
+        "enF9OuOC9MA",
+        "fSoQxuVdKIs"
       ]
     },
     "3.1": {
@@ -247,6 +279,9 @@
       "qs": [
         "C3",
         "C12"
+      ],
+      "videos": [
+        "1jfHFNSPJO0"
       ]
     },
     "3.4": {
@@ -255,6 +290,9 @@
         "C4",
         "C5",
         "D4"
+      ],
+      "videos": [
+        "iQkHE77Jizs"
       ]
     },
     "3.5": {
@@ -266,7 +304,10 @@
         "C9",
         "D5"
       ],
-      "badge": "Big λ"
+      "badge": "Big λ",
+      "videos": [
+        "yh8ZLXQJA6o"
+      ]
     },
     "3.6": {
       "short": "C4c Normal (Gaussian)",
@@ -274,6 +315,9 @@
         "C10",
         "D6",
         "C13"
+      ],
+      "videos": [
+        "5nalI6_fw3M"
       ]
     },
     "1.7": {
@@ -325,5 +369,7 @@
     "Class Test 04|Q4": [
       "2.9"
     ]
-  }
+  },
+  "playlist": "PLU6SqdYcYsfI3sh-ho_iiTkCGsTbVh_Sw",
+  "playlistName": "Complex Analysis (GP Sir) + Statistics"
 }

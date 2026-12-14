@@ -473,7 +473,7 @@ function examInfo(c){
 
 /* ================= helpers ================= */
 const H=(sid,...p)=>'#/'+[sid,...p].join('/');
-const shortTitle=t=>t.replace(/\s*\|\s*DSA by.*$/,'').replace(/\s*-\s*Greedy Method$/,'').replace(/ by Dr\..*$/,'').replace(/^L-\d+\.\d+:\s*/,'').replace(/ with Examples in Hindi \| Algorithm/,'').replace(/\s*-\s*Recursion and Dynamic Programming$/,'').slice(0,60);
+const shortTitle=t=>t.replace(/^Complex Analysis\s*[-|]\s*/i,'').replace(/\s*\|\s*Complex Analysis\s*$/i,'').replace(/\s*\|?\s*by GP\b.*$/i,'').replace(/\s*\|\s*Probability and Statistics$/,'').replace(/^Lec-\d+:\s*/,'').replace(/\s*\|\s*DSA by.*$/,'').replace(/\s*-\s*Greedy Method$/,'').replace(/ by Dr\..*$/,'').replace(/^L-\d+\.\d+:\s*/,'').replace(/ with Examples in Hindi \| Algorithm/,'').replace(/\s*-\s*Recursion and Dynamic Programming$/,'').slice(0,60);
 const ansBlock=a=>a?`<details class="ans"><summary>${T('showAns')}</summary><div class="md">${md(a)}</div></details>`:'';
 const ctBadge=(t,full)=>t.ctl&&t.ctl.length?`<span class="badge ctb" title="${esc(t.ctl.join(', '))}">🎓 ${full?esc(t.ctl.join(', ')):T('inCT')+(t.ctl.length>1?' ×'+t.ctl.length:'')}</span>`:'';
 const toggleAll=()=>`<button class="btn" data-toggle-ans>${T('toggleAll')}</button>`;
