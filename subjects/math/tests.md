@@ -75,6 +75,12 @@
 
 **Q10.** $X \sim N(50, 10^2)$. Find $P(40 < X < 60)$ and $P(X > 70)$.
 
+**Q11.** *(class note)* An urn contains 4 red and 6 black balls. Three balls are drawn at random one by one without replacement. Let $X$ be the number of red balls drawn. Find the probability distribution of $X$. Why is this not a binomial distribution?
+
+**Q12.** *(class note)* A company estimates the first-year net profit on a new product as Rs. 3 million if "successful", Rs. 1 million if "moderately successful" and a loss of Rs. 1 million if "unsuccessful", with probabilities $0.25$, $0.40$ and $0.35$. Find the expected value, the variance and the standard deviation of the first-year net profit. Also find the expected net profit if there is a fixed cost of Rs. 0.2 million, whatever the success status.
+
+**Q13.** *(class note, marked "Important")* The daily water consumption of a university campus is normally distributed with mean 500 litres and standard deviation 50 litres, $X \sim N(500, 50^2)$. Find the probability that on a randomly chosen day the consumption exceeds 575 litres, $P(X > 575)$.
+
 ---
 
 ## MOCK TEST — SET D (Full paper in the exam pattern: 1 Linear + 2 Complex + 3 Statistics)

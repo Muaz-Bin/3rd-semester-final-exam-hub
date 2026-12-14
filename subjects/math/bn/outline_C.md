@@ -1,6 +1,68 @@
 # BLOCK 3 (Mon 14 Dec, 19:30–23:00): PART C — STATISTICS (3 questions, big λ question)
 
-> Statistics-এর কোনো class note নেই, তাই এই block-টা নিজে নিজেই সম্পূর্ণ করে লেখা। 3.1 → 3.6 ক্রমানুসারে পড়ো: প্রতিটা topic আগের topic-এর ওপর দাঁড়িয়ে আছে। ⭐ 3.5 (Poisson, $\lambda$) থেকেই big question আসার সম্ভাবনা সবচেয়ে বেশি।
+> Statistics-এর class note এখন যোগ করা হয়েছে (29/10/26-এর Probability lecture, distribution, expectation, Poisson আর normal)। Note থেকে নেওয়া সবকিছু "(class note)" দিয়ে mark করা, স্যারের নিজের wording-এ। 3.0 → 3.4, তারপর 3.7, তারপর 3.5 আর 3.6 পড়ো: প্রতিটা topic আগের topic-এর ওপর দাঁড়িয়ে আছে। ⭐ 3.5 (Poisson, $\lambda$) থেকেই big question আসার সম্ভাবনা সবচেয়ে বেশি।
+
+## 3.0 Probability Basics
+
+### মূল ধারণা
+এগুলো Statistics-এর প্রথম lecture-এ স্যারের দেওয়া definition। ছোট "define ..." টাইপ প্রশ্ন এখান থেকেই আসে, তাই wording-টা মুখস্থ রাখো।
+
+- **Probability** (class note): "Probability refers to the likelihood of an event occurring. For example, when an event like throwing a ball or picking a card from a deck occurs, there is a certain probability associated with that event, which quantifies the chance of it happening." সবসময় $0 \le P(A) \le 1$।
+- **Sample space $S$** (class note): "The set of all possible outcomes of a random experiment." উদাহরণ: দুইটা coin toss করলে $S = \{HH, HT, TH, TT\}$, তাই $n(S) = 4$।
+- **Event** (class note): "A subset of the sample space." উদাহরণ: দুইটা head পাওয়া হলো event $A = \{HH\}$, তাই $P(A) = \frac{1}{4}$।
+- **Compound event** (class note): "An event that consists of two or more outcomes." উদাহরণ: অন্তত একটা head, $\{HH, HT, TH\}$।
+- **Mutually exclusive events** (class note): "Events that cannot happen simultaneously", গাণিতিকভাবে $P(A \cap B) = 0$। তাই $P(A/B) = 0$: $B$ ঘটলে $A$ ঘটতে পারে না। Class-এর উদাহরণ: একবার coin toss-এ head ($A$) আর tail ($B$); একবার die roll-এ odd ($A$) আর even ($B$) সংখ্যা।
+- **Independent events** (class note): "Events where the occurrence of one does not affect the other." তখন $P(A \cap B) = P(A) \times P(B)$, $P(A/B) = P(A)$ এবং $P(B/A) = P(B)$। Class-এর উদাহরণ: দুইবার coin toss, প্রথমবার head ($A$) আর দ্বিতীয়বার tail ($B$); দুইটা die, একটায় 6 ($A$) আর অন্যটায় 4 ($B$)।
+- **Joint probability** (class note): "Joint probability represents the likelihood of two or more events occurring simultaneously. It is denoted as $P(A \cap B)$." $A$ আর $B$ independent হলে $P(A \cap B) = P(A) \cdot P(B)$।
+- **Marginal probability** (class note): "Marginal probability is the probability of a single event regardless of the outcomes of other events. It is obtained by summing or integrating joint probabilities over all possible values of the other event." $$P(A) = \sum_{B} P(A, B) \quad \text{(discrete)}$$
+- **Conditional probability** (class note): "Conditional probability calculates the probability of event A given the event B has already occurred." $$P(A/B) = \dfrac{P(A \cap B)}{P(B)}, \qquad P(B) > 0$$ স্যার লেখেন $P(A/B)$; বইয়ে লেখা থাকে $P(A \mid B)$। দুটোর মানেই "$A$ given $B$"।
+
+### Formula / পদ্ধতি
+**Addition rule:**
+- General: $P(A \cup B) = P(A) + P(B) - P(A \cap B)$
+- Mutually exclusive (class note): $P(A \cup B) = P(A) + P(B)$
+- Independent: $P(A \cup B) = P(A) + P(B) - P(A)\,P(B)$
+
+⚠️ **Note-এ ভুল:** independent event-এর জন্য note-এ লেখা $P(A \cup B) = P(A) + P(B) + P(A)P(B)$। Sign ভুল। সঠিক: $P(A \cup B) = P(A) + P(B) - P(A)P(B)$। দুইটা coin দিয়ে quick check, $P(A) = P(B) = \frac{1}{2}$: note-এর formula দেয় $\frac{5}{4} > 1$, যেটা অসম্ভব।
+
+**Probability distribution** (class note): "Probability distribution is a statistical function that describes the likelihood of a variable taking each value that it can possibly take."
+1. **Discrete distribution:** binomial (3.4), geometric, hypergeometric (3.7), Poisson (3.5)।
+2. **Continuous distribution:** uniform, normal (3.6), exponential।
+
+💡 Note-এর discrete list-এ আছে binomial, geometric আর hypergeometric; Poisson-ও discrete (স্যার পরে এটাকে "a discrete distribution" বলে define করেছেন)।
+
+⚠️ Mutually exclusive মানে independent **না**: exclusive মানে $P(A \cap B) = 0$, independent মানে $P(A \cap B) = P(A)P(B)$।
+
+### উদাহরণ
+**উদাহরণ 1 (class note, দুইটা coin).** দুইটা coin toss করা হলো। $S$ লেখো, আর $P(\text{two heads})$ ও $P(\text{at least one head})$ বের করো।
+1. $S = \{HH, HT, TH, TT\}$, $n(S) = 4$।
+2. দুইটা head: $A = \{HH\}$, $P(A) = \frac{1}{4}$।
+3. অন্তত একটা head (একটা compound event): $\{HH, HT, TH\}$, তাই $P = \frac{3}{4}$।
+
+**উত্তর:** $P(\text{two heads}) = \dfrac{1}{4}$, $P(\text{at least one head}) = \dfrac{3}{4}$
+
+**উদাহরণ 2 (independent event, class-এর উদাহরণ).** দুইবার coin toss: $A$ = প্রথমবার head, $B$ = দ্বিতীয়বার tail। দেখাও $A$, $B$ independent এবং $P(A \cup B)$ বের করো।
+1. $A = \{HH, HT\}$, $B = \{HT, TT\}$, তাই $P(A) = P(B) = \frac{1}{2}$।
+2. $A \cap B = \{HT\}$, তাই $P(A \cap B) = \frac{1}{4} = \frac{1}{2} \cdot \frac{1}{2} = P(A)P(B)$। Independent।
+3. $P(A \cup B) = \frac{1}{2} + \frac{1}{2} - \frac{1}{4} = \frac{3}{4}$। ✓ গুনে দেখো: $A \cup B = \{HH, HT, TT\}$, 4-এর মধ্যে 3।
+
+**উত্তর:** independent; $P(A \cup B) = \dfrac{3}{4}$
+
+**উদাহরণ 3 (joint, marginal, conditional).** দুইটা event-এর joint probability নিচে দেওয়া। $P(A)$, $P(B)$ আর $P(A/B)$ বের করো। $A$ আর $B$ কি independent?
+
+| | $B$ | $B^c$ | Marginal |
+|---|---|---|---|
+| $A$ | $0.2$ | $0.3$ | $0.5$ |
+| $A^c$ | $0.1$ | $0.4$ | $0.5$ |
+| Marginal | $0.3$ | $0.7$ | $1$ |
+
+1. Marginal: $P(A) = 0.2 + 0.3 = 0.5$, $P(B) = 0.2 + 0.1 = 0.3$ (joint probability-গুলো যোগ করো)।
+2. Conditional: $P(A/B) = \dfrac{0.2}{0.3} = \dfrac{2}{3}$।
+3. $P(A)P(B) = 0.15 \ne 0.2 = P(A \cap B)$, তাই independent না।
+
+**উত্তর:** $P(A) = 0.5$, $P(B) = 0.3$, $P(A/B) = \dfrac{2}{3}$; independent না
+
+📝 **Practice:** (1) একটা die roll করা হলো: $A$ = odd, $B$ = even। এরা কি mutually exclusive? Independent? *(উত্তর: mutually exclusive, $P(A \cap B) = 0$; independent না, কারণ $P(A)P(B) = \frac{1}{4} \ne 0$)* (2) $A$, $B$ independent, $P(A) = 0.3$, $P(B) = 0.5$। $P(A \cap B)$ আর $P(A \cup B)$ বের করো। *(উত্তর: $0.15$, $0.65$)* (3) Joint, marginal আর conditional probability define করো, এবং probability distribution-এর classification লেখো।
 
 ## 3.1 Binomial Theorem
 
@@ -101,6 +163,12 @@ $$(1 + x)^4 = \binom{4}{0} + \binom{4}{1}x + \binom{4}{2}x^2 + \binom{4}{3}x^3 +
 
 **Mean** (expectation) $E(X) = \mu$ হলো long-run average। **Variance** $\text{Var}(X) = \sigma^2$ মাপে mean-এর চারপাশে কতটা ছড়ানো (spread); $\sigma$ হলো standard deviation।
 
+**স্যারের definition (class note):**
+- **PMF:** "The probability function of a discrete random variable x is called a pmf and is denoted by $p(x)$."
+- **PDF:** "The probability distribution function of a continuous random variable x is called a PDF and is denoted by $f(x)$."
+- **Expectation:** "For a discrete random variable x with PMF $p(x)$, the mathematical expectation of x is" $\mu = E(X) = \sum_x x\,p(x)$। "For a continuous random variable x with PDF $f(x)$" হলে এটা $\mu = E(X) = \int x f(x)\,dx$।
+- "Mathematical expectation is also known as **population mean or expected value**."
+
 ### Formula / পদ্ধতি
 
 | | Discrete (pmf) | Continuous (pdf) |
@@ -109,10 +177,28 @@ $$(1 + x)^4 = \binom{4}{0} + \binom{4}{1}x + \binom{4}{2}x^2 + \binom{4}{3}x^3 +
 | Mean $E(X)$ | $\sum x\,p(x)$ | $\int x\,f(x)\,dx$ |
 | $E(X^2)$ | $\sum x^2\,p(x)$ | $\int x^2 f(x)\,dx$ |
 
-$$\text{Var}(X) = E\big[(X - \mu)^2\big] = E(X^2) - [E(X)]^2, \qquad \sigma = \sqrt{\text{Var}(X)}$$
+⭐ **Variance** (class note, স্যার star দিয়েছেন):
+$$\sigma^2 = \text{Var}(X) = E[X - E(X)]^2 = E(X^2) - [E(X)]^2 = E(X^2) - \mu^2$$
+
+⭐ **Standard deviation** (class note, স্যার star দিয়েছেন):
+$$\sigma = \sqrt{\text{Var}(X)} = \sqrt{E(X^2) - \mu^2}$$
 
 - Linear rule: $E(aX + b) = a\,E(X) + b$ এবং $\text{Var}(aX + b) = a^2\,\text{Var}(X)$ (constant যোগ করলে spread বদলায় না)।
 - Independent $X, Y$-এর জন্য: $E(X + Y) = E(X) + E(Y)$ এবং $\text{Var}(X + Y) = \text{Var}(X) + \text{Var}(Y)$।
+
+**Mathematical expectation-এর property** (class note): "Let c is a constant number, X and Y are two independent random variable."
+1. $E(c) = c$
+2. $E(cX) = c\,E(X)$
+3. $E(c + X) = c + E(X)$
+4. $E(X \pm Y) = E(X) \pm E(Y)$
+5. $E(XY) = E(X) \cdot E(Y)$
+6. $\text{Var}(c) = 0$
+7. $\text{Var}(cX) = c^2\,\text{Var}(X)$
+8. $\text{Var}(X + c) = \text{Var}(X)$
+9. $\text{Var}(X + Y) = \text{Var}(X) + \text{Var}(Y)$
+10. $\text{Var}(X - Y) = \text{Var}(X) + \text{Var}(Y)$
+
+⚠️ Property 10-এ **plus**: variance সবসময় যোগ হয়। Property 5, 9 আর 10-এর জন্য $X$ আর $Y$ independent হতে হবে; property 4 সবসময় সত্য।
 
 **পদ্ধতি:** (1) অজানা constant থাকলে "total probability $= 1$" দিয়ে বের করো; (2) $E(X)$ বের করো; (3) $E(X^2)$ বের করো; (4) $\text{Var} = E(X^2) - [E(X)]^2$।
 
@@ -143,6 +229,23 @@ $$\text{Var}(X) = E\big[(X - \mu)^2\big] = E(X^2) - [E(X)]^2, \qquad \sigma = \s
 
 **উত্তর:** $k = \dfrac{1}{2}$, $E(X) = \dfrac{4}{3}$, $\text{Var}(X) = \dfrac{2}{9}$
 
+**উদাহরণ 4 (class note, company profit).** একটা company নতুন product launch করছে। প্রথম বছরের net profit "successful" হলে Rs. 3 million, "moderately successful" হলে Rs. 1 million, আর "unsuccessful" হলে Rs. 1 million loss; probability যথাক্রমে $0.25$, $0.40$ আর $0.35$। প্রথম বছরের net profit-এর expected value আর standard deviation বের করো। Success status যা-ই হোক, Rs. 0.2 million fixed cost থাকলে expected net profit কত, সেটাও বের করো।
+
+ধরো $X$ = প্রথম বছরের net profit (Rs. million)।
+
+| $x$ | $3$ | $1$ | $-1$ |
+|---|---|---|---|
+| $p(x)$ | $0.25$ | $0.40$ | $0.35$ |
+
+1. ✓ $0.25 + 0.40 + 0.35 = 1$।
+2. $E(X) = \sum x\,p(x) = 3(0.25) + 1(0.40) + (-1)(0.35) = 0.75 + 0.40 - 0.35 = 0.8$ million।
+3. $E(X^2) = \sum x^2 p(x) = 9(0.25) + 1(0.40) + 1(0.35) = 2.25 + 0.40 + 0.35 = 3$।
+4. $\text{Var}(X) = E(X^2) - [E(X)]^2 = 3 - (0.8)^2 = 3 - 0.64 = 2.36$।
+5. $SD = \sqrt{2.36} \approx 1.54$ million।
+6. Fixed cost: property 3 দিয়ে, $E(X - 0.2) = E(X) - 0.2 = 0.8 - 0.2 = 0.6$ million। (Property 8 অনুযায়ী SD বদলায় না।)
+
+**উত্তর:** $E(X) = 0.8$ million, $\text{Var}(X) = 2.36$, $SD \approx 1.54$ million; fixed cost সহ expected net profit $= 0.6$ million
+
 📝 **Practice:** (1) দুইটা die-এর sum-এর mean আর variance বের করো। *(উত্তর: $7$, $\frac{35}{6}$)* (2) $f(x) = 3x^2$, $[0, 1]$-এ: $E(X)$ আর $\text{Var}(X)$ বের করো। *(উত্তর: $\frac{3}{4}$, $\frac{3}{80}$)* (3) যদি $E(X) = 3.5$ এবং $\text{Var}(X) = \frac{35}{12}$ হয়, তাহলে $E(2X + 1)$ আর $\text{Var}(2X + 1)$ বের করো। *(উত্তর: $8$, $\frac{35}{3}$)*
 
 ## 3.4 Binomial Distribution
@@ -161,6 +264,8 @@ $$P(X = k) = \binom{n}{k} p^{k} q^{\,n-k}, \qquad k = 0, 1, \dots, n, \quad q = 
 
 - ✓ Total probability: binomial theorem (3.1) দিয়ে $\sum_{k=0}^{n} \binom{n}{k} p^k q^{n-k} = (q + p)^n = 1^n = 1$। এজন্যই এর নাম "binomial"।
 - **Mean** $= np$, **Variance** $= npq$, **SD** $= \sqrt{npq}$।
+- স্যারের notation (class note): $P(X = x) = \binom{n}{x} p^x q^{n-x}$, একই formula, শুধু $x$ বসেছে $k$-এর জায়গায়।
+- স্যারের পদ্ধতি (class note): "find the probability distribution of $X$" এলে সব value $x = 0, 1, \dots, n$ লেখো, প্রতিটার $P(X = x)$ বের করো, একটা table-এ বসাও আর check করো $\sum P(x) = 1$।
 
 **Mean-এর proof** (সংক্ষেপে)। $k\binom{n}{k} = n\binom{n-1}{k-1}$ ব্যবহার করো:
 $$E(X) = \sum_{k=1}^{n} k\binom{n}{k} p^k q^{n-k} = np \sum_{k=1}^{n} \binom{n-1}{k-1} p^{k-1} q^{n-k} = np\,(p + q)^{n-1} = np$$
@@ -189,7 +294,93 @@ $$E(X) = \sum_{k=1}^{n} k\binom{n}{k} p^k q^{n-k} = np \sum_{k=1}^{n} \binom{n-1
 
 **উত্তর:** Mean $= 5$, Variance $= \dfrac{25}{6} \approx 4.1667$
 
+**উদাহরণ 4 (class note, Problem 1).** ভালোভাবে shuffle করা 52 card-এর deck থেকে **with replacement** একটার পর একটা দুইটা card টানা হলো। $X$ = ace-এর সংখ্যা, এর probability distribution বের করো।
+1. With replacement, তাই draw-গুলো independent: binomial, $n = 2$, $p = \frac{4}{52}$, $q = \frac{48}{52}$। Value $x = 0, 1, 2$।
+2. $x = 0$ (দুইটাই non-ace): $P(X = 0) = q \cdot q = \left(\frac{48}{52}\right)^2 = \frac{144}{169}$।
+3. $x = 1$ (আগে ace পরে non-ace, অথবা আগে non-ace পরে ace): $P(X = 1) = pq + qp = 2pq = 2 \cdot \frac{4}{52} \cdot \frac{48}{52} = \frac{24}{169}$।
+4. $x = 2$: $P(X = 2) = p \cdot p = \left(\frac{4}{52}\right)^2 = \frac{1}{169}$।
+
+| $x$ | $0$ | $1$ | $2$ |
+|---|---|---|---|
+| $P(X = x)$ | $\frac{144}{169} \approx 0.8521$ | $\frac{24}{169} \approx 0.1420$ | $\frac{1}{169} \approx 0.0059$ |
+
+✓ $\sum P(x) = \frac{144 + 24 + 1}{169} = 1$।
+
+**উত্তর:** $P(X = 0) = \dfrac{144}{169}$, $P(X = 1) = \dfrac{24}{169}$, $P(X = 2) = \dfrac{1}{169}$
+
+**উদাহরণ 5 (class note, Problem 2).** একটা fair six-sided die 2 বার roll করা হলো। $X$ = কতবার 6 আসে। $X$-এর probability distribution বের করো।
+1. $n = 2$, $p = \frac{1}{6}$, $q = 1 - \frac{1}{6} = \frac{5}{6}$। Value $x = 0, 1, 2$।
+2. $P(X = 0) = \binom{2}{0}\left(\frac{1}{6}\right)^0\left(\frac{5}{6}\right)^2 = 1 \cdot 1 \cdot \frac{25}{36} = \frac{25}{36}$।
+3. $P(X = 1) = \binom{2}{1}\left(\frac{1}{6}\right)^1\left(\frac{5}{6}\right)^{1} = 2 \cdot \frac{1}{6} \cdot \frac{5}{6} = \frac{10}{36} = \frac{5}{18}$।
+4. $P(X = 2) = \binom{2}{2}\left(\frac{1}{6}\right)^2\left(\frac{5}{6}\right)^0 = \frac{1}{36}$।
+
+| $x$ | $0$ | $1$ | $2$ |
+|---|---|---|---|
+| $P(X = x)$ | $\frac{25}{36} \approx 0.6944$ | $\frac{5}{18} \approx 0.2778$ | $\frac{1}{36} \approx 0.0278$ |
+
+✓ $\sum P(x) = \frac{25 + 10 + 1}{36} = 1$।
+
+⚠️ Note-এ $x = 1$-এর coefficient দেখতে $\binom{2}{2}$-এর মতো; এটা হবে $\binom{2}{1} = 2$ (note পরে 2-ই ব্যবহার করেছে, তাই উত্তর ঠিক আছে)।
+
+**উত্তর:** $P(X = 0) = \dfrac{25}{36}$, $P(X = 1) = \dfrac{5}{18}$, $P(X = 2) = \dfrac{1}{36}$
+
 📝 **Practice:** (1) একটা die 4 বার ছোড়া হলো। $P(\text{at least one six})$ বের করো। *(উত্তর: $1 - \left(\frac{5}{6}\right)^4 = \frac{671}{1296} \approx 0.5177$)* (2) একটা binomial variable-এর mean $4$ আর variance $3$। $n$ আর $p$ বের করো। *(উত্তর: $q = \frac{3}{4}$, $p = \frac{1}{4}$, $n = 16$)* (3) একটা coin 4 বার toss করা হলো। $P(\text{at least one head})$ বের করো। *(উত্তর: $\frac{15}{16}$)*
+
+## 3.7 Hypergeometric Distribution
+
+### মূল ধারণা
+Hypergeometric distribution success গোনে যখন আমরা দুই ধরনের item থাকা একটা ছোট, finite population থেকে **without replacement** টানি (লাল আর কালো ball, ভালো আর defective item)। প্রতিবার টানার পর population বদলে যায়, তাই $p$ constant থাকে না আর draw-গুলো independent না। Binomial-এর condition 3 আর 4 fail করে।
+
+> স্যারের remark (class note, urn problem): "Binomial না কারণ Selection Process চলে আসে, তাই Hyper geometric", মানে *selection process চলে আসে বলে binomial না, তাই hypergeometric*।
+
+Set-up: $N$ টা item-এর একটা population-এ $K$ টা success আর $N - K$ টা failure। আমরা without replacement $n$ টা item টানি; $X$ = যতগুলো success উঠল।
+
+### Formula / পদ্ধতি
+$$P(X = x) = \dfrac{\binom{K}{x}\binom{N-K}{n-x}}{\binom{N}{n}}$$
+
+- স্যার লেখেন ${}^nC_r$, মানে $\binom{n}{r}$। Urn problem-এর জন্য (class note): $$P(X = x) = \dfrac{{}^4C_x \cdot {}^6C_{3-x}}{{}^{10}C_3}, \qquad x = 0, 1, 2, 3$$
+- কেন কাজ করে: $x$ টা success বাছো $K$ থেকে আর $n - x$ টা failure বাছো $N - K$ থেকে, তারপর ভাগ করো $n$ টা item $N$ থেকে বাছার সব উপায় দিয়ে।
+- **Mean** $= \dfrac{nK}{N}$ ($p = \frac{K}{N}$ নিলে binomial-এর মতোই)। Variance $= n\,\dfrac{K}{N}\,\dfrac{N-K}{N}\,\dfrac{N-n}{N-1}$ (binomial-এর চেয়ে ছোট)।
+
+**পদ্ধতি:** (1) $N$, $K$, $N - K$, $n$ আর সম্ভাব্য $x$ বের করো; (2) মোট উপায় ${}^NC_n$; (3) প্রতিটা $x$-এর জন্য উপায় $= {}^KC_x \cdot {}^{N-K}C_{n-x}$; (4) table বানাও আর check করো $\sum P(x) = 1$।
+
+⚠️ Urn problem-এ $x = 3$-এর জন্য দ্বিতীয় factor হলো ${}^6C_0$ (index $3 - x = 0$)। Note-এ এটা দেখতে ${}^6C_6$-এর মতো; value দুইভাবেই 1, কিন্তু লেখো ${}^6C_0$।
+
+### উদাহরণ
+**উদাহরণ 1 (class note, Problem 3).** একটা urn-এ 4 টা লাল আর 6 টা কালো ball (মোট 10 টা)। Random-ভাবে একটা একটা করে **without replacement** তিনটা ball টানা হলো। $X$ = লাল ball-এর সংখ্যা। $X$-এর probability distribution বের করো।
+1. $N = 10$, $K = 4$ লাল, $N - K = 6$ কালো, $n = 3$, তাই $X = 0, 1, 2, 3$। Without replacement, তাই hypergeometric, binomial না।
+2. মোট উপায়: ${}^{10}C_3 = \dfrac{10!}{3!\,(10-3)!} = 120$।
+3. প্রতিটা value:
+
+| $x$ | উপায় ${}^4C_x \cdot {}^6C_{3-x}$ | $P(X = x)$ |
+|---|---|---|
+| $0$ | $1 \cdot 20 = 20$ | $\frac{20}{120} = \frac{1}{6}$ |
+| $1$ | $4 \cdot 15 = 60$ | $\frac{60}{120} = \frac{1}{2}$ |
+| $2$ | $6 \cdot 6 = 36$ | $\frac{36}{120} = \frac{3}{10}$ |
+| $3$ | $4 \cdot 1 = 4$ | $\frac{4}{120} = \frac{1}{30}$ |
+
+4. ✓ $\sum P(x) = \frac{20 + 60 + 36 + 4}{120} = 1$।
+5. Mean: $E(X) = \frac{nK}{N} = \frac{3 \cdot 4}{10} = 1.2$। ✓ $0 \cdot \frac{1}{6} + 1 \cdot \frac{1}{2} + 2 \cdot \frac{3}{10} + 3 \cdot \frac{1}{30} = 1.2$।
+
+**উত্তর:** $P(X = 0) = \dfrac{1}{6}$, $P(X = 1) = \dfrac{1}{2}$, $P(X = 2) = \dfrac{3}{10}$, $P(X = 3) = \dfrac{1}{30}$
+
+**উদাহরণ 2 (তুলনা).** একই urn, কিন্তু **with replacement**। এখন প্রতিটা draw-এ $p = \frac{4}{10} = 0.4$ আর draw-গুলো independent, তাই $X \sim B(3, 0.4)$:
+$$P(X = 0, 1, 2, 3) = 0.216,\ 0.432,\ 0.288,\ 0.064$$
+Mean এখনো $np = 1.2$, কিন্তু probability-গুলো উদাহরণ 1 থেকে আলাদা।
+
+**Binomial বনাম hypergeometric:**
+
+| | Binomial | Hypergeometric |
+|---|---|---|
+| Draw | With replacement (independent trial) | Without replacement |
+| প্রতি draw-এ $p$ | Constant | প্রতিবার টানার পর বদলায় |
+| pmf | $\binom{n}{x}p^x q^{n-x}$ | $\dfrac{\binom{K}{x}\binom{N-K}{n-x}}{\binom{N}{n}}$ |
+| Mean | $np$ | $\dfrac{nK}{N}$ |
+| Class-এর উদাহরণ | With replacement দুইটা card, ace | Urn, without replacement 3 টা ball |
+
+💡 $N$ যদি $n$-এর চেয়ে অনেক বড় হয়, কয়েকটা item সরালে $p$ প্রায় বদলায় না, তাই hypergeometric তখন $p = \frac{K}{N}$-সহ binomial-এর খুব কাছাকাছি।
+
+📝 **Practice:** (1) একটা box-এ 5 টা ভালো আর 3 টা defective bulb। Without replacement দুইটা টানা হলো। $X$ = defective bulb-এর সংখ্যা, এর distribution বের করো। *(উত্তর: $\frac{5}{14}$, $\frac{15}{28}$, $\frac{3}{28}$)* (2) Urn problem-এ $P(\text{at least one red})$ বের করো। *(উত্তর: $1 - \frac{1}{6} = \frac{5}{6}$)* (3) Without replacement টানলে কেন binomial হয় না, ব্যাখ্যা করো।
 
 ## 3.5 Poisson Distribution (λ)
 
@@ -200,6 +391,12 @@ Poisson distribution একটা fixed interval-এ (সময়, দৈর্
 
 **Definition.** একটা discrete random variable $X$, যেটা $0, 1, 2, \dots$ value নেয়, parameter $\lambda > 0$ সহ Poisson distribution follow করে, লেখা হয় $X \sim P(\lambda)$, যদি
 $$P(X = k) = \dfrac{e^{-\lambda} \lambda^{k}}{k!}, \qquad k = 0, 1, 2, \dots$$
+
+**স্যারের definition (class note):** "The poisson distribution is a discrete distribution used to model the numbers of occurrences of an event in a fixed interval of time, space, or volume, where,
+- events occur independently;
+- the average rate $\lambda$ of occurrences is constant."
+
+স্যারের notation (class note): $$P(X = x) = \dfrac{e^{-\lambda}\lambda^x}{x!}, \qquad x = 0, 1, 2, \dots$$ "where $\lambda$ is the mean"; mean $\lambda = E[X]$, variance $\lambda = \text{Var}[X]$। (একই formula; স্যার $x$ লেখেন, এই outline-এ $k$।)
 
 **Conditions (কখন ব্যবহার করবে):**
 1. Event-গুলো একটা একটা করে এবং একে অপরের থেকে independently ঘটে।
@@ -269,6 +466,18 @@ $$\sum_{k=0}^{\infty} \dfrac{e^{-\lambda}\lambda^k}{k!} = e^{-\lambda} \sum_{k=0
 
 **উত্তর:** $0.0183$, $0.1465$, $0.9084$
 
+**উদাহরণ 5 (class note).** $\lambda = 3$। $P(X = 5)$ বের করো।
+1. $P(X = 5) = \dfrac{e^{-3}\,3^5}{5!} = \dfrac{243\,e^{-3}}{120}$।
+2. $e^{-3} = 0.0498$, তাই $P(X = 5) = 2.025 \times 0.0498 \approx 0.1008$।
+
+**উত্তর:** $P(X = 5) \approx 0.1008$
+
+**উদাহরণ 6 (class note, Problem 1, bookstore).** একটা bookstore একটা নির্দিষ্ট textbook দিনে গড়ে 3 কপি বিক্রি করে। বিক্রি Poisson distribution follow করে ধরে নিয়ে, কোনো একদিন একটাও কপি বিক্রি না হওয়ার probability বের করো।
+1. দেওয়া আছে $\lambda = 3$, $x = 0$।
+2. $P(X = 0) = \dfrac{e^{-\lambda}\lambda^x}{x!} = \dfrac{e^{-3}\,3^0}{0!} = \dfrac{e^{-3} \times 1}{1} = e^{-3}$।
+
+**উত্তর:** $P(X = 0) = e^{-3} \approx 0.0498$
+
 **তিনটা distribution-এর তুলনা:**
 
 | Distribution | ধরন | pmf / pdf | Mean | Variance | কখন ব্যবহার করবে |
@@ -284,9 +493,15 @@ $$\sum_{k=0}^{\infty} \dfrac{e^{-\lambda}\lambda^k}{k!} = e^{-\lambda} \sum_{k=0
 ### মূল ধারণা
 Normal (Gaussian) distribution হলো সবচেয়ে গুরুত্বপূর্ণ **continuous** distribution। অনেক measurement (উচ্চতা, exam-এর নম্বর, measurement error) এটা follow করে, আর এটা অনেক distribution-এর limit (বড় $n$-এর জন্য binomial)। এর graph হলো bell curve।
 
+**স্যারের definition (class note):** "The normal distribution is a continuous probability distribution that models many natural and real world phenomena. It is characterized by its symmetric, bell shaped curve, where,
+- the highest point (mean) represents the most probable value;
+- probabilities decrease as you move away from the mean."
+
 ### Formula / পদ্ধতি
 $X \sim N(\mu, \sigma^2)$-এর **pdf**:
 $$f(x) = \dfrac{1}{\sigma\sqrt{2\pi}}\, e^{-\frac{(x - \mu)^2}{2\sigma^2}}, \qquad -\infty < x < \infty$$
+
+স্যারের notation (class note), একই formula: $$f_X(x) = \dfrac{1}{\sigma\sqrt{2\pi}}\, e^{-\frac{1}{2}\left(\frac{x - \mu}{\sigma}\right)^2}$$ mean $\mu = E[X]$ আর variance $\sigma^2 = \text{Var}[X]$। Note-এ এটাকে "PMF" বলা হয়েছে; continuous variable-এর জন্য সঠিক নাম **PDF**।
 
 **বৈশিষ্ট্য (Properties):**
 1. Bell-shaped এবং $x = \mu$-এর দুই পাশে symmetric।
@@ -305,7 +520,7 @@ Table দেয় $\Phi(z) = P(Z \le z)$ ($z$-এর বাম দিকের 
 - $P(a < Z < b) = \Phi(b) - \Phi(a)$
 - $P(-a < Z < a) = 2\Phi(a) - 1$
 
-যে table value-গুলো লাগবে: $\Phi(1) = 0.8413$, $\Phi(1.25) = 0.8944$, $\Phi(2) = 0.9772$, $\Phi(3) = 0.99865$।
+যে table value-গুলো লাগবে: $\Phi(1) = 0.8413$, $\Phi(1.25) = 0.8944$, $\Phi(1.5) = 0.9332$, $\Phi(2) = 0.9772$, $\Phi(3) = 0.99865$।
 
 **Empirical rule (68–95–99.7):**
 
@@ -318,6 +533,8 @@ Table দেয় $\Phi(z) = P(Z \le z)$ ($z$-এর বাম দিকের 
 **পদ্ধতি:** (1) প্রতিটা $x$-কে $z = \frac{x - \mu}{\sigma}$-তে convert করো; (2) bell curve আঁকো আর area shade করো; (3) table-এর rule ব্যবহার করো।
 
 ⚠️ $N(50, 10^2)$-এ $\sigma = 10$, $100$ না। ⚠️ Continuous variable-এর জন্য $P(X < a) = P(X \le a)$।
+
+> ⚠️ **Class note-এ ভুল (নিচের দুইটা normal problem-এই).** Note-এ $x$-এর মান pdf formula-তে বসানো হয়েছে, যেমন $P(X > 85) = \frac{1}{10\sqrt{2\pi}}e^{-\frac{1}{2}\left(\frac{85-70}{10}\right)^2}$। এই সংখ্যাটা শুধু $x$-এ **curve-এর উচ্চতা**: $f(85) \approx 0.0130$ আর $f(575) \approx 0.0026$। উচ্চতা কোনো probability না। Continuous variable-এর জন্য $P(X = a) = 0$; probability হলো curve-এর নিচের **area**, আর সেটা Z table থেকে পড়ি। সবসময়: (1) $z = \frac{x - \mu}{\sigma}$; (2) table value $\Phi(z)$; (3) table-এর rule।
 
 ### উদাহরণ
 **উদাহরণ 1 (class mock).** $X \sim N(50, 10^2)$। $P(40 < X < 60)$ আর $P(X > 70)$ বের করো।
@@ -340,6 +557,20 @@ Table দেয় $\Phi(z) = P(Z \le z)$ ($z$-এর বাম দিকের 
 2. Empirical rule অনুযায়ী, প্রায় $99.73\%$।
 
 **উত্তর:** প্রায় $99.73\%$
+
+**উদাহরণ 4 (class note).** $X$ normal, $\mu = 70$, $\sigma = 10$। $P(X > 85)$ বের করো।
+1. Standardise করো: $z = \dfrac{85 - 70}{10} = 1.5$।
+2. $P(X > 85) = P(Z > 1.5) = 1 - \Phi(1.5) = 1 - 0.9332 = 0.0668$।
+
+**উত্তর:** $P(X > 85) = 0.0668$ ($0.0130$ না, ওটা pdf-এর উচ্চতা)
+
+**উদাহরণ 5 (class note, Problem 2, "Important" mark করা).** একটা university campus-এর দৈনিক পানি খরচ normally distributed, mean 500 litre আর standard deviation 50 litre। Random-ভাবে বাছা একদিনে খরচ 575 litre ছাড়িয়ে যাওয়ার probability বের করো।
+1. $X \sim N(500, 50^2)$, তাই $\mu = 500$, $\sigma = 50$।
+2. Standardise করো: $z = \dfrac{575 - 500}{50} = \dfrac{75}{50} = 1.5$।
+3. $P(X > 575) = P(Z > 1.5) = 1 - \Phi(1.5) = 1 - 0.9332 = 0.0668$।
+4. ✓ Sense check: $575$ হলো mean-এর $1.5\sigma$ ওপরে, তাই ছোট একটা right tail হওয়াটাই ঠিক ($0.1587$-এর চেয়ে কম, যেটা $1\sigma$-এর ওপরের area)।
+
+**উত্তর:** $P(X > 575) = 0.0668$, মানে প্রায় $6.68\%$ দিন
 
 📝 **Practice:** (1) IQ হলো $N(100, 15^2)$। $P(X > 130)$ আর $P(85 < X < 115)$ বের করো। *(উত্তর: $0.0228$, $0.6826$)* (2) একই IQ-এর জন্য $P(X < 81.25)$ বের করো। *(উত্তর: $z = -1.25$, $0.1056$)* (3) Normal curve-এর পাঁচটা property বলো এবং এর pdf লেখো।
 
@@ -365,10 +596,13 @@ Table দেয় $\Phi(z) = P(Z \le z)$ ($z$-এর বাম দিকের 
 - [ ] B9 Residue theorem; residue problem 1–4
 
 **Part C: Statistics (3 টা প্রশ্ন)**
+- [ ] C0 Probability basics (class note): definition, mutually exclusive বনাম independent, joint, marginal, conditional $P(A/B)$, addition rule (⚠️ independent event-এ minus sign), distribution-এর list
 - [ ] C1 Binomial theorem
 - [ ] C2 Dice probability
-- [ ] C3 Mean আর variance
-- [ ] C4 Binomial, Poisson ($\lambda$, big question), Normal
+- [ ] C3 Mean আর variance: ⭐ variance আর ⭐ SD, expectation-এর 10 টা property, company-profit উদাহরণ
+- [ ] C4 Binomial (পুরো distribution table), Poisson ($\lambda$, big question), Normal
+- [ ] C5 Hypergeometric: urn problem, কেন binomial না
+- [ ] C6 Normal ⚠️: $z$ আর table ব্যবহার করো, কখনো pdf-এর value না; $\Phi(1.5) = 0.9332$, পানির problem $= 0.0668$
 
 **শেষ ধাপ**
 - [ ] প্রতিটা CT question আবার solve করো।

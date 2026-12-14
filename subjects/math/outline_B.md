@@ -92,13 +92,22 @@ $$\dfrac{\partial u}{\partial r} = \dfrac{1}{r}\,\dfrac{\partial v}{\partial \th
 
 **Answer:** C-R is satisfied and $f$ is analytic everywhere.
 
-**Problem 6 (HW):** $f(z) = r^2(\sin 2\theta + i\cos 2\theta)$. *(The note may say $\cos 4\theta$; check your copy.)*
-1. $u = r^2\sin 2\theta$, $v = r^2\cos 2\theta$.
-2. $u_r = 2r\sin 2\theta$, but $\dfrac{1}{r}v_\theta = \dfrac{1}{r}(-2r^2\sin 2\theta) = -2r\sin 2\theta$.
-3. These are equal only where $\sin 2\theta = 0$. (The second equation also needs $\cos 2\theta = 0$, since $v_r = 2r\cos 2\theta$ but $-\dfrac{1}{r}u_\theta = -2r\cos 2\theta$.)
-4. So C-R is not satisfied in any region. Here $f = i\,\bar{z}^2$.
+**Teacher's method (class note, 1/10/26):** convert to $x, y$ first, then check the ordinary (Cartesian) C-R equations.
+1. $x = r\cos\theta$, $y = r\sin\theta$, $r^2 = x^2 + y^2$, so $\cos 2\theta = \dfrac{x^2 - y^2}{x^2 + y^2}$ and $\sin 2\theta = \dfrac{2xy}{x^2 + y^2}$.
+2. $f = (x^2 + y^2)\left\{\dfrac{x^2 - y^2}{x^2 + y^2} + i\,\dfrac{2xy}{x^2 + y^2}\right\} = (x^2 - y^2) + i\,2xy$.
+3. $u = x^2 - y^2$, $v = 2xy$: $u_x = 2x = v_y$ and $u_y = -2y = -v_x$ ✓.
 
-**Answer:** $f$ is **not analytic**.
+The note ends: "The function satisfies Cauchy-Riemann equation, and is analytic everywhere." 💡 If the question says "in polar form", also show the polar check (steps 1–3 above).
+
+**Problem 6 (HW):** $f(z) = r^2(\sin 2\theta + i\cos 4\theta)$. The class note confirms $\cos 4\theta$.
+1. $u = r^2\sin 2\theta$, $v = r^2\cos 4\theta$.
+2. First equation: $u_r = 2r\sin 2\theta$, but $\dfrac{1}{r}v_\theta = \dfrac{1}{r}(-4r^2\sin 4\theta) = -4r\sin 4\theta$. They are equal only where $\sin 2\theta = -2\sin 4\theta$.
+3. Second equation: $v_r = 2r\cos 4\theta$, but $-\dfrac{1}{r}u_\theta = -\dfrac{1}{r}(2r^2\cos 2\theta) = -2r\cos 2\theta$. They are equal only where $\cos 4\theta = -\cos 2\theta$.
+4. Both hold together only on the rays $\theta = \dfrac{\pi}{2}$ and $\theta = \dfrac{3\pi}{2}$ (the imaginary axis). That is a line, not a region.
+
+**Answer:** C-R is not satisfied in any region, so $f$ is **not analytic**.
+
+💡 **If your copy says $\cos 2\theta$:** $f = r^2(\sin 2\theta + i\cos 2\theta)$. Then $u_r = 2r\sin 2\theta$ but $\dfrac{1}{r}v_\theta = -2r\sin 2\theta$, and $v_r = 2r\cos 2\theta$ but $-\dfrac{1}{r}u_\theta = -2r\cos 2\theta$. Both would need $\sin 2\theta = 0$ and $\cos 2\theta = 0$ at once, which never happens. So again $f$ ($= i\,\bar{z}^2$) is **not analytic**.
 
 **Problem 10:** Does $f(z) = \dfrac{x^2 - y^2}{x^2 + y^2} + i\,\dfrac{2xy}{x^2 + y^2}$ satisfy C-R for $z \ne 0$?
 1. Use 2.1: $u = \cos 2\theta$, $v = \sin 2\theta$ (no $r$ at all).
@@ -150,7 +159,7 @@ $$\dfrac{\partial u}{\partial r} = \dfrac{1}{r}\,\dfrac{\partial v}{\partial \th
 
 **Problem 8:** $u = x^3 - 3x^2y + 3xy^2 + y^3$ (as written in the note).
 
-⚠️ **Mistake in the note:** this $u$ is **not harmonic**: $$u_{xx} + u_{yy} = (6x - 6y) + (6x + 6y) = 12x \ne 0$$ So no analytic function exists, and the integration in the note fails. The intended question is almost certainly $u = x^3 - 3x^2y - 3xy^2 + y^3$:
+⚠️ **Mistake in the note:** this $u$ is **not harmonic**: $$u_{xx} + u_{yy} = (6x - 6y) + (6x + 6y) = 12x \ne 0$$ So no analytic function exists, and the integration in the note fails. The note also integrates $v_y$ with respect to $y$ but adds $c(y)$ instead of $c(x)$. It gets $c(y) = -6xy^2 + 3x^2y$ (which still contains $x$) and $v = 6x^2y - 9xy^2 + y^3$. This $v$ fails C-R: $v_y - u_x = 3x^2 - 12xy \ne 0$. Do not copy it. The intended question is almost certainly $u = x^3 - 3x^2y - 3xy^2 + y^3$:
 1. $u_x = 3x^2 - 6xy - 3y^2$, $u_y = -3x^2 - 6xy + 3y^2$.
 2. $u_{xx} + u_{yy} = (6x - 6y) + (-6x + 6y) = 0$, harmonic ✓.
 3. $v = \int u_x\,dy = 3x^2y - 3xy^2 - y^3 + c(x)$.
@@ -188,6 +197,7 @@ The series converges to $f(z)$ inside the open disk.
 1. Find $f(z_0), f'(z_0), f''(z_0), \dots$ and look for the pattern of $f^{(n)}(z_0)$.
 2. Set $a_n = \dfrac{f^{(n)}(z_0)}{n!}$ and write the series.
 3. **Radius of convergence:** $$R = \lim_{n \to \infty} \left\lvert \dfrac{a_n}{a_{n+1}} \right\rvert$$ The cases are $R = 0$, $R$ a finite positive number, or $R = \infty$.
+   **Class-note form:** let $L = \lim_{n \to \infty} \left\lvert \dfrac{a_{n+1}}{a_n} \right\rvert$, then $R = \dfrac{1}{L}$. So $L = \infty$ gives $R = 0$, a finite $L \neq 0$ gives $R = \dfrac{1}{L}$, and $L = 0$ gives $R = \infty$.
 4. **Series to memorise:** $$\sin z = z - \dfrac{z^3}{3!} + \dfrac{z^5}{5!} - \cdots, \quad \cos z = 1 - \dfrac{z^2}{2!} + \dfrac{z^4}{4!} - \cdots, \quad e^z = 1 + z + \dfrac{z^2}{2!} + \cdots$$
 5. **Laurent series** (needed for singularities and residues): like a Taylor series but with negative powers too: $$f(z) = \sum_{n=-\infty}^{\infty} a_n (z - z_0)^n$$
 
@@ -195,7 +205,7 @@ The series converges to $f(z)$ inside the open disk.
 **Taylor series of $e^z$ about $z = 0$:**
 1. $f^{(n)}(z) = e^z$ for every $n$, so $f^{(n)}(0) = 1$ and $a_n = \dfrac{1}{n!}$.
 2. $e^z = \sum_{n=0}^{\infty} \dfrac{z^n}{n!} = 1 + z + \dfrac{z^2}{2!} + \dfrac{z^3}{3!} + \cdots$
-3. $R = \lim \left\lvert \dfrac{1/n!}{1/(n+1)!} \right\rvert = \lim (n + 1) = \infty$.
+3. $R = \lim \left\lvert \dfrac{1/n!}{1/(n+1)!} \right\rvert = \lim (n + 1) = \infty$. (Class-note form: $L = \lim \dfrac{1}{n + 1} = 0$, so $R = \infty$.)
 
 **Answer:** the series converges for every $z$ ($R = \infty$).
 
@@ -233,7 +243,7 @@ The series converges to $f(z)$ inside the open disk.
 1. **Removable singularity:** $f(z)$ can be redefined at the point to make it holomorphic.
 2. **Pole:** a point where the function goes to infinity.
    - **Simple pole:** if $\lim_{z \to c} (z - c)f(z)$ is finite and non-zero, then $z = c$ is a simple pole.
-   - **Pole of order $n$:** if $\lim_{z \to c} (z - c)^n f(z)$ is finite and non-zero for some integer $n \ge 1$, then $z = c$ is a pole of order $n$.
+   - **Multiple poles (pole of order $n$):** if $\lim_{z \to c} (z - c)^n f(z)$ is finite and non-zero for some integer $n > 1$, then $z = c$ is a pole of order $n$. The note calls these **multiple poles**; $n = 1$ is the simple pole.
 3. **Essential (isolated) singularity:** the behaviour of the function is chaotic. The Laurent series has **infinitely many** negative powers.
 
 ### Formula / Method
@@ -242,6 +252,8 @@ The series converges to $f(z)$ inside the open disk.
 2. Finitely many negative powers, the highest being $\dfrac{1}{(z - c)^n}$: **pole of order $n$**.
 3. Infinitely many negative powers: **essential**.
 
+**Teacher's boxed pole test:** $$\lim_{z \to a} (z - a)^m f(z) \neq 0 \text{ (and finite)}$$ Then $z = a$ is a pole of order $m$. The right $m$ is the one that makes the limit finite and non-zero: a smaller $m$ gives $\infty$, a larger $m$ gives $0$.
+
 ### Class problems
 **Example 1 (removable):** $\dfrac{\sin z}{z}$ at $z = 0$.
 $$\dfrac{\sin z}{z} = 1 - \dfrac{z^2}{3!} + \dfrac{z^4}{5!} - \cdots \to 1 \text{ as } z \to 0$$
@@ -249,7 +261,7 @@ $$\dfrac{\sin z}{z} = 1 - \dfrac{z^2}{3!} + \dfrac{z^4}{5!} - \cdots \to 1 \text
 
 **Example 2 (pole):** $f(z) = \dfrac{1}{(z - 5)^3}$.
 $$\lim_{z \to 5} (z - 5)^3 \cdot \dfrac{1}{(z - 5)^3} = 1 \ne 0$$
-**Answer:** **pole of order 3 at $z = 5$**.
+**Answer:** **pole of order 3 at $z = 5$** (the boxed test with $m = 3$).
 
 **Example 3 (essential):** $e^{1/z}$ at $z = 0$, and $\sin\dfrac{1}{z - a}$ at $z = a$.
 $$\sin\dfrac{1}{z - a} = \dfrac{1}{z - a} - \dfrac{1}{3!\,(z - a)^3} + \dfrac{1}{5!\,(z - a)^5} - \cdots$$
@@ -312,6 +324,8 @@ All on $C: \lvert z \rvert = 2$.
 4. Integral $= 2\pi i \cdot \left(-\dfrac{1}{3}\right)$.
 
 **Answer:** $-\dfrac{2\pi i}{3}$
+
+⚠️ **Label slip in the note:** it writes $P(i) = 1$, $q'(i) = -3$, $\operatorname{Res}(f, i) = \dfrac{1}{-3}$. It means the pole $z = 0$, so write $\operatorname{Res}(f, 0) = -\dfrac{1}{3}$. The value is right. The note's "radius = 2, so not possible" for $z = 3$ just means that pole is outside $C$.
 
 **Problem 3:** $\oint_C \dfrac{5z - 2}{z(z - 1)}\,dz$.
 1. Poles $z = 0$ and $z = 1$, both inside.

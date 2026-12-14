@@ -64,11 +64,12 @@
     {
       "title": "⏰ Block 1 · Mon 14 Dec, 09:30–12:30 · Part A: Linear Algebra (1 question)",
       "title_bn": "⏰ Block 1 · সোম ১৪ ডিসেম্বর, ০৯:৩০–১২:৩০ · Part A: Linear Algebra (১টা প্রশ্ন)",
-      "note": "3 hours. A1 Determinants 20 min → A2 Systems 15 min → A3 Inverse 40 min → A4 Cramer 25 min → A5 Linear transformation 20 min → A6 Eigenvalues 60 min (a possible big λ question). Lunch 12:30–13:30.",
-      "note_bn": "৩ ঘণ্টা। A1 Determinant ২০ মি → A2 System ১৫ মি → A3 Inverse ৪০ মি → A4 Cramer ২৫ মি → A5 Linear transformation ২০ মি → A6 Eigenvalue ৬০ মি (big λ question হতে পারে)। Lunch ১২:৩০–১৩:৩০।",
+      "note": "3 hours. A1 Determinants 20 min → A2 Systems 15 min → Gaussian elimination 20 min (class note) → A3 Inverse 40 min → A4 Cramer 25 min → A5 Linear transformation 20 min → A6 Eigenvalues 60 min (a possible big λ question). Lunch 12:30–13:30.",
+      "note_bn": "৩ ঘণ্টা। A1 Determinant ২০ মি → A2 System ১৫ মি → Gaussian elimination ২০ মি (class note) → A3 Inverse ৪০ মি → A4 Cramer ২৫ মি → A5 Linear transformation ২০ মি → A6 Eigenvalue ৬০ মি (big λ question হতে পারে)। Lunch ১২:৩০–১৩:৩০।",
       "topics": [
         "1.1",
         "1.2",
+        "1.7",
         "1.3",
         "1.4",
         "1.5",
@@ -95,13 +96,15 @@
     {
       "title": "⏰ Block 3 · Mon 14 Dec, 19:30–23:00 · Part C: Statistics (3 questions)",
       "title_bn": "⏰ Block 3 · সোম ১৪ ডিসেম্বর, ১৯:৩০–২৩:০০ · Part C: Statistics (৩টা প্রশ্ন)",
-      "note": "3.5 hours. C1 Binomial theorem 20 min → C2 Dice 30 → C3 Mean & variance 20 → C4a Binomial distribution 30 → C4b Poisson 60 (the likely big λ question: learn both proofs) → C4c Normal 40. Then sleep 23:30 → 06:30. Sleep is part of the plan.",
-      "note_bn": "৩.৫ ঘণ্টা। C1 Binomial theorem ২০ মি → C2 Dice ৩০ → C3 Mean, variance ২০ → C4a Binomial distribution ৩০ → C4b Poisson ৬০ (big λ question হওয়ার chance বেশি: দুটো proof-ই শেখো) → C4c Normal ৪০। তারপর ঘুম ২৩:৩০ → ০৬:৩০। ঘুমও plan-এর অংশ।",
+      "note": "3.5 hours. Probability basics 20 min (teacher's definitions) → C1 Binomial theorem 15 → C2 Dice 25 → C3 Mean & variance 25 (variance and SD are starred in the note) → C4a Binomial 25 → Hypergeometric 15 → C4b Poisson 50 (the likely big λ question: learn both proofs) → C4c Normal 35 (⚠️ use the Z table, not the pdf). Then sleep 23:30 → 06:30. Sleep is part of the plan.",
+      "note_bn": "৩.৫ ঘণ্টা। Probability basics ২০ মি (teacher-এর definition) → C1 Binomial theorem ১৫ → C2 Dice ২৫ → C3 Mean, variance ২৫ (note-এ variance আর SD-তে star দেওয়া) → C4a Binomial ২৫ → Hypergeometric ১৫ → C4b Poisson ৫০ (big λ question-এর chance বেশি: দুটো proof-ই শেখো) → C4c Normal ৩৫ (⚠️ Z table ব্যবহার করো, pdf-এ x বসাবে না)। তারপর ঘুম ২৩:৩০ → ০৬:৩০।",
       "topics": [
+        "3.0",
         "3.1",
         "3.2",
         "3.3",
         "3.4",
+        "3.7",
         "3.5",
         "3.6"
       ]
@@ -242,7 +245,8 @@
     "3.3": {
       "short": "C3 Mean & Variance",
       "qs": [
-        "C3"
+        "C3",
+        "C12"
       ]
     },
     "3.4": {
@@ -268,7 +272,22 @@
       "short": "C4c Normal (Gaussian)",
       "qs": [
         "C10",
-        "D6"
+        "D6",
+        "C13"
+      ]
+    },
+    "1.7": {
+      "short": "A2b Gaussian Elimination",
+      "qs": []
+    },
+    "3.0": {
+      "short": "C0 Probability Basics",
+      "qs": []
+    },
+    "3.7": {
+      "short": "C4d Hypergeometric",
+      "qs": [
+        "C11"
       ]
     }
   },
@@ -279,7 +298,9 @@
     "<b>Inverse example 1:</b> the third row is 30 − 3 − 6 = 21, not 31. The final answer (1, 2, 3) is still right.",
     "<b>Inverse example 2:</b> the factor is 1/21, not 1/25.",
     "<b>4-variable system:</b> the last row of the augmented matrix is +5, not −5.",
-    "<b>4×4 determinant:</b> with 9 in the top-right corner the answer is 1586 (with 3 it would be 422)."
+    "<b>4×4 determinant:</b> with 9 in the top-right corner the answer is 1586 (with 3 it would be 422).",
+    "<b>Normal distribution (class problems μ = 70, σ = 10 and N(500, 50²)):</b> the note puts x into the bell-curve formula, which gives the curve's height, not a probability. Use z = (x − μ)/σ = 1.5, so P = 1 − Φ(1.5) = 0.0668.",
+    "<b>Independent events:</b> the note writes P(A∪B) = P(A) + P(B) + P(A)P(B). The correct formula is P(A) + P(B) − P(A)P(B)."
   ],
   "classtestTopics": {
     "Class Test 03|Q1": [

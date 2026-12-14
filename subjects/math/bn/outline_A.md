@@ -27,12 +27,12 @@
 ### Class note-এ কী কী আছে
 
 - **Complex Analysis note (30টা ছবি):** একই course-এর দুটো copy। এখানে আছে Cauchy–Riemann equations (definition, derivation, problem 1–6 আর 10), analytic function $f(z)$ বের করা (problem 2, 7, 8, 9), holomorphic function, Taylor series, zeros, singularities (removable, poles, essential), residue আর residue theorem, আর residue problem 1–4।
-- **Linear Algebra note (17 পৃষ্ঠা):** system of equations আর augmented matrix, $3\times3$ আর $4\times4$ determinant ($4\times4$ HW-এর answer $1586$), adjoint দিয়ে inverse আর $X = A^{-1}B$, Cramer's rule (note-এ লেখা "cramer করতে হবে", মানে এটা জানতেই হবে), linear transformation-এর definition, আর eigenvalue ও eigenvector ($2\times2$, $3\times3$ আর HW)।
-- ⚠️ **Statistics-এর কোনো class note নেই।** ওই অংশ এসেছে স্যারের suggestion আর standard textbook থেকে।
+- **Linear Algebra note (17 পৃষ্ঠা):** system of equations আর augmented matrix, $3\times3$ আর $4\times4$ determinant ($4\times4$ HW-এর answer $1586$), adjoint দিয়ে inverse আর $X = A^{-1}B$, Cramer's rule (note-এ লেখা "cramer করতে হবে", মানে এটা জানতেই হবে), Gaussian elimination (একটা worked example আর ৩টা practice system), linear transformation-এর definition, আর eigenvalue ও eigenvector ($2\times2$, $3\times3$ আর HW)।
+- **Statistics note (নতুন):** probability-র basics (sample space, event, compound আর mutually exclusive event), independent, joint, marginal আর conditional probability, probability distribution (binomial, hypergeometric), expectation, variance আর SD (company-profit problem), আর Poisson ও normal distribution (bookstore আর water-consumption problem)। এই site-এর Statistics অংশ এই note থেকেই বানানো।
 
 ### Marks অনুযায়ী priority
 
-**Statistics (3) > Complex (2) > Linear (1)।** Complex আর Linear দুটোরই পুরো class note আছে, তাই class-এর problem-গুলো আসার chance অনেক বেশি। Statistics-এর এখনো কোনো note নেই।
+**Statistics (3) > Complex (2) > Linear (1)।** এখন তিনটা অংশেরই class note আছে, তাই class-এর problem-গুলো আসার chance অনেক বেশি।
 
 ### ভুলগুলো কোথায় ঠিক করা আছে
 
@@ -40,6 +40,7 @@ Class note-এ কয়েকটা ভুল আছে। এই site-এ স�
 - **Eigenvector** (1.6): note-এ দুটো eigenvector zero vector এসেছে।
 - "Finding the analytic function $f(z)$"-এর **Problem 8** (Complex অংশ)।
 - **Residue Problem 4** (Complex অংশ)।
+- **Gaussian elimination** (1.7): practice Q2 আর Q4 সম্ভবত ভুল copy হয়েছে।
 - 1.2 আর 1.3-এর ছোটখাটো ভুলও mark করা আছে।
 
 # BLOCK 1 (Mon 14 Dec, 09:30–12:30): PART A — LINEAR ALGEBRA (1 question)
@@ -93,7 +94,7 @@ Determinant হলো একটা square matrix থেকে পাওয়া
 3. ডান পাশের মানগুলো $B$-তে copy করো।
 4. Augmented matrix: একটা bar-এর পরে $B$-কে extra column হিসেবে বসাও।
 5. Matrix form: তিনটা matrix দেখিয়ে $AX = B$ লেখো।
-6. Solve করতে inverse (1.3), Cramer's rule (1.4), অথবা $[A \mid B]$-এর row reduction ব্যবহার করো।
+6. Solve করতে inverse (1.3), Cramer's rule (1.4), অথবা $[A \mid B]$-এর row reduction (Gaussian elimination, 1.7) ব্যবহার করো।
 
 ### Class-এর উদাহরণ
 
@@ -114,6 +115,70 @@ Determinant হলো একটা square matrix থেকে পাওয়া
 ⚠️ **Note-এ ভুল:** শেষ row-তে লেখা $-5$। Equation $5y + 2w = 5$ থেকে এটা হওয়া উচিত $+5$।
 
 📝 **Practice:** (1) Set A Q2। (2) $x + y + z = 6$, $2x - y + z = 3$, $x + 2y - z = 2$-এর augmented matrix আর matrix form লেখো। (3) $x - 2z = 4$, $3y + z = 1$, $x + y = 0$-এর augmented matrix লেখো (zero-গুলোর দিকে খেয়াল রাখো)।
+
+## 1.7 Gaussian Elimination
+
+### মূল ধারণা
+
+Class note-এ লেখা "Solve using Gaussian Elimination"। System-টাকে augmented matrix $[A \mid B]$ হিসেবে লেখো। Row operation দিয়ে **diagonal-এর নিচের সব entry zero** বানাও (upper-triangular, বা echelon, form)। তারপর নিচের row থেকে উপরের দিকে solve করো (**back-substitution**)। Row operation solution বদলায় না, তাই শেষের সহজ system-এর answer আর আসল system-এর answer একই।
+
+### Formula / Method
+
+**যে row operation-গুলো করা যায়:**
+1. দুটো row swap করো: $R_i \leftrightarrow R_j$।
+2. একটা row-কে non-zero সংখ্যা দিয়ে গুণ করো: $R_i' = kR_i$, যেখানে $k \neq 0$।
+3. অন্য row-এর multiple যোগ করো: $R_i' = R_i + kR_j$। স্যার combined form-ও use করেন: $R_i' = aR_i + bR_j$, যেখানে $a \neq 0$।
+
+**Steps:**
+1. Augmented matrix $[A \mid B]$ লেখো।
+2. Column 1-এর জন্য একটা ভালো pivot row বাছো (স্যার এটাকে "better" লিখে circle করেন)। এটা দিয়ে column 1-এ এর নিচের entry-গুলো **zero** বানাও।
+3. Row 2 দিয়ে column 2-এ এর নিচের entry zero বানাও। এখন matrix-টা upper-triangular: $$\left[\begin{array}{ccc|c} * & * & * & * \\ 0 & * & * & * \\ 0 & 0 & * & * \end{array}\right]$$
+4. Row-গুলোকে আবার equation বানাও। শেষেরটা থেকে $z$, মাঝেরটা থেকে $y$, তারপর প্রথমটা থেকে $x$ বের করো।
+5. ✓ Answer-টা আসল প্রতিটা equation-এ বসিয়ে check করো।
+
+💡 এমন multiplier বাছো যাতে fraction না আসে, যেমন স্যারের $R_2' = 2R_2 + 3R_1$।
+
+⚠️ প্রতিটা operation **পুরো row-তে** করো, bar-এর পরের constant-সহ।
+
+### Class-এর উদাহরণ
+
+**Class example:** Gaussian elimination দিয়ে solve করো: $2x + y - z = 8$, $-3x - y + 2z = -11$, $-2x + y + 2z = -3$।
+
+1. Augmented matrix: $$\left[\begin{array}{ccc|c} 2 & 1 & -1 & 8 \\ -3 & -1 & 2 & -11 \\ -2 & 1 & 2 & -3 \end{array}\right]$$ Row 1 হলো pivot row। Column 1-এর $-3$ আর $-2$-কে zero বানাও।
+2. $R_2' = 2R_2 + 3R_1$: $2(-3, -1, 2, -11) + 3(2, 1, -1, 8) = (0, 1, 1, 2)$।
+3. $R_3' = R_1 + R_3$: $(2, 1, -1, 8) + (-2, 1, 2, -3) = (0, 2, 1, 5)$। $$\left[\begin{array}{ccc|c} 2 & 1 & -1 & 8 \\ 0 & 1 & 1 & 2 \\ 0 & 2 & 1 & 5 \end{array}\right]$$
+4. $R_3' = R_3 - 2R_2$: $(0, 2, 1, 5) - 2(0, 1, 1, 2) = (0, 0, -1, 1)$। $$\left[\begin{array}{ccc|c} 2 & 1 & -1 & 8 \\ 0 & 1 & 1 & 2 \\ 0 & 0 & -1 & 1 \end{array}\right]$$
+5. আবার equation-এ: $2x + y - z = 8$ (i), $y + z = 2$ (ii), $-z = 1$ (iii)।
+6. (iii) থেকে: $z = -1$। (ii) থেকে: $y + (-1) = 2 \Rightarrow y = 3$। (i) থেকে: $2x + 3 + 1 = 8 \Rightarrow 2x = 4 \Rightarrow x = 2$।
+
+**উত্তর:** $x = 2$, $y = 3$, $z = -1$ ✓
+
+✓ Check: $-3(2) - 3 + 2(-1) = -11$ আর $-2(2) + 3 + 2(-1) = -3$।
+
+⚠️ Note-এ শেষ step-টাকে "(iii)" লেখা, কিন্তু আসলে use করা হয়েছে equation (i)।
+
+**Class-এর practice question** (note-এ solve করা নেই):
+
+**Q3:** $2x + y - z = 1$, $4x - 6y = -2$, $-2x + 7y + 2z = 9$।
+1. $R_2' = R_2 - 2R_1$ আর $R_3' = R_3 + R_1$: $$\left[\begin{array}{ccc|c} 2 & 1 & -1 & 1 \\ 0 & -8 & 2 & -4 \\ 0 & 8 & 1 & 10 \end{array}\right]$$
+2. $R_3' = R_3 + R_2$: শেষ row হয়ে যায় $(0, 0, 3, 6)$, তাই $z = 2$।
+3. $-8y + 2(2) = -4 \Rightarrow y = 1$। তারপর $2x + 1 - 2 = 1 \Rightarrow x = 1$।
+
+**উত্তর:** $(x, y, z) = (1, 1, 2)$ ✓
+
+**Q2:** $x + y + z = 6$, $2x + y + z = 14$, $x + 2y + 3z = 14$।
+
+**যেভাবে লেখা সেভাবে answer:** $(x, y, z) = (8, -12, 10)$।
+
+⚠️ এই answer-টা অদ্ভুত, তাই question-টা সম্ভবত ভুল copy হয়েছে। দ্বিতীয় equation-এ $7$ বসালে ($14$-এর বদলে, মানে $2x + y + z = 7$), echelon form হয় $$\left[\begin{array}{ccc|c} 1 & 1 & 1 & 6 \\ 0 & -1 & -1 & -5 \\ 0 & 0 & 1 & 3 \end{array}\right]$$ আর answer আসে সুন্দর $(1, 2, 3)$। নিজের copy check করো।
+
+**Q4:** $x + y + z = 9$, $2x - 3y + 4z = 13$, $3x + 2y - z = 3$।
+
+**যেভাবে লেখা সেভাবে answer:** $x = \dfrac{15}{22}$, $y = \dfrac{34}{11}$, $z = \dfrac{115}{22}$ (whole number না)।
+
+⚠️ নিজের copy check করো: সম্ভবত কোনো constant ভুল copy হয়েছে। শেষ equation যদি $3x + 4y + 5z = 40$ হয় (একটা standard textbook version), তাহলে answer $(1, 3, 5)$।
+
+📝 **Practice:** (1) Class example-টা না দেখে আবার করো। (2) Gaussian elimination দিয়ে Q3 solve করো। (3) Gaussian elimination দিয়ে $x + y + z = 6$, $2x - y + z = 3$, $x + 2y - z = 2$ solve করো (answer 1.3-এর সাথে মিলতে হবে: $(1, 2, 3)$)।
 
 ## 1.3 Inverse Matrix & X = A⁻¹B
 

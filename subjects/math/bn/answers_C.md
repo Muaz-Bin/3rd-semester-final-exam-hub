@@ -226,6 +226,75 @@ $$P(X > 70) = P(Z > 2) = 1 - \Phi(2) = 1 - 0.9772 = 0.0228$$
 
 **উত্তর:** $P(40 < X < 60) = 0.6826$ আর $P(X > 70) = 0.0228$।
 
+## C11
+
+**Q.** একটা urn-এ 4 টা লাল আর 6 টা কালো ball আছে। Random-ভাবে একটা একটা করে without replacement তিনটা ball টানা হলো। $X$ = লাল ball-এর সংখ্যা। $X$-এর probability distribution বের করো। এটা কেন binomial distribution না?
+
+**কেন binomial না:** ball-গুলো **without replacement** টানা হচ্ছে, তাই প্রতিবার টানার পর urn বদলে যায়। লাল আসার probability প্রতিবার একই থাকে না আর draw-গুলো independent না। স্যারের remark (class note): "Binomial না কারণ Selection Process চলে আসে, তাই Hyper geometric"।
+
+**Method:** hypergeometric, $N = 10$, $K = 4$ লাল, $N - K = 6$ কালো, $n = 3$:
+$$P(X = x) = \dfrac{{}^4C_x \cdot {}^6C_{3-x}}{{}^{10}C_3}, \qquad x = 0, 1, 2, 3$$
+
+1. 10 টা থেকে 3 টা ball বাছার মোট উপায়:
+$${}^{10}C_3 = \dfrac{10!}{3!\,(10-3)!} = 120$$
+2. $x = 0$: $P(X = 0) = \dfrac{{}^4C_0 \cdot {}^6C_3}{120} = \dfrac{1 \cdot 20}{120} = \dfrac{1}{6}$
+3. $x = 1$: $P(X = 1) = \dfrac{{}^4C_1 \cdot {}^6C_2}{120} = \dfrac{4 \cdot 15}{120} = \dfrac{1}{2}$
+4. $x = 2$: $P(X = 2) = \dfrac{{}^4C_2 \cdot {}^6C_1}{120} = \dfrac{6 \cdot 6}{120} = \dfrac{3}{10}$
+5. $x = 3$: $P(X = 3) = \dfrac{{}^4C_3 \cdot {}^6C_0}{120} = \dfrac{4 \cdot 1}{120} = \dfrac{1}{30}$
+
+| $x$ | $0$ | $1$ | $2$ | $3$ |
+|---|---|---|---|---|
+| $P(X = x)$ | $\frac{1}{6}$ | $\frac{1}{2}$ | $\frac{3}{10}$ | $\frac{1}{30}$ |
+
+✓ $\dfrac{20 + 60 + 36 + 4}{120} = 1$। ✓ Mean $= \dfrac{nK}{N} = \dfrac{3 \cdot 4}{10} = 1.2$, আর $0 \cdot \frac{1}{6} + 1 \cdot \frac{1}{2} + 2 \cdot \frac{3}{10} + 3 \cdot \frac{1}{30} = 1.2$।
+
+**উত্তর:** $P(X = 0) = \dfrac{1}{6}$, $P(X = 1) = \dfrac{1}{2}$, $P(X = 2) = \dfrac{3}{10}$, $P(X = 3) = \dfrac{1}{30}$ (hypergeometric, কারণ draw-গুলো without replacement)।
+
+## C12
+
+**Q.** একটা company নতুন product-এর প্রথম বছরের net profit ধরেছে "successful" হলে Rs. 3 million, "moderately successful" হলে Rs. 1 million আর "unsuccessful" হলে Rs. 1 million loss; probability যথাক্রমে $0.25$, $0.40$ আর $0.35$। প্রথম বছরের net profit-এর expected value, variance আর standard deviation বের করো। Rs. 0.2 million fixed cost থাকলে expected net profit কত, সেটাও বের করো।
+
+**Method:** ধরো $X$ = প্রথম বছরের net profit (Rs. million)। ব্যবহার করো $E(X) = \sum x\,p(x)$, $\text{Var}(X) = E(X^2) - [E(X)]^2$, আর property $E(X - c) = E(X) - c$।
+
+| $x$ | $3$ | $1$ | $-1$ |
+|---|---|---|---|
+| $p(x)$ | $0.25$ | $0.40$ | $0.35$ |
+
+1. ✓ $0.25 + 0.40 + 0.35 = 1$।
+2. Expected value:
+$$E(X) = 3(0.25) + 1(0.40) + (-1)(0.35) = 0.75 + 0.40 - 0.35 = 0.8$$
+3. Second moment:
+$$E(X^2) = 3^2(0.25) + 1^2(0.40) + (-1)^2(0.35) = 2.25 + 0.40 + 0.35 = 3$$
+4. Variance:
+$$\text{Var}(X) = E(X^2) - [E(X)]^2 = 3 - (0.8)^2 = 3 - 0.64 = 2.36$$
+5. Standard deviation:
+$$SD = \sqrt{2.36} \approx 1.54$$
+6. Fixed cost সহ (property $E(X - c) = E(X) - c$):
+$$E(X - 0.2) = E(X) - 0.2 = 0.8 - 0.2 = 0.6$$
+
+💡 Fixed cost spread বদলায় না: $\text{Var}(X - 0.2) = \text{Var}(X)$।
+
+**উত্তর:** $E(X) = 0.8$ million, $\text{Var}(X) = 2.36$, $SD \approx 1.54$ million; fixed cost সহ expected net profit $= 0.6$ million।
+
+## C13
+
+**Q.** $X \sim N(500, 50^2)$ হলো দৈনিক পানি খরচ (litre)। $P(X > 575)$ বের করো।
+
+**Method:** $Z = \dfrac{X - \mu}{\sigma}$ দিয়ে standardise করো, তারপর normal table use করো। এখানে $\mu = 500$, $\sigma = 50$।
+
+যে table value লাগবে: $\Phi(1.5) = 0.9332$।
+
+1. Standardise করো:
+$$z = \dfrac{575 - 500}{50} = \dfrac{75}{50} = 1.5$$
+2. Complement use করো (ডান দিকের area):
+$$P(X > 575) = P(Z > 1.5) = 1 - \Phi(1.5) = 1 - 0.9332 = 0.0668$$
+
+⚠️ Class note-এ $x = 575$ সরাসরি pdf formula-তে বসানো হয়েছে। সেটা দেয় $f(575) \approx 0.0026$, মানে curve-এর **উচ্চতা**, probability না। Continuous variable-এর জন্য $P(X = a) = 0$; probability হলো area, Z table থেকে পড়তে হয়।
+
+✓ $575$ হলো mean-এর $1.5\sigma$ ওপরে, তাই tail-টা অবশ্যই $0.1587$-এর চেয়ে ছোট হবে ($1\sigma$-এর ওপরের area)।
+
+**উত্তর:** $P(X > 575) = 0.0668$, মানে প্রায় $6.68\%$ দিন।
+
 ## D4
 
 **Q.** দুইটা dice ছোড়া হলো। a) $P(\text{sum} \ge 10)$ বের করো। b) $P(\text{doubles})$ বের করো। c) একটা die 4 বার ছোড়া হলো। অন্তত একটা six পাওয়ার probability বের করো।

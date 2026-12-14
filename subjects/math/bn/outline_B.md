@@ -92,13 +92,22 @@ $$\dfrac{\partial u}{\partial r} = \dfrac{1}{r}\,\dfrac{\partial v}{\partial \th
 
 **উত্তর:** C-R satisfied আর $f$ সব জায়গায় analytic।
 
-**Problem 6 (HW):** $f(z) = r^2(\sin 2\theta + i\cos 2\theta)$। *(Note-এ হয়তো $\cos 4\theta$ লেখা থাকতে পারে; নিজের copy check করো।)*
-1. $u = r^2\sin 2\theta$, $v = r^2\cos 2\theta$।
-2. $u_r = 2r\sin 2\theta$, কিন্তু $\dfrac{1}{r}v_\theta = \dfrac{1}{r}(-2r^2\sin 2\theta) = -2r\sin 2\theta$।
-3. এগুলো শুধু সেখানেই সমান যেখানে $\sin 2\theta = 0$। (দ্বিতীয় equation-এর জন্য $\cos 2\theta = 0$-ও লাগে, কারণ $v_r = 2r\cos 2\theta$ কিন্তু $-\dfrac{1}{r}u_\theta = -2r\cos 2\theta$।)
-4. তাই কোনো region-এ C-R satisfied না। এখানে $f = i\,\bar{z}^2$।
+**স্যারের method (class note, 1/10/26):** আগে $x, y$-তে convert করো, তারপর সাধারণ (Cartesian) C-R equations check করো।
+1. $x = r\cos\theta$, $y = r\sin\theta$, $r^2 = x^2 + y^2$, তাই $\cos 2\theta = \dfrac{x^2 - y^2}{x^2 + y^2}$ আর $\sin 2\theta = \dfrac{2xy}{x^2 + y^2}$।
+2. $f = (x^2 + y^2)\left\{\dfrac{x^2 - y^2}{x^2 + y^2} + i\,\dfrac{2xy}{x^2 + y^2}\right\} = (x^2 - y^2) + i\,2xy$।
+3. $u = x^2 - y^2$, $v = 2xy$: $u_x = 2x = v_y$ আর $u_y = -2y = -v_x$ ✓।
 
-**উত্তর:** $f$ **analytic না**।
+Note-এর শেষ লাইন: "The function satisfies Cauchy-Riemann equation, and is analytic everywhere." 💡 Question-এ "in polar form" লেখা থাকলে polar check-টাও দেখাও (উপরের step 1–3)।
+
+**Problem 6 (HW):** $f(z) = r^2(\sin 2\theta + i\cos 4\theta)$। Class note-এ $\cos 4\theta$-ই confirm করা আছে।
+1. $u = r^2\sin 2\theta$, $v = r^2\cos 4\theta$।
+2. প্রথম equation: $u_r = 2r\sin 2\theta$, কিন্তু $\dfrac{1}{r}v_\theta = \dfrac{1}{r}(-4r^2\sin 4\theta) = -4r\sin 4\theta$। এরা সমান শুধু যেখানে $\sin 2\theta = -2\sin 4\theta$।
+3. দ্বিতীয় equation: $v_r = 2r\cos 4\theta$, কিন্তু $-\dfrac{1}{r}u_\theta = -\dfrac{1}{r}(2r^2\cos 2\theta) = -2r\cos 2\theta$। এরা সমান শুধু যেখানে $\cos 4\theta = -\cos 2\theta$।
+4. দুটো একসাথে hold করে শুধু $\theta = \dfrac{\pi}{2}$ আর $\theta = \dfrac{3\pi}{2}$ ray-তে (imaginary axis)। এটা একটা line, কোনো region না।
+
+**উত্তর:** কোনো region-এ C-R satisfied না, তাই $f$ **analytic না**।
+
+💡 **তোমার copy-তে যদি $\cos 2\theta$ থাকে:** $f = r^2(\sin 2\theta + i\cos 2\theta)$। তখন $u_r = 2r\sin 2\theta$ কিন্তু $\dfrac{1}{r}v_\theta = -2r\sin 2\theta$, আর $v_r = 2r\cos 2\theta$ কিন্তু $-\dfrac{1}{r}u_\theta = -2r\cos 2\theta$। দুটোর জন্য একসাথে $\sin 2\theta = 0$ আর $\cos 2\theta = 0$ লাগবে, যেটা কখনো হয় না। তাই এবারও $f$ ($= i\,\bar{z}^2$) **analytic না**।
 
 **Problem 10:** $f(z) = \dfrac{x^2 - y^2}{x^2 + y^2} + i\,\dfrac{2xy}{x^2 + y^2}$ কি $z \ne 0$-এর জন্য C-R satisfy করে?
 1. 2.1 use করো: $u = \cos 2\theta$, $v = \sin 2\theta$ (কোনো $r$ নেই)।
@@ -150,7 +159,7 @@ $$\dfrac{\partial u}{\partial r} = \dfrac{1}{r}\,\dfrac{\partial v}{\partial \th
 
 **Problem 8:** $u = x^3 - 3x^2y + 3xy^2 + y^3$ (note-এ যেভাবে লেখা)।
 
-⚠️ **Note-এ ভুল আছে:** এই $u$ **harmonic না**: $$u_{xx} + u_{yy} = (6x - 6y) + (6x + 6y) = 12x \ne 0$$ তাই কোনো analytic function exist করে না, আর note-এর integration fail করে। আসল question প্রায় নিশ্চিতভাবে $u = x^3 - 3x^2y - 3xy^2 + y^3$:
+⚠️ **Note-এ ভুল আছে:** এই $u$ **harmonic না**: $$u_{xx} + u_{yy} = (6x - 6y) + (6x + 6y) = 12x \ne 0$$ তাই কোনো analytic function exist করে না, আর note-এর integration fail করে। Note-এ $v_y$-কে $y$-এর respect-এ integrate করে $c(y)$ যোগ করা হয়েছে, অথচ হওয়ার কথা $c(x)$। এতে আসে $c(y) = -6xy^2 + 3x^2y$ (যেটাতে এখনো $x$ আছে) আর $v = 6x^2y - 9xy^2 + y^3$। এই $v$ C-R fail করে: $v_y - u_x = 3x^2 - 12xy \ne 0$। এটা copy করো না। আসল question প্রায় নিশ্চিতভাবে $u = x^3 - 3x^2y - 3xy^2 + y^3$:
 1. $u_x = 3x^2 - 6xy - 3y^2$, $u_y = -3x^2 - 6xy + 3y^2$।
 2. $u_{xx} + u_{yy} = (6x - 6y) + (-6x + 6y) = 0$, harmonic ✓।
 3. $v = \int u_x\,dy = 3x^2y - 3xy^2 - y^3 + c(x)$।
@@ -188,6 +197,7 @@ Open disk-এর ভেতরে series-টা $f(z)$-তে converge করে�
 1. $f(z_0), f'(z_0), f''(z_0), \dots$ বের করো আর $f^{(n)}(z_0)$-এর pattern খোঁজো।
 2. $a_n = \dfrac{f^{(n)}(z_0)}{n!}$ বসাও আর series-টা লেখো।
 3. **Radius of convergence:** $$R = \lim_{n \to \infty} \left\lvert \dfrac{a_n}{a_{n+1}} \right\rvert$$ Case-গুলো হলো $R = 0$, $R$ একটা finite positive number, অথবা $R = \infty$।
+   **Class note-এর form:** ধরো $L = \lim_{n \to \infty} \left\lvert \dfrac{a_{n+1}}{a_n} \right\rvert$, তাহলে $R = \dfrac{1}{L}$। মানে $L = \infty$ হলে $R = 0$, finite $L \neq 0$ হলে $R = \dfrac{1}{L}$, আর $L = 0$ হলে $R = \infty$।
 4. **যে series-গুলো মুখস্থ রাখবে:** $$\sin z = z - \dfrac{z^3}{3!} + \dfrac{z^5}{5!} - \cdots, \quad \cos z = 1 - \dfrac{z^2}{2!} + \dfrac{z^4}{4!} - \cdots, \quad e^z = 1 + z + \dfrac{z^2}{2!} + \cdots$$
 5. **Laurent series** (singularity আর residue-র জন্য লাগে): Taylor series-এর মতোই, কিন্তু negative power-ও থাকে: $$f(z) = \sum_{n=-\infty}^{\infty} a_n (z - z_0)^n$$
 
@@ -195,7 +205,7 @@ Open disk-এর ভেতরে series-টা $f(z)$-তে converge করে�
 **$e^z$-এর Taylor series, $z = 0$-এর চারপাশে:**
 1. $f^{(n)}(z) = e^z$, প্রতিটা $n$-এর জন্য, তাই $f^{(n)}(0) = 1$ আর $a_n = \dfrac{1}{n!}$।
 2. $e^z = \sum_{n=0}^{\infty} \dfrac{z^n}{n!} = 1 + z + \dfrac{z^2}{2!} + \dfrac{z^3}{3!} + \cdots$
-3. $R = \lim \left\lvert \dfrac{1/n!}{1/(n+1)!} \right\rvert = \lim (n + 1) = \infty$।
+3. $R = \lim \left\lvert \dfrac{1/n!}{1/(n+1)!} \right\rvert = \lim (n + 1) = \infty$। (Class note-এর form: $L = \lim \dfrac{1}{n + 1} = 0$, তাই $R = \infty$।)
 
 **উত্তর:** series-টা প্রতিটা $z$-এর জন্য converge করে ($R = \infty$)।
 
@@ -233,7 +243,7 @@ Open disk-এর ভেতরে series-টা $f(z)$-তে converge করে�
 1. **Removable singularity:** point-টাতে $f(z)$-কে নতুন করে define করে holomorphic বানানো যায়।
 2. **Pole:** এমন একটা point যেখানে function infinity-তে চলে যায়।
    - **Simple pole:** যদি $\lim_{z \to c} (z - c)f(z)$ finite আর non-zero হয়, তাহলে $z = c$ একটা simple pole।
-   - **Order $n$-এর pole:** যদি $\lim_{z \to c} (z - c)^n f(z)$ finite আর non-zero হয় কোনো integer $n \ge 1$-এর জন্য, তাহলে $z = c$ হলো order $n$-এর pole।
+   - **Multiple poles (order $n$-এর pole):** যদি $\lim_{z \to c} (z - c)^n f(z)$ finite আর non-zero হয় কোনো integer $n > 1$-এর জন্য, তাহলে $z = c$ হলো order $n$-এর pole। Note-এ এগুলোকে বলে **multiple poles**; $n = 1$ হলো simple pole।
 3. **Essential (isolated) singularity:** function-এর behaviour chaotic। Laurent series-এ **infinitely many** negative power থাকে।
 
 ### Formula / Method
@@ -242,6 +252,8 @@ Open disk-এর ভেতরে series-টা $f(z)$-তে converge করে�
 2. Finite সংখ্যক negative power, সবচেয়ে বড়টা $\dfrac{1}{(z - c)^n}$: **order $n$-এর pole**।
 3. Infinitely many negative power: **essential**।
 
+**স্যারের box করা pole test:** $$\lim_{z \to a} (z - a)^m f(z) \neq 0 \text{ (and finite)}$$ তাহলে $z = a$ হলো order $m$-এর pole। ঠিক $m$ হলো সেটা, যেটাতে limit finite আর non-zero হয়: ছোট $m$ দিলে আসে $\infty$, বড় $m$ দিলে আসে $0$।
+
 ### Class-এর problem
 **Example 1 (removable):** $\dfrac{\sin z}{z}$, $z = 0$-তে।
 $$\dfrac{\sin z}{z} = 1 - \dfrac{z^2}{3!} + \dfrac{z^4}{5!} - \cdots \to 1 \text{ as } z \to 0$$
@@ -249,7 +261,7 @@ $$\dfrac{\sin z}{z} = 1 - \dfrac{z^2}{3!} + \dfrac{z^4}{5!} - \cdots \to 1 \text
 
 **Example 2 (pole):** $f(z) = \dfrac{1}{(z - 5)^3}$।
 $$\lim_{z \to 5} (z - 5)^3 \cdot \dfrac{1}{(z - 5)^3} = 1 \ne 0$$
-**উত্তর:** **$z = 5$-এ order 3-এর pole**।
+**উত্তর:** **$z = 5$-এ order 3-এর pole** ($m = 3$ দিয়ে box করা test)।
 
 **Example 3 (essential):** $e^{1/z}$, $z = 0$-তে, আর $\sin\dfrac{1}{z - a}$, $z = a$-তে।
 $$\sin\dfrac{1}{z - a} = \dfrac{1}{z - a} - \dfrac{1}{3!\,(z - a)^3} + \dfrac{1}{5!\,(z - a)^5} - \cdots$$
@@ -312,6 +324,8 @@ Sum-টা হয় contour $C$-এর **ভেতরের** residue-গুল
 4. Integral $= 2\pi i \cdot \left(-\dfrac{1}{3}\right)$।
 
 **উত্তর:** $-\dfrac{2\pi i}{3}$
+
+⚠️ **Note-এ label-এর ভুল:** লেখা আছে $P(i) = 1$, $q'(i) = -3$, $\operatorname{Res}(f, i) = \dfrac{1}{-3}$। আসলে বোঝানো হয়েছে pole $z = 0$, তাই লেখো $\operatorname{Res}(f, 0) = -\dfrac{1}{3}$। Value ঠিক আছে। $z = 3$-এর জন্য note-এর "radius = 2, so not possible" মানে শুধু এটুকুই যে ওই pole $C$-এর বাইরে।
 
 **Problem 3:** $\oint_C \dfrac{5z - 2}{z(z - 1)}\,dz$।
 1. Pole $z = 0$ আর $z = 1$, দুইটাই ভেতরে।

@@ -226,6 +226,75 @@ $$P(X > 70) = P(Z > 2) = 1 - \Phi(2) = 1 - 0.9772 = 0.0228$$
 
 **Answer:** $P(40 < X < 60) = 0.6826$ and $P(X > 70) = 0.0228$.
 
+## C11
+
+**Q.** An urn contains 4 red and 6 black balls. Three balls are drawn at random one by one without replacement. Let $X$ be the number of red balls drawn. Find the probability distribution of $X$. Why is this not a binomial distribution?
+
+**Why not binomial:** the balls are drawn **without replacement**, so after each draw the urn changes. The probability of red is not the same on every draw and the draws are not independent. The teacher's remark (class note): "not binomial, because a selection process comes in, so hypergeometric".
+
+**Method:** hypergeometric with $N = 10$, $K = 4$ red, $N - K = 6$ black, $n = 3$:
+$$P(X = x) = \dfrac{{}^4C_x \cdot {}^6C_{3-x}}{{}^{10}C_3}, \qquad x = 0, 1, 2, 3$$
+
+1. Total ways to choose 3 balls from 10:
+$${}^{10}C_3 = \dfrac{10!}{3!\,(10-3)!} = 120$$
+2. $x = 0$: $P(X = 0) = \dfrac{{}^4C_0 \cdot {}^6C_3}{120} = \dfrac{1 \cdot 20}{120} = \dfrac{1}{6}$
+3. $x = 1$: $P(X = 1) = \dfrac{{}^4C_1 \cdot {}^6C_2}{120} = \dfrac{4 \cdot 15}{120} = \dfrac{1}{2}$
+4. $x = 2$: $P(X = 2) = \dfrac{{}^4C_2 \cdot {}^6C_1}{120} = \dfrac{6 \cdot 6}{120} = \dfrac{3}{10}$
+5. $x = 3$: $P(X = 3) = \dfrac{{}^4C_3 \cdot {}^6C_0}{120} = \dfrac{4 \cdot 1}{120} = \dfrac{1}{30}$
+
+| $x$ | $0$ | $1$ | $2$ | $3$ |
+|---|---|---|---|---|
+| $P(X = x)$ | $\frac{1}{6}$ | $\frac{1}{2}$ | $\frac{3}{10}$ | $\frac{1}{30}$ |
+
+✓ $\dfrac{20 + 60 + 36 + 4}{120} = 1$. ✓ Mean $= \dfrac{nK}{N} = \dfrac{3 \cdot 4}{10} = 1.2$, and $0 \cdot \frac{1}{6} + 1 \cdot \frac{1}{2} + 2 \cdot \frac{3}{10} + 3 \cdot \frac{1}{30} = 1.2$.
+
+**Answer:** $P(X = 0) = \dfrac{1}{6}$, $P(X = 1) = \dfrac{1}{2}$, $P(X = 2) = \dfrac{3}{10}$, $P(X = 3) = \dfrac{1}{30}$ (hypergeometric, because the draws are without replacement).
+
+## C12
+
+**Q.** A company estimates the first-year net profit on a new product as Rs. 3 million if "successful", Rs. 1 million if "moderately successful" and a loss of Rs. 1 million if "unsuccessful", with probabilities $0.25$, $0.40$ and $0.35$. Find the expected value, the variance and the standard deviation of the first-year net profit. Also find the expected net profit if there is a fixed cost of Rs. 0.2 million.
+
+**Method:** let $X$ = first-year net profit (Rs. million). Use $E(X) = \sum x\,p(x)$, $\text{Var}(X) = E(X^2) - [E(X)]^2$, and the property $E(X - c) = E(X) - c$.
+
+| $x$ | $3$ | $1$ | $-1$ |
+|---|---|---|---|
+| $p(x)$ | $0.25$ | $0.40$ | $0.35$ |
+
+1. ✓ $0.25 + 0.40 + 0.35 = 1$.
+2. Expected value:
+$$E(X) = 3(0.25) + 1(0.40) + (-1)(0.35) = 0.75 + 0.40 - 0.35 = 0.8$$
+3. Second moment:
+$$E(X^2) = 3^2(0.25) + 1^2(0.40) + (-1)^2(0.35) = 2.25 + 0.40 + 0.35 = 3$$
+4. Variance:
+$$\text{Var}(X) = E(X^2) - [E(X)]^2 = 3 - (0.8)^2 = 3 - 0.64 = 2.36$$
+5. Standard deviation:
+$$SD = \sqrt{2.36} \approx 1.54$$
+6. With the fixed cost (property $E(X - c) = E(X) - c$):
+$$E(X - 0.2) = E(X) - 0.2 = 0.8 - 0.2 = 0.6$$
+
+💡 The fixed cost does not change the spread: $\text{Var}(X - 0.2) = \text{Var}(X)$.
+
+**Answer:** $E(X) = 0.8$ million, $\text{Var}(X) = 2.36$, $SD \approx 1.54$ million; with the fixed cost, expected net profit $= 0.6$ million.
+
+## C13
+
+**Q.** $X \sim N(500, 50^2)$ is the daily water consumption (litres). Find $P(X > 575)$.
+
+**Method:** standardise with $Z = \dfrac{X - \mu}{\sigma}$, then use the normal table. Here $\mu = 500$, $\sigma = 50$.
+
+Table value used: $\Phi(1.5) = 0.9332$.
+
+1. Standardise:
+$$z = \dfrac{575 - 500}{50} = \dfrac{75}{50} = 1.5$$
+2. Use the complement (area to the right):
+$$P(X > 575) = P(Z > 1.5) = 1 - \Phi(1.5) = 1 - 0.9332 = 0.0668$$
+
+⚠️ The class note puts $x = 575$ into the pdf formula. That gives $f(575) \approx 0.0026$, the **height** of the curve, not a probability. For a continuous variable $P(X = a) = 0$; a probability is an area, read from the Z table.
+
+✓ $575$ is $1.5\sigma$ above the mean, so the tail must be smaller than $0.1587$ (the area above $1\sigma$).
+
+**Answer:** $P(X > 575) = 0.0668$, about $6.68\%$ of days.
+
 ## D4
 
 **Q.** Two dice are thrown. a) Find $P(\text{sum} \ge 10)$. b) Find $P(\text{doubles})$. c) A die is thrown 4 times. Find the probability of getting at least one six.

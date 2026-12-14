@@ -1,6 +1,68 @@
 # BLOCK 3 (Mon 14 Dec, 19:30–23:00): PART C — STATISTICS (3 questions, big λ question)
 
-> No class notes exist for Statistics, so this block is written to be complete on its own. Study 3.1 → 3.6 in order: each topic uses the one before it. ⭐ 3.5 (Poisson, $\lambda$) is the most likely big question.
+> The Statistics class notes are now included (Probability lecture of 29/10/26, distributions, expectation, Poisson and normal). Everything taken from them is marked "(class note)", in the teacher's own wording. Study 3.0 → 3.4, then 3.7, then 3.5 and 3.6: each topic uses the one before it. ⭐ 3.5 (Poisson, $\lambda$) is the most likely big question.
+
+## 3.0 Probability Basics
+
+### Key idea
+These are the teacher's definitions from the first Statistics lecture. Short "define ..." questions come from here, so learn the wording.
+
+- **Probability** (class note): "Probability refers to the likelihood of an event occurring. For example, when an event like throwing a ball or picking a card from a deck occurs, there is a certain probability associated with that event, which quantifies the chance of it happening." Always $0 \le P(A) \le 1$.
+- **Sample space $S$** (class note): "The set of all possible outcomes of a random experiment." Example: tossing two coins gives $S = \{HH, HT, TH, TT\}$, so $n(S) = 4$.
+- **Event** (class note): "A subset of the sample space." Example: getting two heads is the event $A = \{HH\}$, so $P(A) = \frac{1}{4}$.
+- **Compound event** (class note): "An event that consists of two or more outcomes." Example: at least one head, $\{HH, HT, TH\}$.
+- **Mutually exclusive events** (class note): "Events that cannot happen simultaneously", mathematically $P(A \cap B) = 0$. So $P(A/B) = 0$: if $B$ happens, $A$ cannot. Class examples: one coin toss, heads ($A$) and tails ($B$); one die roll, odd ($A$) and even ($B$) number.
+- **Independent events** (class note): "Events where the occurrence of one does not affect the other." Then $P(A \cap B) = P(A) \times P(B)$, $P(A/B) = P(A)$ and $P(B/A) = P(B)$. Class examples: two coin tosses, heads on the first ($A$) and tails on the second ($B$); two dice, a 6 on one ($A$) and a 4 on the other ($B$).
+- **Joint probability** (class note): "Joint probability represents the likelihood of two or more events occurring simultaneously. It is denoted as $P(A \cap B)$." If $A$ and $B$ are independent, $P(A \cap B) = P(A) \cdot P(B)$.
+- **Marginal probability** (class note): "Marginal probability is the probability of a single event regardless of the outcomes of other events. It is obtained by summing or integrating joint probabilities over all possible values of the other event." $$P(A) = \sum_{B} P(A, B) \quad \text{(discrete)}$$
+- **Conditional probability** (class note): "Conditional probability calculates the probability of event A given the event B has already occurred." $$P(A/B) = \dfrac{P(A \cap B)}{P(B)}, \qquad P(B) > 0$$ The teacher writes $P(A/B)$; books write $P(A \mid B)$. Both mean "$A$ given $B$".
+
+### Formula / Method
+**Addition rules:**
+- General: $P(A \cup B) = P(A) + P(B) - P(A \cap B)$
+- Mutually exclusive (class note): $P(A \cup B) = P(A) + P(B)$
+- Independent: $P(A \cup B) = P(A) + P(B) - P(A)\,P(B)$
+
+⚠️ **Mistake in the note:** for independent events the note writes $P(A \cup B) = P(A) + P(B) + P(A)P(B)$. The sign is wrong. Correct: $P(A \cup B) = P(A) + P(B) - P(A)P(B)$. Quick check with two coins, $P(A) = P(B) = \frac{1}{2}$: the note's formula gives $\frac{5}{4} > 1$, which is impossible.
+
+**Probability distribution** (class note): "Probability distribution is a statistical function that describes the likelihood of a variable taking each value that it can possibly take."
+1. **Discrete distributions:** binomial (3.4), geometric, hypergeometric (3.7), Poisson (3.5).
+2. **Continuous distributions:** uniform, normal (3.6), exponential.
+
+💡 The note's discrete list has binomial, geometric and hypergeometric; Poisson is also discrete (the teacher later defines it as "a discrete distribution").
+
+⚠️ Mutually exclusive is **not** independent: exclusive means $P(A \cap B) = 0$, independent means $P(A \cap B) = P(A)P(B)$.
+
+### Worked examples
+**Example 1 (class note, two coins).** Two coins are tossed. Write $S$, and find $P(\text{two heads})$ and $P(\text{at least one head})$.
+1. $S = \{HH, HT, TH, TT\}$, $n(S) = 4$.
+2. Two heads: $A = \{HH\}$, $P(A) = \frac{1}{4}$.
+3. At least one head (a compound event): $\{HH, HT, TH\}$, so $P = \frac{3}{4}$.
+
+**Answer:** $P(\text{two heads}) = \dfrac{1}{4}$, $P(\text{at least one head}) = \dfrac{3}{4}$
+
+**Example 2 (independent events, class example).** Two coin tosses: $A$ = heads on the first, $B$ = tails on the second. Show $A$, $B$ are independent and find $P(A \cup B)$.
+1. $A = \{HH, HT\}$, $B = \{HT, TT\}$, so $P(A) = P(B) = \frac{1}{2}$.
+2. $A \cap B = \{HT\}$, so $P(A \cap B) = \frac{1}{4} = \frac{1}{2} \cdot \frac{1}{2} = P(A)P(B)$. Independent.
+3. $P(A \cup B) = \frac{1}{2} + \frac{1}{2} - \frac{1}{4} = \frac{3}{4}$. ✓ Counting: $A \cup B = \{HH, HT, TT\}$, 3 of 4.
+
+**Answer:** independent; $P(A \cup B) = \dfrac{3}{4}$
+
+**Example 3 (joint, marginal, conditional).** The joint probabilities of two events are given below. Find $P(A)$, $P(B)$ and $P(A/B)$. Are $A$ and $B$ independent?
+
+| | $B$ | $B^c$ | Marginal |
+|---|---|---|---|
+| $A$ | $0.2$ | $0.3$ | $0.5$ |
+| $A^c$ | $0.1$ | $0.4$ | $0.5$ |
+| Marginal | $0.3$ | $0.7$ | $1$ |
+
+1. Marginal: $P(A) = 0.2 + 0.3 = 0.5$, $P(B) = 0.2 + 0.1 = 0.3$ (sum the joint probabilities).
+2. Conditional: $P(A/B) = \dfrac{0.2}{0.3} = \dfrac{2}{3}$.
+3. $P(A)P(B) = 0.15 \ne 0.2 = P(A \cap B)$, so not independent.
+
+**Answer:** $P(A) = 0.5$, $P(B) = 0.3$, $P(A/B) = \dfrac{2}{3}$; not independent
+
+📝 **Practice:** (1) One die is rolled: $A$ = odd, $B$ = even. Are they mutually exclusive? Independent? *(Ans: mutually exclusive, $P(A \cap B) = 0$; not independent, since $P(A)P(B) = \frac{1}{4} \ne 0$)* (2) $A$, $B$ independent with $P(A) = 0.3$, $P(B) = 0.5$. Find $P(A \cap B)$ and $P(A \cup B)$. *(Ans: $0.15$, $0.65$)* (3) Define joint, marginal and conditional probability, and classify probability distributions.
 
 ## 3.1 Binomial Theorem
 
@@ -101,6 +163,12 @@ A **random variable** $X$ is a rule that gives a number to each outcome of an ex
 
 The **mean** (expectation) $E(X) = \mu$ is the long-run average. The **variance** $\text{Var}(X) = \sigma^2$ measures the spread about the mean; $\sigma$ is the standard deviation.
 
+**Teacher's definitions (class note):**
+- **PMF:** "The probability function of a discrete random variable x is called a pmf and is denoted by $p(x)$."
+- **PDF:** "The probability distribution function of a continuous random variable x is called a PDF and is denoted by $f(x)$."
+- **Expectation:** "For a discrete random variable x with PMF $p(x)$, the mathematical expectation of x is" $\mu = E(X) = \sum_x x\,p(x)$. "For a continuous random variable x with PDF $f(x)$" it is $\mu = E(X) = \int x f(x)\,dx$.
+- "Mathematical expectation is also known as **population mean or expected value**."
+
 ### Formula / Method
 
 | | Discrete (pmf) | Continuous (pdf) |
@@ -109,10 +177,28 @@ The **mean** (expectation) $E(X) = \mu$ is the long-run average. The **variance*
 | Mean $E(X)$ | $\sum x\,p(x)$ | $\int x\,f(x)\,dx$ |
 | $E(X^2)$ | $\sum x^2\,p(x)$ | $\int x^2 f(x)\,dx$ |
 
-$$\text{Var}(X) = E\big[(X - \mu)^2\big] = E(X^2) - [E(X)]^2, \qquad \sigma = \sqrt{\text{Var}(X)}$$
+⭐ **Variance** (class note, starred by the teacher):
+$$\sigma^2 = \text{Var}(X) = E[X - E(X)]^2 = E(X^2) - [E(X)]^2 = E(X^2) - \mu^2$$
+
+⭐ **Standard deviation** (class note, starred by the teacher):
+$$\sigma = \sqrt{\text{Var}(X)} = \sqrt{E(X^2) - \mu^2}$$
 
 - Linear rules: $E(aX + b) = a\,E(X) + b$ and $\text{Var}(aX + b) = a^2\,\text{Var}(X)$ (adding a constant does not change the spread).
 - For independent $X, Y$: $E(X + Y) = E(X) + E(Y)$ and $\text{Var}(X + Y) = \text{Var}(X) + \text{Var}(Y)$.
+
+**Properties of mathematical expectation** (class note): "Let c is a constant number, X and Y are two independent random variable."
+1. $E(c) = c$
+2. $E(cX) = c\,E(X)$
+3. $E(c + X) = c + E(X)$
+4. $E(X \pm Y) = E(X) \pm E(Y)$
+5. $E(XY) = E(X) \cdot E(Y)$
+6. $\text{Var}(c) = 0$
+7. $\text{Var}(cX) = c^2\,\text{Var}(X)$
+8. $\text{Var}(X + c) = \text{Var}(X)$
+9. $\text{Var}(X + Y) = \text{Var}(X) + \text{Var}(Y)$
+10. $\text{Var}(X - Y) = \text{Var}(X) + \text{Var}(Y)$
+
+⚠️ Property 10 has a **plus**: variances always add. Properties 5, 9 and 10 need $X$ and $Y$ independent; property 4 is always true.
 
 **Method:** (1) find any unknown constant from "total probability $= 1$"; (2) compute $E(X)$; (3) compute $E(X^2)$; (4) $\text{Var} = E(X^2) - [E(X)]^2$.
 
@@ -143,6 +229,23 @@ $$\text{Var}(X) = E\big[(X - \mu)^2\big] = E(X^2) - [E(X)]^2, \qquad \sigma = \s
 
 **Answer:** $k = \dfrac{1}{2}$, $E(X) = \dfrac{4}{3}$, $\text{Var}(X) = \dfrac{2}{9}$
 
+**Example 4 (class note, company profit).** A company launches a new product. First-year net profit is Rs. 3 million if "successful", Rs. 1 million if "moderately successful", and a loss of Rs. 1 million if "unsuccessful", with probabilities $0.25$, $0.40$ and $0.35$. Find the expected value and standard deviation of the first-year net profit. Also find the expected net profit if there is a fixed cost of Rs. 0.2 million, whatever the success status.
+
+Let $X$ = net profit in the first year (Rs. million).
+
+| $x$ | $3$ | $1$ | $-1$ |
+|---|---|---|---|
+| $p(x)$ | $0.25$ | $0.40$ | $0.35$ |
+
+1. ✓ $0.25 + 0.40 + 0.35 = 1$.
+2. $E(X) = \sum x\,p(x) = 3(0.25) + 1(0.40) + (-1)(0.35) = 0.75 + 0.40 - 0.35 = 0.8$ million.
+3. $E(X^2) = \sum x^2 p(x) = 9(0.25) + 1(0.40) + 1(0.35) = 2.25 + 0.40 + 0.35 = 3$.
+4. $\text{Var}(X) = E(X^2) - [E(X)]^2 = 3 - (0.8)^2 = 3 - 0.64 = 2.36$.
+5. $SD = \sqrt{2.36} \approx 1.54$ million.
+6. Fixed cost: by property 3, $E(X - 0.2) = E(X) - 0.2 = 0.8 - 0.2 = 0.6$ million. (By property 8 the SD does not change.)
+
+**Answer:** $E(X) = 0.8$ million, $\text{Var}(X) = 2.36$, $SD \approx 1.54$ million; with the fixed cost, expected net profit $= 0.6$ million
+
 📝 **Practice:** (1) Find the mean and variance of the sum of two dice. *(Ans: $7$, $\frac{35}{6}$)* (2) $f(x) = 3x^2$ on $[0, 1]$: find $E(X)$ and $\text{Var}(X)$. *(Ans: $\frac{3}{4}$, $\frac{3}{80}$)* (3) If $E(X) = 3.5$ and $\text{Var}(X) = \frac{35}{12}$, find $E(2X + 1)$ and $\text{Var}(2X + 1)$. *(Ans: $8$, $\frac{35}{3}$)*
 
 ## 3.4 Binomial Distribution
@@ -161,6 +264,8 @@ $$P(X = k) = \binom{n}{k} p^{k} q^{\,n-k}, \qquad k = 0, 1, \dots, n, \quad q = 
 
 - ✓ Total probability: $\sum_{k=0}^{n} \binom{n}{k} p^k q^{n-k} = (q + p)^n = 1^n = 1$ by the binomial theorem (3.1). This is why it is called "binomial".
 - **Mean** $= np$, **Variance** $= npq$, **SD** $= \sqrt{npq}$.
+- Teacher's notation (class note): $P(X = x) = \binom{n}{x} p^x q^{n-x}$, the same formula with $x$ in place of $k$.
+- Teacher's method (class note): for "find the probability distribution of $X$", list every value $x = 0, 1, \dots, n$, find each $P(X = x)$, put them in a table and check $\sum P(x) = 1$.
 
 **Proof of the mean** (short). Use $k\binom{n}{k} = n\binom{n-1}{k-1}$:
 $$E(X) = \sum_{k=1}^{n} k\binom{n}{k} p^k q^{n-k} = np \sum_{k=1}^{n} \binom{n-1}{k-1} p^{k-1} q^{n-k} = np\,(p + q)^{n-1} = np$$
@@ -189,7 +294,93 @@ Similarly $E[X(X-1)] = n(n-1)p^2$, so $\text{Var}(X) = n(n-1)p^2 + np - n^2p^2 =
 
 **Answer:** Mean $= 5$, Variance $= \dfrac{25}{6} \approx 4.1667$
 
+**Example 4 (class note, Problem 1).** Two cards are drawn one after the other **with replacement** from a well-shuffled deck of 52 cards. Find the probability distribution of $X$ = number of aces.
+1. With replacement, so the draws are independent: binomial with $n = 2$, $p = \frac{4}{52}$, $q = \frac{48}{52}$. Values $x = 0, 1, 2$.
+2. $x = 0$ (both non-aces): $P(X = 0) = q \cdot q = \left(\frac{48}{52}\right)^2 = \frac{144}{169}$.
+3. $x = 1$ (ace then non-ace, or non-ace then ace): $P(X = 1) = pq + qp = 2pq = 2 \cdot \frac{4}{52} \cdot \frac{48}{52} = \frac{24}{169}$.
+4. $x = 2$: $P(X = 2) = p \cdot p = \left(\frac{4}{52}\right)^2 = \frac{1}{169}$.
+
+| $x$ | $0$ | $1$ | $2$ |
+|---|---|---|---|
+| $P(X = x)$ | $\frac{144}{169} \approx 0.8521$ | $\frac{24}{169} \approx 0.1420$ | $\frac{1}{169} \approx 0.0059$ |
+
+✓ $\sum P(x) = \frac{144 + 24 + 1}{169} = 1$.
+
+**Answer:** $P(X = 0) = \dfrac{144}{169}$, $P(X = 1) = \dfrac{24}{169}$, $P(X = 2) = \dfrac{1}{169}$
+
+**Example 5 (class note, Problem 2).** A fair six-sided die is rolled 2 times. Let $X$ = number of times a 6 is rolled. Find the probability distribution of $X$.
+1. $n = 2$, $p = \frac{1}{6}$, $q = 1 - \frac{1}{6} = \frac{5}{6}$. Values $x = 0, 1, 2$.
+2. $P(X = 0) = \binom{2}{0}\left(\frac{1}{6}\right)^0\left(\frac{5}{6}\right)^2 = 1 \cdot 1 \cdot \frac{25}{36} = \frac{25}{36}$.
+3. $P(X = 1) = \binom{2}{1}\left(\frac{1}{6}\right)^1\left(\frac{5}{6}\right)^{1} = 2 \cdot \frac{1}{6} \cdot \frac{5}{6} = \frac{10}{36} = \frac{5}{18}$.
+4. $P(X = 2) = \binom{2}{2}\left(\frac{1}{6}\right)^2\left(\frac{5}{6}\right)^0 = \frac{1}{36}$.
+
+| $x$ | $0$ | $1$ | $2$ |
+|---|---|---|---|
+| $P(X = x)$ | $\frac{25}{36} \approx 0.6944$ | $\frac{5}{18} \approx 0.2778$ | $\frac{1}{36} \approx 0.0278$ |
+
+✓ $\sum P(x) = \frac{25 + 10 + 1}{36} = 1$.
+
+⚠️ In the note the coefficient for $x = 1$ looks like $\binom{2}{2}$; it must be $\binom{2}{1} = 2$ (the note then uses 2, so its answer is right).
+
+**Answer:** $P(X = 0) = \dfrac{25}{36}$, $P(X = 1) = \dfrac{5}{18}$, $P(X = 2) = \dfrac{1}{36}$
+
 📝 **Practice:** (1) A die is thrown 4 times. Find $P(\text{at least one six})$. *(Ans: $1 - \left(\frac{5}{6}\right)^4 = \frac{671}{1296} \approx 0.5177$)* (2) A binomial variable has mean $4$ and variance $3$. Find $n$ and $p$. *(Ans: $q = \frac{3}{4}$, $p = \frac{1}{4}$, $n = 16$)* (3) A coin is tossed 4 times. Find $P(\text{at least one head})$. *(Ans: $\frac{15}{16}$)*
+
+## 3.7 Hypergeometric Distribution
+
+### Key idea
+The hypergeometric distribution counts successes when we draw **without replacement** from a small, finite population with two kinds of items (red and black balls, good and defective items). After each draw the population changes, so $p$ is not constant and the draws are not independent. Binomial conditions 3 and 4 fail.
+
+> Teacher's remark (class note, urn problem): "Binomial না কারণ Selection Process চলে আসে, তাই Hyper geometric", meaning *not binomial, because a selection process comes in, so hypergeometric*.
+
+Set-up: a population of $N$ items has $K$ successes and $N - K$ failures. We draw $n$ items without replacement; $X$ = number of successes drawn.
+
+### Formula / Method
+$$P(X = x) = \dfrac{\binom{K}{x}\binom{N-K}{n-x}}{\binom{N}{n}}$$
+
+- The teacher writes ${}^nC_r$ for $\binom{n}{r}$. For the urn problem (class note): $$P(X = x) = \dfrac{{}^4C_x \cdot {}^6C_{3-x}}{{}^{10}C_3}, \qquad x = 0, 1, 2, 3$$
+- Why it works: choose $x$ successes from $K$ and $n - x$ failures from $N - K$, then divide by all ways to choose $n$ from $N$.
+- **Mean** $= \dfrac{nK}{N}$ (same as binomial with $p = \frac{K}{N}$). Variance $= n\,\dfrac{K}{N}\,\dfrac{N-K}{N}\,\dfrac{N-n}{N-1}$ (smaller than binomial).
+
+**Method:** (1) find $N$, $K$, $N - K$, $n$ and the possible $x$; (2) total ways ${}^NC_n$; (3) for each $x$, ways $= {}^KC_x \cdot {}^{N-K}C_{n-x}$; (4) make the table and check $\sum P(x) = 1$.
+
+⚠️ For $x = 3$ in the urn problem the second factor is ${}^6C_0$ (index $3 - x = 0$). In the note it looks like ${}^6C_6$; the value is 1 either way, but write ${}^6C_0$.
+
+### Worked examples
+**Example 1 (class note, Problem 3).** An urn contains 4 red and 6 black balls (10 in total). Three balls are drawn at random one by one **without replacement**. Let $X$ = number of red balls drawn. Find the probability distribution of $X$.
+1. $N = 10$, $K = 4$ red, $N - K = 6$ black, $n = 3$, so $X = 0, 1, 2, 3$. Without replacement, so hypergeometric, not binomial.
+2. Total ways: ${}^{10}C_3 = \dfrac{10!}{3!\,(10-3)!} = 120$.
+3. Each value:
+
+| $x$ | Ways ${}^4C_x \cdot {}^6C_{3-x}$ | $P(X = x)$ |
+|---|---|---|
+| $0$ | $1 \cdot 20 = 20$ | $\frac{20}{120} = \frac{1}{6}$ |
+| $1$ | $4 \cdot 15 = 60$ | $\frac{60}{120} = \frac{1}{2}$ |
+| $2$ | $6 \cdot 6 = 36$ | $\frac{36}{120} = \frac{3}{10}$ |
+| $3$ | $4 \cdot 1 = 4$ | $\frac{4}{120} = \frac{1}{30}$ |
+
+4. ✓ $\sum P(x) = \frac{20 + 60 + 36 + 4}{120} = 1$.
+5. Mean: $E(X) = \frac{nK}{N} = \frac{3 \cdot 4}{10} = 1.2$. ✓ $0 \cdot \frac{1}{6} + 1 \cdot \frac{1}{2} + 2 \cdot \frac{3}{10} + 3 \cdot \frac{1}{30} = 1.2$.
+
+**Answer:** $P(X = 0) = \dfrac{1}{6}$, $P(X = 1) = \dfrac{1}{2}$, $P(X = 2) = \dfrac{3}{10}$, $P(X = 3) = \dfrac{1}{30}$
+
+**Example 2 (compare).** Same urn, but **with replacement**. Now each draw has $p = \frac{4}{10} = 0.4$ and the draws are independent, so $X \sim B(3, 0.4)$:
+$$P(X = 0, 1, 2, 3) = 0.216,\ 0.432,\ 0.288,\ 0.064$$
+The mean is still $np = 1.2$, but the probabilities differ from Example 1.
+
+**Binomial vs hypergeometric:**
+
+| | Binomial | Hypergeometric |
+|---|---|---|
+| Drawing | With replacement (independent trials) | Without replacement |
+| $p$ per draw | Constant | Changes after each draw |
+| pmf | $\binom{n}{x}p^x q^{n-x}$ | $\dfrac{\binom{K}{x}\binom{N-K}{n-x}}{\binom{N}{n}}$ |
+| Mean | $np$ | $\dfrac{nK}{N}$ |
+| Class example | Two cards with replacement, aces | Urn, 3 balls without replacement |
+
+💡 If $N$ is much larger than $n$, removing a few items hardly changes $p$, so the hypergeometric is close to the binomial with $p = \frac{K}{N}$.
+
+📝 **Practice:** (1) A box has 5 good and 3 defective bulbs. Two are drawn without replacement. Find the distribution of $X$ = number of defective bulbs. *(Ans: $\frac{5}{14}$, $\frac{15}{28}$, $\frac{3}{28}$)* (2) In the urn problem, find $P(\text{at least one red})$. *(Ans: $1 - \frac{1}{6} = \frac{5}{6}$)* (3) Explain why drawing without replacement is not binomial.
 
 ## 3.5 Poisson Distribution (λ)
 
@@ -200,6 +391,12 @@ The Poisson distribution gives the probability of a number of events happening i
 
 **Definition.** A discrete random variable $X$ taking values $0, 1, 2, \dots$ follows a Poisson distribution with parameter $\lambda > 0$, written $X \sim P(\lambda)$, if
 $$P(X = k) = \dfrac{e^{-\lambda} \lambda^{k}}{k!}, \qquad k = 0, 1, 2, \dots$$
+
+**Teacher's definition (class note):** "The poisson distribution is a discrete distribution used to model the numbers of occurrences of an event in a fixed interval of time, space, or volume, where,
+- events occur independently;
+- the average rate $\lambda$ of occurrences is constant."
+
+Teacher's notation (class note): $$P(X = x) = \dfrac{e^{-\lambda}\lambda^x}{x!}, \qquad x = 0, 1, 2, \dots$$ "where $\lambda$ is the mean"; mean $\lambda = E[X]$, variance $\lambda = \text{Var}[X]$. (Same formula; the teacher uses $x$, this outline uses $k$.)
 
 **Conditions (when to use it):**
 1. Events happen one at a time and independently of each other.
@@ -269,6 +466,18 @@ $$\sum_{k=0}^{\infty} \dfrac{e^{-\lambda}\lambda^k}{k!} = e^{-\lambda} \sum_{k=0
 
 **Answer:** $0.0183$, $0.1465$, $0.9084$
 
+**Example 5 (class note).** $\lambda = 3$. Find $P(X = 5)$.
+1. $P(X = 5) = \dfrac{e^{-3}\,3^5}{5!} = \dfrac{243\,e^{-3}}{120}$.
+2. $e^{-3} = 0.0498$, so $P(X = 5) = 2.025 \times 0.0498 \approx 0.1008$.
+
+**Answer:** $P(X = 5) \approx 0.1008$
+
+**Example 6 (class note, Problem 1, bookstore).** A bookstore sells an average of 3 copies of a particular textbook per day. Assuming the sales follow a Poisson distribution, find the probability that the bookstore sells no copies on a given day.
+1. Given $\lambda = 3$, $x = 0$.
+2. $P(X = 0) = \dfrac{e^{-\lambda}\lambda^x}{x!} = \dfrac{e^{-3}\,3^0}{0!} = \dfrac{e^{-3} \times 1}{1} = e^{-3}$.
+
+**Answer:** $P(X = 0) = e^{-3} \approx 0.0498$
+
 **Comparison of the three distributions:**
 
 | Distribution | Type | pmf / pdf | Mean | Variance | Use when |
@@ -284,9 +493,15 @@ $$\sum_{k=0}^{\infty} \dfrac{e^{-\lambda}\lambda^k}{k!} = e^{-\lambda} \sum_{k=0
 ### Key idea
 The normal (Gaussian) distribution is the most important **continuous** distribution. Many measurements (heights, exam marks, measurement errors) follow it, and it is the limit of many other distributions (binomial for large $n$). Its graph is the bell curve.
 
+**Teacher's definition (class note):** "The normal distribution is a continuous probability distribution that models many natural and real world phenomena. It is characterized by its symmetric, bell shaped curve, where,
+- the highest point (mean) represents the most probable value;
+- probabilities decrease as you move away from the mean."
+
 ### Formula / Method
 **pdf** of $X \sim N(\mu, \sigma^2)$:
 $$f(x) = \dfrac{1}{\sigma\sqrt{2\pi}}\, e^{-\frac{(x - \mu)^2}{2\sigma^2}}, \qquad -\infty < x < \infty$$
+
+Teacher's notation (class note), the same formula: $$f_X(x) = \dfrac{1}{\sigma\sqrt{2\pi}}\, e^{-\frac{1}{2}\left(\frac{x - \mu}{\sigma}\right)^2}$$ with mean $\mu = E[X]$ and variance $\sigma^2 = \text{Var}[X]$. The note calls it a "PMF"; for a continuous variable the right name is **PDF**.
 
 **Properties:**
 1. Bell-shaped and symmetric about $x = \mu$.
@@ -305,7 +520,7 @@ The table gives $\Phi(z) = P(Z \le z)$ (area to the left of $z$).
 - $P(a < Z < b) = \Phi(b) - \Phi(a)$
 - $P(-a < Z < a) = 2\Phi(a) - 1$
 
-Table values to use: $\Phi(1) = 0.8413$, $\Phi(1.25) = 0.8944$, $\Phi(2) = 0.9772$, $\Phi(3) = 0.99865$.
+Table values to use: $\Phi(1) = 0.8413$, $\Phi(1.25) = 0.8944$, $\Phi(1.5) = 0.9332$, $\Phi(2) = 0.9772$, $\Phi(3) = 0.99865$.
 
 **Empirical rule (68–95–99.7):**
 
@@ -318,6 +533,8 @@ Table values to use: $\Phi(1) = 0.8413$, $\Phi(1.25) = 0.8944$, $\Phi(2) = 0.977
 **Method:** (1) convert each $x$ to $z = \frac{x - \mu}{\sigma}$; (2) sketch the bell curve and shade the area; (3) use the table rules.
 
 ⚠️ In $N(50, 10^2)$, $\sigma = 10$, not $100$. ⚠️ For a continuous variable, $P(X < a) = P(X \le a)$.
+
+> ⚠️ **Mistake in the class note (both normal problems below).** The note puts $x$ into the pdf formula, e.g. $P(X > 85) = \frac{1}{10\sqrt{2\pi}}e^{-\frac{1}{2}\left(\frac{85-70}{10}\right)^2}$. That number is only the **height of the curve** at $x$: $f(85) \approx 0.0130$ and $f(575) \approx 0.0026$. A height is not a probability. For a continuous variable $P(X = a) = 0$; probabilities are **areas** under the curve, and we read them from the Z table. Always: (1) $z = \frac{x - \mu}{\sigma}$; (2) table value $\Phi(z)$; (3) table rules.
 
 ### Worked examples
 **Example 1 (class mock).** $X \sim N(50, 10^2)$. Find $P(40 < X < 60)$ and $P(X > 70)$.
@@ -340,6 +557,20 @@ Table values to use: $\Phi(1) = 0.8413$, $\Phi(1.25) = 0.8944$, $\Phi(2) = 0.977
 2. By the empirical rule, about $99.73\%$.
 
 **Answer:** about $99.73\%$
+
+**Example 4 (class note).** $X$ is normal with $\mu = 70$, $\sigma = 10$. Find $P(X > 85)$.
+1. Standardise: $z = \dfrac{85 - 70}{10} = 1.5$.
+2. $P(X > 85) = P(Z > 1.5) = 1 - \Phi(1.5) = 1 - 0.9332 = 0.0668$.
+
+**Answer:** $P(X > 85) = 0.0668$ (not $0.0130$, which is the pdf height)
+
+**Example 5 (class note, Problem 2, marked "Important").** The daily water consumption of a university campus is normally distributed with mean 500 litres and standard deviation 50 litres. Find the probability that on a randomly chosen day the consumption exceeds 575 litres.
+1. $X \sim N(500, 50^2)$, so $\mu = 500$, $\sigma = 50$.
+2. Standardise: $z = \dfrac{575 - 500}{50} = \dfrac{75}{50} = 1.5$.
+3. $P(X > 575) = P(Z > 1.5) = 1 - \Phi(1.5) = 1 - 0.9332 = 0.0668$.
+4. ✓ Sense check: $575$ is $1.5\sigma$ above the mean, so a small right tail (less than the $0.1587$ above $1\sigma$) is right.
+
+**Answer:** $P(X > 575) = 0.0668$, about $6.68\%$ of days
 
 📝 **Practice:** (1) IQ is $N(100, 15^2)$. Find $P(X > 130)$ and $P(85 < X < 115)$. *(Ans: $0.0228$, $0.6826$)* (2) For the same IQ, find $P(X < 81.25)$. *(Ans: $z = -1.25$, $0.1056$)* (3) State five properties of the normal curve and write its pdf.
 
@@ -365,10 +596,13 @@ Table values to use: $\Phi(1) = 0.8413$, $\Phi(1.25) = 0.8944$, $\Phi(2) = 0.977
 - [ ] B9 Residue theorem; residue problems 1–4
 
 **Part C: Statistics (3 questions)**
+- [ ] C0 Probability basics (class note): definitions, mutually exclusive vs independent, joint, marginal, conditional $P(A/B)$, addition rules (⚠️ minus sign for independent events), list of distributions
 - [ ] C1 Binomial theorem
 - [ ] C2 Dice probability
-- [ ] C3 Mean and variance
-- [ ] C4 Binomial, Poisson ($\lambda$, big question), Normal
+- [ ] C3 Mean and variance: ⭐ variance and ⭐ SD, the 10 properties of expectation, the company-profit example
+- [ ] C4 Binomial (full distribution tables), Poisson ($\lambda$, big question), Normal
+- [ ] C5 Hypergeometric: urn problem, why it is not binomial
+- [ ] C6 Normal ⚠️: use $z$ and the table, never the pdf value; $\Phi(1.5) = 0.9332$, water problem $= 0.0668$
 
 **Final step**
 - [ ] Re-solve every CT question.

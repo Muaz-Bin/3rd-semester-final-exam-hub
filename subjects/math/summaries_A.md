@@ -48,6 +48,22 @@
 - Solve করো inverse (1.3), Cramer (1.4) বা row reduction দিয়ে।
 - Note এর ভুল: 4-variable example এ last constant $+5$, $-5$ না।
 
+## 1.7
+
+### EN
+- Write $[A \mid B]$, use row operations to make every entry below the diagonal zero, then back-substitute from the bottom row.
+- Allowed: swap rows, $R_i' = kR_i$ ($k \neq 0$), $R_i' = R_i + kR_j$. Always change the whole row, constant included.
+- Class example: $R_2' = 2R_2 + 3R_1$, $R_3' = R_1 + R_3$, then $R_3' = R_3 - 2R_2$ gives $-z = 1$, so $(x, y, z) = (2, 3, -1)$.
+- Practice Q3: $(1, 1, 2)$.
+- ⚠️ Q2 as written gives $(8, -12, 10)$; with $2x + y + z = 7$ it gives $(1, 2, 3)$. Q4 as written is not whole numbers; with $3x + 4y + 5z = 40$ it gives $(1, 3, 5)$. Check your copy.
+
+### BN
+- $[A \mid B]$ লেখো, row operation দিয়ে diagonal এর নিচের সব entry zero বানাও, তারপর নিচের row থেকে back-substitute করো।
+- যা করা যায়: row swap, $R_i' = kR_i$ ($k \neq 0$), $R_i' = R_i + kR_j$। সবসময় পুরো row বদলাও, constant সহ।
+- Class example: $R_2' = 2R_2 + 3R_1$, $R_3' = R_1 + R_3$, তারপর $R_3' = R_3 - 2R_2$ থেকে আসে $-z = 1$, তাই $(x, y, z) = (2, 3, -1)$।
+- Practice Q3: $(1, 1, 2)$।
+- ⚠️ Q2 যেভাবে লেখা সেভাবে $(8, -12, 10)$; $2x + y + z = 7$ নিলে $(1, 2, 3)$। Q4 যেভাবে লেখা সেভাবে whole number আসে না; $3x + 4y + 5z = 40$ নিলে $(1, 3, 5)$। নিজের copy check করো।
+
 ## 1.3
 
 ### EN

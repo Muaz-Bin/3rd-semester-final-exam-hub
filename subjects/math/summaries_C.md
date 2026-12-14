@@ -1,3 +1,19 @@
+## 3.0
+
+### EN
+- Class-note definitions: sample space $S$ = all outcomes (two coins: $S = \{HH, HT, TH, TT\}$); event = subset of $S$; compound event = two or more outcomes.
+- Mutually exclusive: $P(A \cap B) = 0$, so $P(A \cup B) = P(A) + P(B)$ and $P(A/B) = 0$.
+- Independent: $P(A \cap B) = P(A)P(B)$, $P(A/B) = P(A)$. ⚠️ Note writes $P(A \cup B) = P(A) + P(B) + P(A)P(B)$; correct is $P(A) + P(B) - P(A)P(B)$.
+- Joint $P(A \cap B)$; marginal $P(A) = \sum_{B} P(A, B)$; conditional $P(A/B) = \frac{P(A \cap B)}{P(B)}$ (teacher's $P(A/B)$ means $P(A \mid B)$).
+- Distributions: discrete = binomial, geometric, hypergeometric, Poisson; continuous = uniform, normal, exponential.
+
+### BN
+- Class note-এর definition: sample space $S$ = সব outcome (দুইটা coin: $S = \{HH, HT, TH, TT\}$); event = $S$-এর subset; compound event = দুই বা তার বেশি outcome।
+- Mutually exclusive: $P(A \cap B) = 0$, তাই $P(A \cup B) = P(A) + P(B)$ আর $P(A/B) = 0$।
+- Independent: $P(A \cap B) = P(A)P(B)$, $P(A/B) = P(A)$। ⚠️ Note-এ লেখা $P(A \cup B) = P(A) + P(B) + P(A)P(B)$; সঠিক হলো $P(A) + P(B) - P(A)P(B)$।
+- Joint $P(A \cap B)$; marginal $P(A) = \sum_{B} P(A, B)$; conditional $P(A/B) = \frac{P(A \cap B)}{P(B)}$ (স্যারের $P(A/B)$ মানেই $P(A \mid B)$)।
+- Distribution: discrete = binomial, geometric, hypergeometric, Poisson; continuous = uniform, normal, exponential।
+
 ## 3.1
 
 ### EN
@@ -40,6 +56,8 @@
 - $\text{Var}(X) = E(X^2) - [E(X)]^2$; find unknown $k$ from total probability $= 1$ first.
 - $E(aX + b) = aE(X) + b$, $\text{Var}(aX + b) = a^2\,\text{Var}(X)$.
 - Fair die: $E = 3.5$, $\text{Var} = \frac{35}{12}$.
+- Class note: expectation is "also known as population mean or expected value"; ⭐ $\sigma^2 = E(X^2) - \mu^2$ and ⭐ $\sigma = \sqrt{E(X^2) - \mu^2}$. Learn the 10 properties: $E(c) = c$, $\text{Var}(c) = 0$, $\text{Var}(X - Y) = \text{Var}(X) + \text{Var}(Y)$ (plus!).
+- Company profit (class note): $x = 3, 1, -1$ with $p = 0.25, 0.40, 0.35$ gives $E(X) = 0.8$, $E(X^2) = 3$, $\text{Var} = 2.36$, $SD \approx 1.54$; fixed cost $0.2$ gives $E(X - 0.2) = 0.6$ million.
 
 ### BN
 - Discrete হলে pmf, $\sum p(x) = 1$। Continuous হলে pdf, $\int f(x)\,dx = 1$।
@@ -47,6 +65,8 @@
 - $\text{Var}(X) = E(X^2) - [E(X)]^2$; আগে total probability $= 1$ দিয়ে unknown $k$ বের করো।
 - $E(aX + b) = aE(X) + b$, $\text{Var}(aX + b) = a^2\,\text{Var}(X)$।
 - Fair die: $E = 3.5$, $\text{Var} = \frac{35}{12}$।
+- Class note: expectation-কে "population mean or expected value"-ও বলে; ⭐ $\sigma^2 = E(X^2) - \mu^2$ আর ⭐ $\sigma = \sqrt{E(X^2) - \mu^2}$। 10 টা property শিখে রাখো: $E(c) = c$, $\text{Var}(c) = 0$, $\text{Var}(X - Y) = \text{Var}(X) + \text{Var}(Y)$ (plus!)।
+- Company profit (class note): $x = 3, 1, -1$, $p = 0.25, 0.40, 0.35$ হলে $E(X) = 0.8$, $E(X^2) = 3$, $\text{Var} = 2.36$, $SD \approx 1.54$; fixed cost $0.2$ হলে $E(X - 0.2) = 0.6$ million।
 
 ## 3.4
 
@@ -63,6 +83,22 @@
 - Mean $= np$, variance $= npq$ (variance সবসময় mean এর চেয়ে ছোট)।
 - "অন্তত একটা": $P(X \ge 1) = 1 - q^n$।
 - Class এর answer: 10 বার toss এ 3 টা head $= \frac{120}{1024} \approx 0.1172$; 5 বার roll এ দুইটা six $= \frac{1250}{7776} \approx 0.1608$।
+
+## 3.7
+
+### EN
+- Hypergeometric: draw $n$ **without replacement** from $N$ items with $K$ successes; class note: "not binomial, because a selection process comes in".
+- $P(X = x) = \dfrac{\binom{K}{x}\binom{N-K}{n-x}}{\binom{N}{n}}$; mean $= \frac{nK}{N}$.
+- Urn (4 red, 6 black, draw 3): $P(X = x) = \frac{{}^4C_x \cdot {}^6C_{3-x}}{{}^{10}C_3}$ with ${}^{10}C_3 = 120$.
+- Table: $\frac{1}{6}$, $\frac{1}{2}$, $\frac{3}{10}$, $\frac{1}{30}$ for $x = 0, 1, 2, 3$; ✓ sum $= 1$, mean $= 1.2$.
+- With replacement it would be binomial $B(3, 0.4)$ instead.
+
+### BN
+- Hypergeometric: $K$ টা success সহ $N$ টা item থেকে **without replacement** $n$ টা টানা; class note: "Binomial না কারণ Selection Process চলে আসে"।
+- $P(X = x) = \dfrac{\binom{K}{x}\binom{N-K}{n-x}}{\binom{N}{n}}$; mean $= \frac{nK}{N}$।
+- Urn (4 লাল, 6 কালো, 3 টা টানা): $P(X = x) = \frac{{}^4C_x \cdot {}^6C_{3-x}}{{}^{10}C_3}$, যেখানে ${}^{10}C_3 = 120$।
+- Table: $x = 0, 1, 2, 3$-এর জন্য $\frac{1}{6}$, $\frac{1}{2}$, $\frac{3}{10}$, $\frac{1}{30}$; ✓ যোগফল $= 1$, mean $= 1.2$।
+- With replacement হলে এটা হতো binomial $B(3, 0.4)$।
 
 ## 3.5
 
@@ -90,6 +126,8 @@
 - $P(Z > a) = 1 - \Phi(a)$, $P(Z < -a) = 1 - \Phi(a)$, $P(-a < Z < a) = 2\Phi(a) - 1$.
 - Empirical rule: $68.27\%$, $95.45\%$, $99.73\%$ within $1\sigma$, $2\sigma$, $3\sigma$.
 - Class answer: $N(50, 10^2)$ gives $P(40 < X < 60) = 0.6826$, $P(X > 70) = 0.0228$.
+- Class note problems: $\mu = 70$, $\sigma = 10$, $P(X > 85)$ and water $N(500, 50^2)$, $P(X > 575)$ ("Important"): both $z = 1.5$, so $1 - \Phi(1.5) = 1 - 0.9332 = 0.0668$.
+- ⚠️ The note puts $x$ into the pdf; that gives the curve height ($0.0130$, $0.0026$), not a probability. For continuous $X$, $P(X = a) = 0$: use $z$ and the table.
 
 ### BN
 - pdf: $f(x) = \dfrac{1}{\sigma\sqrt{2\pi}} e^{-\frac{(x-\mu)^2}{2\sigma^2}}$; bell-shaped, symmetric, mean $=$ median $=$ mode $= \mu$।
@@ -97,3 +135,5 @@
 - $P(Z > a) = 1 - \Phi(a)$, $P(Z < -a) = 1 - \Phi(a)$, $P(-a < Z < a) = 2\Phi(a) - 1$।
 - Empirical rule: $1\sigma$, $2\sigma$, $3\sigma$ এর মধ্যে যথাক্রমে $68.27\%$, $95.45\%$, $99.73\%$।
 - Class এর answer: $N(50, 10^2)$ এ $P(40 < X < 60) = 0.6826$, $P(X > 70) = 0.0228$।
+- Class note-এর problem: $\mu = 70$, $\sigma = 10$, $P(X > 85)$ আর পানি $N(500, 50^2)$, $P(X > 575)$ ("Important"): দুটোতেই $z = 1.5$, তাই $1 - \Phi(1.5) = 1 - 0.9332 = 0.0668$।
+- ⚠️ Note-এ $x$ সরাসরি pdf-এ বসানো হয়েছে; ওটা দেয় curve-এর উচ্চতা ($0.0130$, $0.0026$), probability না। Continuous $X$-এর জন্য $P(X = a) = 0$: $z$ আর table ব্যবহার করো।

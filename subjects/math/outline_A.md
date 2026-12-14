@@ -27,12 +27,12 @@ This comes from a friend's note of what the teacher said in class.
 ### What the class notes cover
 
 - **Complex Analysis notes (30 images):** two copies of the same course. They cover Cauchy–Riemann equations (definition, derivation, problems 1–6 and 10), finding the analytic function $f(z)$ (problems 2, 7, 8, 9), holomorphic functions, Taylor series, zeros, singularities (removable, poles, essential), residues and the residue theorem, and residue problems 1–4.
-- **Linear Algebra notes (17 pages):** systems of equations and the augmented matrix, $3\times3$ and $4\times4$ determinants (the $4\times4$ HW answer is $1586$), the inverse by adjoint and $X = A^{-1}B$, Cramer's rule (the note says "cramer করতে হবে", so you must know it), the definition of a linear transformation, and eigenvalues and eigenvectors ($2\times2$, $3\times3$ and HW).
-- ⚠️ **No class notes for Statistics.** That part comes from the teacher's suggestion and standard textbook content.
+- **Linear Algebra notes (17 pages):** systems of equations and the augmented matrix, $3\times3$ and $4\times4$ determinants (the $4\times4$ HW answer is $1586$), the inverse by adjoint and $X = A^{-1}B$, Cramer's rule (the note says "cramer করতে হবে", so you must know it), Gaussian elimination (a worked example and 3 practice systems), the definition of a linear transformation, and eigenvalues and eigenvectors ($2\times2$, $3\times3$ and HW).
+- **Statistics notes (new):** probability basics (sample space, events, compound and mutually exclusive events), independent, joint, marginal and conditional probability, probability distributions (binomial, hypergeometric), expectation, variance and SD (the company-profit problem), and the Poisson and normal distributions (the bookstore and water-consumption problems). The Statistics part of this site uses these notes.
 
 ### Priority by marks
 
-**Statistics (3) > Complex (2) > Linear (1).** Complex and Linear both have full class notes, so their class problems are very likely to appear. Statistics has no notes yet.
+**Statistics (3) > Complex (2) > Linear (1).** All three parts now have class notes, so their class problems are very likely to appear.
 
 ### Where the corrections are
 
@@ -40,6 +40,7 @@ The class notes have a few mistakes. They are corrected in this site (look for �
 - **Eigenvectors** (1.6): the note gets the zero vector for two eigenvectors.
 - **Problem 8** in "Finding the analytic function $f(z)$" (Complex part).
 - **Residue Problem 4** (Complex part).
+- **Gaussian elimination** (1.7): practice Q2 and Q4 were probably miscopied.
 - Small slips in 1.2 and 1.3 are also marked.
 
 # BLOCK 1 (Mon 14 Dec, 09:30–12:30): PART A — LINEAR ALGEBRA (1 question)
@@ -93,7 +94,7 @@ The **augmented matrix** $[A \mid B]$ writes the coefficients and the constants 
 3. Copy the right-hand sides into $B$.
 4. Augmented matrix: put $B$ as an extra column after a bar.
 5. Matrix form: write $AX = B$ with all three matrices shown.
-6. To solve, use the inverse (1.3), Cramer's rule (1.4), or row reduction of $[A \mid B]$.
+6. To solve, use the inverse (1.3), Cramer's rule (1.4), or row reduction of $[A \mid B]$ (Gaussian elimination, 1.7).
 
 ### Class examples
 
@@ -114,6 +115,70 @@ The **augmented matrix** $[A \mid B]$ writes the coefficients and the constants 
 ⚠️ **Mistake in the note:** it writes $-5$ in the last row. From the equation $5y + 2w = 5$, it should be $+5$.
 
 📝 **Practice:** (1) Set A Q2. (2) Write the augmented matrix and matrix form of $x + y + z = 6$, $2x - y + z = 3$, $x + 2y - z = 2$. (3) Write the augmented matrix of $x - 2z = 4$, $3y + z = 1$, $x + y = 0$ (watch the zeros).
+
+## 1.7 Gaussian Elimination
+
+### Key idea
+
+The class note says "Solve using Gaussian Elimination". Write the system as the augmented matrix $[A \mid B]$. Use row operations to make every entry **below the diagonal zero** (upper-triangular, or echelon, form). Then solve from the bottom row up (**back-substitution**). Row operations do not change the solution, so the simple system at the end has the same answer as the original one.
+
+### Formula / Method
+
+**Allowed row operations:**
+1. Swap two rows: $R_i \leftrightarrow R_j$.
+2. Multiply a row by a non-zero number: $R_i' = kR_i$, with $k \neq 0$.
+3. Add a multiple of another row: $R_i' = R_i + kR_j$. The teacher also uses the combined form $R_i' = aR_i + bR_j$ with $a \neq 0$.
+
+**Steps:**
+1. Write the augmented matrix $[A \mid B]$.
+2. Pick a good pivot row for column 1 (the teacher circles it as "better"). Use it to make the entries below it in column 1 **zero**.
+3. Use row 2 to make the entry below it in column 2 zero. Now the matrix is upper-triangular: $$\left[\begin{array}{ccc|c} * & * & * & * \\ 0 & * & * & * \\ 0 & 0 & * & * \end{array}\right]$$
+4. Turn the rows back into equations. Solve the last one for $z$, then the middle one for $y$, then the first one for $x$.
+5. ✓ Check by putting the answer into every original equation.
+
+💡 Choose multipliers that avoid fractions, like the teacher's $R_2' = 2R_2 + 3R_1$.
+
+⚠️ Apply each operation to the **whole row**, including the constant after the bar.
+
+### Class examples
+
+**Class example:** Solve using Gaussian elimination: $2x + y - z = 8$, $-3x - y + 2z = -11$, $-2x + y + 2z = -3$.
+
+1. Augmented matrix: $$\left[\begin{array}{ccc|c} 2 & 1 & -1 & 8 \\ -3 & -1 & 2 & -11 \\ -2 & 1 & 2 & -3 \end{array}\right]$$ Row 1 is the pivot row. Make the $-3$ and the $-2$ in column 1 zero.
+2. $R_2' = 2R_2 + 3R_1$: $2(-3, -1, 2, -11) + 3(2, 1, -1, 8) = (0, 1, 1, 2)$.
+3. $R_3' = R_1 + R_3$: $(2, 1, -1, 8) + (-2, 1, 2, -3) = (0, 2, 1, 5)$. $$\left[\begin{array}{ccc|c} 2 & 1 & -1 & 8 \\ 0 & 1 & 1 & 2 \\ 0 & 2 & 1 & 5 \end{array}\right]$$
+4. $R_3' = R_3 - 2R_2$: $(0, 2, 1, 5) - 2(0, 1, 1, 2) = (0, 0, -1, 1)$. $$\left[\begin{array}{ccc|c} 2 & 1 & -1 & 8 \\ 0 & 1 & 1 & 2 \\ 0 & 0 & -1 & 1 \end{array}\right]$$
+5. Back to equations: $2x + y - z = 8$ (i), $y + z = 2$ (ii), $-z = 1$ (iii).
+6. From (iii): $z = -1$. From (ii): $y + (-1) = 2 \Rightarrow y = 3$. From (i): $2x + 3 + 1 = 8 \Rightarrow 2x = 4 \Rightarrow x = 2$.
+
+**Answer:** $x = 2$, $y = 3$, $z = -1$ ✓
+
+✓ Check: $-3(2) - 3 + 2(-1) = -11$ and $-2(2) + 3 + 2(-1) = -3$.
+
+⚠️ The note labels the last step "(iii)", but it uses equation (i).
+
+**Class practice questions** (not solved in the note):
+
+**Q3:** $2x + y - z = 1$, $4x - 6y = -2$, $-2x + 7y + 2z = 9$.
+1. $R_2' = R_2 - 2R_1$ and $R_3' = R_3 + R_1$: $$\left[\begin{array}{ccc|c} 2 & 1 & -1 & 1 \\ 0 & -8 & 2 & -4 \\ 0 & 8 & 1 & 10 \end{array}\right]$$
+2. $R_3' = R_3 + R_2$: the last row becomes $(0, 0, 3, 6)$, so $z = 2$.
+3. $-8y + 2(2) = -4 \Rightarrow y = 1$. Then $2x + 1 - 2 = 1 \Rightarrow x = 1$.
+
+**Answer:** $(x, y, z) = (1, 1, 2)$ ✓
+
+**Q2:** $x + y + z = 6$, $2x + y + z = 14$, $x + 2y + 3z = 14$.
+
+**Answer as written:** $(x, y, z) = (8, -12, 10)$.
+
+⚠️ This answer is odd, so the question was probably miscopied. With $7$ instead of $14$ in the second equation ($2x + y + z = 7$), the echelon form is $$\left[\begin{array}{ccc|c} 1 & 1 & 1 & 6 \\ 0 & -1 & -1 & -5 \\ 0 & 0 & 1 & 3 \end{array}\right]$$ and the answer is the neat $(1, 2, 3)$. Check your copy.
+
+**Q4:** $x + y + z = 9$, $2x - 3y + 4z = 13$, $3x + 2y - z = 3$.
+
+**Answer as written:** $x = \dfrac{15}{22}$, $y = \dfrac{34}{11}$, $z = \dfrac{115}{22}$ (not whole numbers).
+
+⚠️ Check your copy: a constant is probably miscopied. If the last equation is $3x + 4y + 5z = 40$ (a standard textbook version), the answer is $(1, 3, 5)$.
+
+📝 **Practice:** (1) Redo the class example without looking. (2) Solve Q3 by Gaussian elimination. (3) Solve $x + y + z = 6$, $2x - y + z = 3$, $x + 2y - z = 2$ by Gaussian elimination (the answer must match 1.3: $(1, 2, 3)$).
 
 ## 1.3 Inverse Matrix & X = A⁻¹B
 
