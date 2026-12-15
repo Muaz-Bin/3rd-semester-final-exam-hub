@@ -50,7 +50,9 @@
     ],
     "classtests": "classtests.md",
     "classtests_bn": "bn/classtests.md",
-    "videos": "videos.json"
+    "videos": "videos.json",
+    "classnotes": "classnotes.md",
+    "classnotes_bn": "bn/classnotes.md"
   },
   "plan": [
     {
