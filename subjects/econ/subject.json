@@ -1,0 +1,323 @@
+{
+  "id": "econ",
+  "order": 3,
+  "name": "Fundamentals of Economics",
+  "name_bn": "অর্থনীতির মূলনীতি",
+  "short": "Economics",
+  "short_bn": "অর্থনীতি",
+  "emoji": "📈",
+  "color": "#b45309",
+  "exam": "",
+  "description": "Every topic from the teacher's final-exam suggestion: opportunity cost, PPF, demand and supply, market failure, factors of production, costs, and market structures. With graphs and exam-ready answers.",
+  "description_bn": "টিচারের ফাইনাল সাজেশনের প্রতিটি টপিক: সুযোগ ব্যয়, উৎপাদন সম্ভাবনা রেখা, চাহিদা ও যোগান, বাজার ব্যর্থতা, উৎপাদনের উপাদান, ব্যয়, আর বাজারের ধরন। গ্রাফ আর পরীক্ষায় লেখার মতো উত্তরসহ।",
+  "files": {
+    "index": "index.md",
+    "index_bn": "bn/index.md",
+    "outline": [
+      "outline_1.md",
+      "outline_2.md",
+      "outline_3.md",
+      "outline_4.md",
+      "outline_5.md"
+    ],
+    "tests": "tests.md",
+    "tests_bn": "bn/tests.md",
+    "answers": [
+      "answers_1.md",
+      "answers_2.md",
+      "answers_3.md",
+      "answers_4.md",
+      "answers_5.md"
+    ],
+    "examples": [
+      "examples_1.md",
+      "examples_2.md",
+      "examples_3.md",
+      "examples_4.md",
+      "examples_5.md"
+    ],
+    "summaries": [
+      "summaries_1.md",
+      "summaries_2.md",
+      "summaries_3.md",
+      "summaries_4.md",
+      "summaries_5.md"
+    ],
+    "outline_bn": [
+      "bn/outline_1.md",
+      "bn/outline_2.md",
+      "bn/outline_3.md",
+      "bn/outline_4.md",
+      "bn/outline_5.md"
+    ],
+    "examples_bn": [
+      "bn/examples_1.md",
+      "bn/examples_2.md",
+      "bn/examples_3.md",
+      "bn/examples_4.md",
+      "bn/examples_5.md"
+    ],
+    "answers_bn": [
+      "bn/answers_1.md",
+      "bn/answers_2.md",
+      "bn/answers_3.md",
+      "bn/answers_4.md",
+      "bn/answers_5.md"
+    ]
+  },
+  "plan": [
+    {
+      "title": "📘 Block 1 · Opportunity cost & choice",
+      "title_bn": "📘 ব্লক ১ · সুযোগ ব্যয় ও পছন্দ",
+      "note": "About 1 hour 30 minutes. Opportunity cost was asked twice, so learn 1.1 first and properly. Then the PPF graph, comparative advantage and fiscal decisions: they all use the same idea.",
+      "note_bn": "প্রায় দেড় ঘণ্টা। সুযোগ ব্যয় দুইবার এসেছে, তাই আগে ১.১ ভালো করে শেখো। তারপর উৎপাদন সম্ভাবনা রেখার গ্রাফ, তুলনামূলক সুবিধা আর রাজস্ব সিদ্ধান্ত: সবগুলো একই ধারণার ওপর দাঁড়ানো।",
+      "topics": [
+        "1.1",
+        "1.2",
+        "1.3",
+        "1.4"
+      ]
+    },
+    {
+      "title": "🛒 Block 2 · Demand, supply & the market",
+      "title_bn": "🛒 ব্লক ২ · চাহিদা, যোগান ও বাজার",
+      "note": "About 1 hour 30 minutes. Demand and supply shifters, the invisible hand (with the equilibrium graph), public vs private goods, and the sources of market failure.",
+      "note_bn": "প্রায় দেড় ঘণ্টা। চাহিদা ও যোগানের নির্ধারক, অদৃশ্য হাত (ভারসাম্যের গ্রাফসহ), সরকারি বনাম ব্যক্তিগত দ্রব্য, আর বাজার ব্যর্থতার উৎস।",
+      "topics": [
+        "2.1",
+        "2.2",
+        "2.3",
+        "2.4"
+      ]
+    },
+    {
+      "title": "🏭 Block 3 · Factors of production",
+      "title_bn": "🏭 ব্লক ৩ · উৎপাদনের উপাদান",
+      "note": "About 1 hour. The four factors, how rent and profit are paid to them, and the isoquant–isocost graph.",
+      "note_bn": "প্রায় ১ ঘণ্টা। চারটি উপাদান, তাদের খাজনা ও মুনাফা কীভাবে ঠিক হয়, আর সমউৎপাদন–সমব্যয় রেখার গ্রাফ।",
+      "topics": [
+        "3.1",
+        "3.2",
+        "3.3"
+      ]
+    },
+    {
+      "title": "💰 Block 4 · Costs",
+      "title_bn": "💰 ব্লক ৪ · ব্যয়",
+      "note": "About 1 hour 30 minutes. The five cost definitions are sure 1–2 mark questions. Then the law of variable proportions with the TC, AC and MC curves, and short run vs long run.",
+      "note_bn": "প্রায় দেড় ঘণ্টা। ব্যয়ের পাঁচটি সংজ্ঞা নিশ্চিত ১–২ নম্বরের প্রশ্ন। তারপর TC, AC আর MC রেখা দিয়ে পরিবর্তনশীল অনুপাতের বিধি, আর স্বল্পকাল বনাম দীর্ঘকাল।",
+      "topics": [
+        "4.1",
+        "4.2",
+        "4.3"
+      ]
+    },
+    {
+      "title": "⚖️ Block 5 · Market structures",
+      "title_bn": "⚖️ ব্লক ৫ · বাজারের ধরন",
+      "note": "About 1 hour. Perfect competition vs monopoly, how a firm reaches equilibrium (MR = MC), and why a competitive market is efficient. Then take the mock tests.",
+      "note_bn": "প্রায় ১ ঘণ্টা। পূর্ণ প্রতিযোগিতা বনাম একচেটিয়া বাজার, ফার্ম কীভাবে ভারসাম্যে পৌঁছায় (MR = MC), আর প্রতিযোগিতামূলক বাজার কেন দক্ষ। তারপর মক টেস্ট দাও।",
+      "topics": [
+        "5.1",
+        "5.2",
+        "5.3"
+      ]
+    }
+  ],
+  "topics": {
+    "1.1": {
+      "short": "Opportunity Cost",
+      "short_bn": "সুযোগ ব্যয়",
+      "videos": [],
+      "qs": [
+        "A1",
+        "A2"
+      ],
+      "badge": "Asked twice",
+      "badge_bn": "দুইবার এসেছে"
+    },
+    "1.2": {
+      "short": "Production Possibility Frontier",
+      "short_bn": "উৎপাদন সম্ভাবনা রেখা",
+      "videos": [],
+      "qs": [
+        "A3",
+        "D2"
+      ],
+      "badge": "Graph",
+      "badge_bn": "গ্রাফ"
+    },
+    "1.3": {
+      "short": "Comparative Advantage",
+      "short_bn": "তুলনামূলক সুবিধা",
+      "videos": [],
+      "qs": [
+        "A4",
+        "D1"
+      ]
+    },
+    "1.4": {
+      "short": "Opportunity Cost & Fiscal Decisions",
+      "short_bn": "সুযোগ ব্যয় ও সরকারের রাজস্ব সিদ্ধান্ত",
+      "videos": [],
+      "qs": [
+        "A5",
+        "D11"
+      ]
+    },
+    "2.1": {
+      "short": "Factors Shifting Demand & Supply",
+      "short_bn": "চাহিদা ও যোগান রেখার নির্ধারক",
+      "videos": [],
+      "qs": [
+        "A6",
+        "D16"
+      ],
+      "badge": "Graph",
+      "badge_bn": "গ্রাফ"
+    },
+    "2.2": {
+      "short": "The Invisible Hand",
+      "short_bn": "অদৃশ্য হাত",
+      "videos": [],
+      "qs": [
+        "A7",
+        "D15"
+      ],
+      "badge": "Graph",
+      "badge_bn": "গ্রাফ"
+    },
+    "2.3": {
+      "short": "Public vs Private Goods",
+      "short_bn": "সরকারি দ্রব্য বনাম ব্যক্তিগত দ্রব্য",
+      "videos": [],
+      "qs": [
+        "B1",
+        "D10"
+      ]
+    },
+    "2.4": {
+      "short": "Sources of Market Failure",
+      "short_bn": "বাজার ব্যর্থতার উৎস",
+      "videos": [],
+      "qs": [
+        "B2",
+        "D4"
+      ]
+    },
+    "3.1": {
+      "short": "Factors of Production",
+      "short_bn": "উৎপাদনের উপাদান",
+      "videos": [],
+      "qs": [
+        "B3",
+        "D12"
+      ]
+    },
+    "3.2": {
+      "short": "Rent & Profit as Factor Payments",
+      "short_bn": "উপাদানের দাম হিসেবে খাজনা ও মুনাফা",
+      "videos": [],
+      "qs": [
+        "B4",
+        "D6"
+      ]
+    },
+    "3.3": {
+      "short": "Isoquant & Isocost",
+      "short_bn": "সমউৎপাদন রেখা ও সমব্যয় রেখা",
+      "videos": [],
+      "qs": [
+        "B5",
+        "D5"
+      ],
+      "badge": "Graph",
+      "badge_bn": "গ্রাফ"
+    },
+    "4.1": {
+      "short": "Cost Definitions (FC, VC, TC, AC, MC)",
+      "short_bn": "ব্যয়ের সংজ্ঞা (স্থির, পরিবর্তনশীল, মোট, গড়, প্রান্তিক)",
+      "videos": [],
+      "qs": [
+        "C1",
+        "D7"
+      ],
+      "badge": "Define",
+      "badge_bn": "সংজ্ঞা"
+    },
+    "4.2": {
+      "short": "Law of Variable Proportions",
+      "short_bn": "পরিবর্তনশীল অনুপাতের বিধি",
+      "videos": [],
+      "qs": [
+        "C2",
+        "D14"
+      ],
+      "badge": "Graph",
+      "badge_bn": "গ্রাফ"
+    },
+    "4.3": {
+      "short": "Short-Run vs Long-Run Cost",
+      "short_bn": "স্বল্পকালীন বনাম দীর্ঘকালীন ব্যয়",
+      "videos": [],
+      "qs": [
+        "C3",
+        "D17"
+      ],
+      "badge": "Graph",
+      "badge_bn": "গ্রাফ"
+    },
+    "5.1": {
+      "short": "Perfect Competition vs Monopoly",
+      "short_bn": "পূর্ণ প্রতিযোগিতা বনাম একচেটিয়া বাজার",
+      "videos": [],
+      "qs": [
+        "C4",
+        "D8",
+        "D9"
+      ]
+    },
+    "5.2": {
+      "short": "How a Firm Reaches Equilibrium",
+      "short_bn": "ফার্ম কীভাবে ভারসাম্যে পৌঁছায়",
+      "videos": [],
+      "qs": [
+        "C5",
+        "D3"
+      ],
+      "badge": "Graph",
+      "badge_bn": "গ্রাফ"
+    },
+    "5.3": {
+      "short": "Efficiency of a Competitive Market",
+      "short_bn": "প্রতিযোগিতামূলক বাজারের অর্থনৈতিক দক্ষতা",
+      "videos": [],
+      "qs": [
+        "C6",
+        "D13"
+      ]
+    }
+  },
+  "keyNotes": [
+    "<b>Opportunity cost</b> is the value of the <b>next best</b> alternative given up, not the sum of all alternatives and not the money price alone.",
+    "A <b>PPF is bowed out</b> (concave to the origin) because opportunity cost rises. A straight-line PPF means constant opportunity cost.",
+    "<b>Comparative advantage</b> means the lower <b>opportunity cost</b>, not the higher output. A country can have no absolute advantage and still have a comparative advantage.",
+    "A change in the good's <b>own price</b> causes a movement <b>along</b> the demand curve. Every other factor (income, tastes, related prices) <b>shifts</b> the curve.",
+    "A <b>public good</b> is non-rival <b>and</b> non-excludable. A good supplied by the government (e.g. a public hospital bed) is not automatically a public good.",
+    "<b>MC cuts AVC and AC at their minimum points</b>, from below. Draw it that way, or you lose the graph marks.",
+    "The short-run U-shape of AC comes from the <b>law of variable proportions</b>. The long-run U-shape of LAC comes from <b>economies and diseconomies of scale</b>.",
+    "Equilibrium for every firm: <b>MR = MC</b>, with MC cutting MR from below. A monopolist reads its price from the <b>AR (demand) curve</b> above that point, not from the MC curve.",
+    "Economic profit counts <b>implicit costs</b> as well. Normal profit is part of cost, so zero economic profit still means normal profit."
+  ],
+  "keyNotes_bn": [
+    "<b>সুযোগ ব্যয়</b> হলো ছেড়ে দেওয়া <b>পরবর্তী সেরা</b> বিকল্পের মূল্য। এটা সব বিকল্পের যোগফলও না, শুধু টাকায় দেওয়া দামও না।",
+    "<b>উৎপাদন সম্ভাবনা রেখা মূলবিন্দুর দিকে অবতল</b> (বাইরের দিকে বাঁকানো), কারণ সুযোগ ব্যয় বাড়তে থাকে। রেখাটা সরল হলে বুঝবে সুযোগ ব্যয় স্থির।",
+    "<b>তুলনামূলক সুবিধা</b> মানে কম <b>সুযোগ ব্যয়</b>, বেশি উৎপাদন না। কোনো দেশের পরম সুবিধা না থাকলেও তুলনামূলক সুবিধা থাকতে পারে।",
+    "দ্রব্যের <b>নিজের দাম</b> বদলালে চাহিদা রেখা <b>বরাবর সরণ</b> হয়। অন্য যেকোনো উপাদান (আয়, রুচি, সম্পর্কিত দ্রব্যের দাম) বদলালে পুরো রেখাটাই <b>স্থানান্তরিত</b> হয়।",
+    "<b>সরকারি দ্রব্য</b> একই সাথে অপ্রতিদ্বন্দ্বী <b>এবং</b> বর্জন-অযোগ্য। সরকার দিলেই কোনো দ্রব্য (যেমন সরকারি হাসপাতালের শয্যা) সরকারি দ্রব্য হয়ে যায় না।",
+    "<b>MC রেখা AVC আর AC রেখাকে তাদের সর্বনিম্ন বিন্দুতে</b> নিচ থেকে ছেদ করে। এভাবে না আঁকলে গ্রাফের নম্বর কাটা যাবে।",
+    "স্বল্পকালে AC রেখা U আকৃতির হয় <b>পরিবর্তনশীল অনুপাতের বিধির</b> কারণে। দীর্ঘকালে LAC রেখা U আকৃতির হয় <b>মাত্রাগত সুবিধা ও অসুবিধার</b> কারণে।",
+    "যেকোনো ফার্মের ভারসাম্য: <b>MR = MC</b>, আর MC রেখা MR রেখাকে নিচ থেকে ছেদ করে। একচেটিয়া কারবারি দাম পড়ে ওই বিন্দুর ওপরে <b>AR (চাহিদা) রেখা</b> থেকে, MC রেখা থেকে না।",
+    "অর্থনৈতিক মুনাফার হিসাবে <b>অপ্রকাশ্য ব্যয়ও</b> ধরা হয়। স্বাভাবিক মুনাফা ব্যয়ের অংশ, তাই অর্থনৈতিক মুনাফা শূন্য হলেও ফার্ম স্বাভাবিক মুনাফা পায়।"
+  ]
+}

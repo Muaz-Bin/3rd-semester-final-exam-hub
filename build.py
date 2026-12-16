@@ -40,6 +40,8 @@ def load_subject(folder: Path):
     cfg["answers"] = answers
     cfg["examples"] = sections(read("examples", "examples.md"))
     cfg["outline_bn"] = read("outline_bn")
+    cfg["test_bn"] = read("tests_bn")
+    cfg["index_bn"] = read("index_bn")
     cfg["classnotes"] = read("classnotes")
     cfg["classnotes_bn"] = read("classnotes_bn")
     cfg["examples_bn"] = sections(read("examples_bn"))
