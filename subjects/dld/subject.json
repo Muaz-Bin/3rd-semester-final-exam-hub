@@ -1,0 +1,344 @@
+{
+  "id": "dld",
+  "order": 4,
+  "name": "Digital Logic Design (EEE 2107)",
+  "name_bn": "ডিজিটাল লজিক ডিজাইন (EEE 2107)",
+  "short": "DLD",
+  "short_bn": "DLD",
+  "emoji": "🔌",
+  "color": "#7c3aed",
+  "exam": "2026-12-20",
+  "examTime": "14:00",
+  "description": "Multiplexer and demultiplexer, decoder and encoder, latches and flip-flops, registers and counters. Easy explanations, circuit diagrams, truth tables and solved exam problems.",
+  "description_bn": "Multiplexer ও demultiplexer, decoder ও encoder, latch ও flip-flop, register ও counter। সহজ ভাষায় ব্যাখ্যা, circuit-এর চিত্র, truth table আর সমাধান করা পরীক্ষার অঙ্ক।",
+  "files": {
+    "index": "index.md",
+    "index_bn": "bn/index.md",
+    "outline": [
+      "outline_1.md",
+      "outline_2.md",
+      "outline_3.md",
+      "outline_4.md"
+    ],
+    "tests": "tests.md",
+    "tests_bn": "bn/tests.md",
+    "answers": [
+      "answers_1.md",
+      "answers_2.md",
+      "answers_3.md",
+      "answers_4.md"
+    ],
+    "examples": [
+      "examples_1.md",
+      "examples_2.md",
+      "examples_3.md",
+      "examples_4.md"
+    ],
+    "summaries": [
+      "summaries_1.md",
+      "summaries_2.md",
+      "summaries_3.md",
+      "summaries_4.md"
+    ],
+    "outline_bn": [
+      "bn/outline_1.md",
+      "bn/outline_2.md",
+      "bn/outline_3.md",
+      "bn/outline_4.md"
+    ],
+    "examples_bn": [
+      "bn/examples_1.md",
+      "bn/examples_2.md",
+      "bn/examples_3.md",
+      "bn/examples_4.md"
+    ],
+    "answers_bn": [
+      "bn/answers_1.md",
+      "bn/answers_2.md",
+      "bn/answers_3.md",
+      "bn/answers_4.md"
+    ]
+  },
+  "plan": [
+    {
+      "title": "🔀 Block 1 · Multiplexer & Demultiplexer",
+      "title_bn": "🔀 ব্লক ১ · Multiplexer ও Demultiplexer",
+      "note": "About 2 hours. Learn the 2-to-1 and 4-to-1 MUX circuits by drawing them, then cascading, the full-adder design and the DEMUX.",
+      "note_bn": "প্রায় ২ ঘণ্টা। 2-to-1 আর 4-to-1 MUX-এর circuit খাতায় এঁকে শেখো, তারপর cascading, full adder ডিজাইন আর DEMUX।",
+      "topics": [
+        "1.1",
+        "1.2",
+        "1.3",
+        "1.4",
+        "1.5",
+        "1.6"
+      ]
+    },
+    {
+      "title": "🔢 Block 2 · Decoder & Encoder",
+      "title_bn": "🔢 ব্লক ২ · Decoder ও Encoder",
+      "note": "About 2 hours. The 2-to-4 and 3-to-8 decoders, building a full adder with a decoder, the encoder, and the priority encoder with its K-maps.",
+      "note_bn": "প্রায় ২ ঘণ্টা। 2-to-4 আর 3-to-8 decoder, decoder দিয়ে full adder, encoder, আর K-map সহ priority encoder।",
+      "topics": [
+        "2.1",
+        "2.2",
+        "2.3",
+        "2.4",
+        "2.5",
+        "2.6"
+      ]
+    },
+    {
+      "title": "🔁 Block 3 · Latches, Flip-Flops & Registers",
+      "title_bn": "🔁 ব্লক ৩ · Latch, Flip-Flop ও Register",
+      "note": "About 2 hours. NAND latch (with the waveform example), edge triggering, J-K and D flip-flops, the D latch, data transfer and shift registers.",
+      "note_bn": "প্রায় ২ ঘণ্টা। NAND latch (waveform উদাহরণসহ), edge triggering, J-K আর D flip-flop, D latch, data transfer আর shift register।",
+      "topics": [
+        "3.1",
+        "3.2",
+        "3.3",
+        "3.4",
+        "3.5",
+        "3.6"
+      ]
+    },
+    {
+      "title": "⏱️ Block 4 · Counters",
+      "title_bn": "⏱️ ব্লক ৪ · Counter",
+      "note": "About 1 hour 30 minutes. Ripple counter, MOD number problems (very likely numericals), propagation delay, synchronous vs asynchronous, and the MOD-6 counter. Then take the mock tests.",
+      "note_bn": "প্রায় দেড় ঘণ্টা। Ripple counter, MOD সংখ্যার অঙ্ক (অঙ্ক আসার সম্ভাবনা বেশি), propagation delay, synchronous বনাম asynchronous, আর MOD-6 counter। তারপর মক টেস্ট দাও।",
+      "topics": [
+        "4.1",
+        "4.2",
+        "4.3",
+        "4.4"
+      ]
+    }
+  ],
+  "topics": {
+    "1.1": {
+      "short": "Multiplexer Basics",
+      "short_bn": "Multiplexer-এর মূল ধারণা",
+      "videos": [],
+      "qs": [
+        "A1",
+        "A7"
+      ]
+    },
+    "1.2": {
+      "short": "2-to-1 MUX",
+      "short_bn": "2-to-1 MUX",
+      "videos": [],
+      "qs": [
+        "A2"
+      ],
+      "badge": "Diagram",
+      "badge_bn": "চিত্র"
+    },
+    "1.3": {
+      "short": "4-to-1 MUX & Enable",
+      "short_bn": "4-to-1 MUX ও Enable",
+      "videos": [],
+      "qs": [
+        "A3"
+      ],
+      "badge": "Diagram",
+      "badge_bn": "চিত্র"
+    },
+    "1.4": {
+      "short": "MUX ICs & Cascading",
+      "short_bn": "MUX IC ও Cascading",
+      "videos": [],
+      "qs": [
+        "A4"
+      ],
+      "badge": "Diagram",
+      "badge_bn": "চিত্র"
+    },
+    "1.5": {
+      "short": "MUX Applications & Function Generator",
+      "short_bn": "MUX-এর ব্যবহার ও Function Generator",
+      "videos": [],
+      "qs": [
+        "A5"
+      ],
+      "badge": "Design",
+      "badge_bn": "ডিজাইন"
+    },
+    "1.6": {
+      "short": "Demultiplexer",
+      "short_bn": "Demultiplexer",
+      "videos": [],
+      "qs": [
+        "A6",
+        "A7"
+      ],
+      "badge": "Diagram",
+      "badge_bn": "চিত্র"
+    },
+    "2.1": {
+      "short": "Decoder & 2-to-4 Decoder",
+      "short_bn": "Decoder ও 2-to-4 Decoder",
+      "videos": [],
+      "qs": [
+        "B1"
+      ],
+      "badge": "Diagram",
+      "badge_bn": "চিত্র"
+    },
+    "2.2": {
+      "short": "3-to-8 Decoder & Expansion",
+      "short_bn": "3-to-8 Decoder ও Expansion",
+      "videos": [],
+      "qs": [
+        "B2"
+      ],
+      "badge": "Diagram",
+      "badge_bn": "চিত্র"
+    },
+    "2.3": {
+      "short": "Decoder with NAND Gates",
+      "short_bn": "NAND gate দিয়ে Decoder",
+      "videos": [],
+      "qs": [
+        "B3"
+      ]
+    },
+    "2.4": {
+      "short": "Full Adder using Decoder",
+      "short_bn": "Decoder দিয়ে Full Adder",
+      "videos": [],
+      "qs": [
+        "B4"
+      ],
+      "badge": "Design",
+      "badge_bn": "ডিজাইন"
+    },
+    "2.5": {
+      "short": "Encoder (Octal to Binary)",
+      "short_bn": "Encoder (Octal থেকে Binary)",
+      "videos": [],
+      "qs": [
+        "B5"
+      ]
+    },
+    "2.6": {
+      "short": "Priority Encoder",
+      "short_bn": "Priority Encoder",
+      "videos": [],
+      "qs": [
+        "B6"
+      ],
+      "badge": "Design",
+      "badge_bn": "ডিজাইন"
+    },
+    "3.1": {
+      "short": "Latch & NAND Latch",
+      "short_bn": "Latch ও NAND Latch",
+      "videos": [],
+      "qs": [
+        "C1",
+        "C2"
+      ],
+      "badge": "Waveform",
+      "badge_bn": "ওয়েভফর্ম"
+    },
+    "3.2": {
+      "short": "Flip-Flop & Clock Triggering",
+      "short_bn": "Flip-Flop ও Clock Triggering",
+      "videos": [],
+      "qs": [
+        "C3"
+      ]
+    },
+    "3.3": {
+      "short": "J-K Flip-Flop",
+      "short_bn": "J-K Flip-Flop",
+      "videos": [],
+      "qs": [
+        "C4"
+      ],
+      "badge": "Waveform",
+      "badge_bn": "ওয়েভফর্ম"
+    },
+    "3.4": {
+      "short": "D Flip-Flop & D Latch",
+      "short_bn": "D Flip-Flop ও D Latch",
+      "videos": [],
+      "qs": [
+        "C5"
+      ],
+      "badge": "Waveform",
+      "badge_bn": "ওয়েভফর্ম"
+    },
+    "3.5": {
+      "short": "Data Transfer & Shift Register",
+      "short_bn": "Data Transfer ও Shift Register",
+      "videos": [],
+      "qs": [
+        "C6"
+      ]
+    },
+    "3.6": {
+      "short": "Microcomputer Application",
+      "short_bn": "Microcomputer-এ ব্যবহার",
+      "videos": [],
+      "qs": [
+        "D8"
+      ]
+    },
+    "4.1": {
+      "short": "Asynchronous (Ripple) Counter & MOD Number",
+      "short_bn": "Asynchronous (Ripple) Counter ও MOD সংখ্যা",
+      "videos": [],
+      "qs": [
+        "D1",
+        "D2",
+        "D3",
+        "D4"
+      ],
+      "badge": "Must know",
+      "badge_bn": "অবশ্যই পড়ো"
+    },
+    "4.2": {
+      "short": "Propagation Delay in Ripple Counter",
+      "short_bn": "Ripple Counter-এ Propagation Delay",
+      "videos": [],
+      "qs": [
+        "D5"
+      ]
+    },
+    "4.3": {
+      "short": "Synchronous Counter",
+      "short_bn": "Synchronous Counter",
+      "videos": [],
+      "qs": [
+        "D6"
+      ]
+    },
+    "4.4": {
+      "short": "MOD-6 Counter",
+      "short_bn": "MOD-6 Counter",
+      "videos": [],
+      "qs": [
+        "D7"
+      ],
+      "badge": "Design",
+      "badge_bn": "ডিজাইন"
+    }
+  },
+  "keyNotes": [
+    "Two small mistakes in the decoder/encoder PDF: in Table 4 (NAND decoder) the input for decimal 2 should be A1A0 = 10, not 11; and in Figure 12 the second K-map gives <b>A0</b> = E3 + E1E2′ (the PDF writes A2).",
+    "MUX: number of data inputs n = 2<sup>m</sup>, where m = number of select lines. 8 inputs need 3 select lines.",
+    "Decoder: n inputs → 2<sup>n</sup> outputs, and each output is one minterm. Encoder does the reverse: 2<sup>n</sup> inputs → n outputs.",
+    "NAND latch inputs are active-LOW: SET = RESET = 0 is the invalid state (Q = Q̄ = 1). For the NOR latch it is the opposite.",
+    "A ripple counter with N flip-flops is MOD-2<sup>N</sup>: it counts 0 to 2<sup>N</sup> − 1, and the last flip-flop's frequency is f<sub>in</sub> / 2<sup>N</sup>."
+  ],
+  "keyNotes_bn": [
+    "Decoder/encoder PDF-এ দুটো ছোট ভুল আছে: Table 4-এ (NAND decoder) দশমিক 2-এর input হবে A1A0 = 10, 11 না; আর Figure 12-এর দ্বিতীয় K-map থেকে পাওয়া যায় <b>A0</b> = E3 + E1E2′ (PDF-এ লেখা A2)।",
+    "MUX: data input-এর সংখ্যা n = 2<sup>m</sup>, যেখানে m = select line-এর সংখ্যা। ৮টা input-এর জন্য ৩টা select line লাগে।",
+    "Decoder: n টা input → 2<sup>n</sup> টা output, আর প্রতিটা output একটা করে minterm। Encoder ঠিক উল্টো কাজ করে: 2<sup>n</sup> টা input → n টা output।",
+    "NAND latch-এর input active-LOW: SET = RESET = 0 হলো অবৈধ অবস্থা (Q = Q̄ = 1)। NOR latch-এ এর উল্টো।",
+    "N টা flip-flop দিয়ে বানানো ripple counter হলো MOD-2<sup>N</sup>: এটা 0 থেকে 2<sup>N</sup> − 1 পর্যন্ত গোনে, আর শেষ flip-flop-এর frequency হয় f<sub>in</sub> / 2<sup>N</sup>।"
+  ]
+}

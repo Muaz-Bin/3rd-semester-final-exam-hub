@@ -1,0 +1,579 @@
+## D1
+
+**Asynchronous (ripple) counter:** এমন একটি counter যেখানে **শুধু প্রথম flip-flop বাইরের clock pulse পায়**, আর পরের প্রতিটি flip-flop-এর clock input হলো **আগের flip-flop-এর output**। Flip-flop গুলো একসাথে বদলায় না।
+
+**"Ripple" কেন?** Clock-এর প্রভাব ঢেউয়ের মতো একটার পর একটা flip-flop-এ ছড়িয়ে (ripple) যায়: আগে A বদলায়, তার নামা output B-কে বদলায়, B বদলায় C-কে, এভাবে।
+
+**4-bit ripple counter।** চারটি J-K flip-flop A (LSB), B, C, D (MSB)। সবার $J = K = 1$, তাই প্রতিটি flip-flop তার CLK input-এর নেগেটিভ (HIGH → LOW) edge-এ **toggle** করে। বাইরের clock শুধু A-তে যায়; $Q_A$ → B-এর CLK, $Q_B$ → C-এর CLK, $Q_C$ → D-এর CLK।
+
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 150" font-family="system-ui, 'Noto Sans Bengali', 'Nirmala UI', sans-serif" font-size="12">
+<rect x="40" y="40" width="52" height="70" rx="4" fill="#fef3c7" stroke="#92400e" stroke-width="1.6"/>
+<text x="44" y="59" font-size="11" fill="#101828">J</text>
+<text x="44" y="99" font-size="11" fill="#101828">K</text>
+<path d="M 40 70 l7 5 l-7 5" fill="none" stroke="#92400e" stroke-width="1.3"/>
+<text x="50" y="79" font-size="9" fill="#101828">CLK</text>
+<circle cx="36" cy="75" r="4" fill="#fff" stroke="#101828" stroke-width="1.4"/>
+<text x="87" y="59" font-size="13" fill="#101828" text-anchor="end" font-weight="bold">A</text>
+<text x="87" y="99" font-size="12" fill="#101828" text-anchor="end">A</text>
+<line x1="78" y1="87" x2="87" y2="87" stroke="#101828" stroke-width="1"/>
+<rect x="125" y="40" width="52" height="70" rx="4" fill="#fef3c7" stroke="#92400e" stroke-width="1.6"/>
+<text x="129" y="59" font-size="11" fill="#101828">J</text>
+<text x="129" y="99" font-size="11" fill="#101828">K</text>
+<path d="M 125 70 l7 5 l-7 5" fill="none" stroke="#92400e" stroke-width="1.3"/>
+<text x="135" y="79" font-size="9" fill="#101828">CLK</text>
+<circle cx="121" cy="75" r="4" fill="#fff" stroke="#101828" stroke-width="1.4"/>
+<text x="172" y="59" font-size="13" fill="#101828" text-anchor="end" font-weight="bold">B</text>
+<text x="172" y="99" font-size="12" fill="#101828" text-anchor="end">B</text>
+<line x1="163" y1="87" x2="172" y2="87" stroke="#101828" stroke-width="1"/>
+<rect x="210" y="40" width="52" height="70" rx="4" fill="#fef3c7" stroke="#92400e" stroke-width="1.6"/>
+<text x="214" y="59" font-size="11" fill="#101828">J</text>
+<text x="214" y="99" font-size="11" fill="#101828">K</text>
+<path d="M 210 70 l7 5 l-7 5" fill="none" stroke="#92400e" stroke-width="1.3"/>
+<text x="220" y="79" font-size="9" fill="#101828">CLK</text>
+<circle cx="206" cy="75" r="4" fill="#fff" stroke="#101828" stroke-width="1.4"/>
+<text x="257" y="59" font-size="13" fill="#101828" text-anchor="end" font-weight="bold">C</text>
+<text x="257" y="99" font-size="12" fill="#101828" text-anchor="end">C</text>
+<line x1="248" y1="87" x2="257" y2="87" stroke="#101828" stroke-width="1"/>
+<rect x="295" y="40" width="52" height="70" rx="4" fill="#fef3c7" stroke="#92400e" stroke-width="1.6"/>
+<text x="299" y="59" font-size="11" fill="#101828">J</text>
+<text x="299" y="99" font-size="11" fill="#101828">K</text>
+<path d="M 295 70 l7 5 l-7 5" fill="none" stroke="#92400e" stroke-width="1.3"/>
+<text x="305" y="79" font-size="9" fill="#101828">CLK</text>
+<circle cx="291" cy="75" r="4" fill="#fff" stroke="#101828" stroke-width="1.4"/>
+<text x="342" y="59" font-size="13" fill="#101828" text-anchor="end" font-weight="bold">D</text>
+<text x="342" y="99" font-size="12" fill="#101828" text-anchor="end">D</text>
+<line x1="333" y1="87" x2="342" y2="87" stroke="#101828" stroke-width="1"/>
+<polyline points="6,75 32,75" stroke="#101828" stroke-width="1.6" fill="none"/>
+<text x="6" y="70" font-size="10" fill="#101828">CLK</text>
+<polyline points="28,26 283,26" stroke="#101828" stroke-width="1.6" fill="none"/>
+<polyline points="28,124 283,124" stroke="#101828" stroke-width="1.6" fill="none"/>
+<text x="10" y="30" font-size="12" fill="#101828" font-weight="bold">1</text>
+<text x="10" y="128" font-size="12" fill="#101828" font-weight="bold">1</text>
+<polyline points="40,55 28,55 28,26" stroke="#101828" stroke-width="1.6" fill="none"/>
+<polyline points="40,95 28,95 28,124" stroke="#101828" stroke-width="1.6" fill="none"/>
+<polyline points="92,55 106,55 106,75 117,75" stroke="#101828" stroke-width="1.6" fill="none"/>
+<text x="99" y="51" font-size="11" fill="#101828" text-anchor="middle" font-weight="bold">A</text>
+<polyline points="125,55 113,55 113,26" stroke="#101828" stroke-width="1.6" fill="none"/>
+<polyline points="125,95 113,95 113,124" stroke="#101828" stroke-width="1.6" fill="none"/>
+<circle cx="113" cy="26" r="2.5" fill="#101828"/>
+<circle cx="113" cy="124" r="2.5" fill="#101828"/>
+<polyline points="177,55 191,55 191,75 202,75" stroke="#101828" stroke-width="1.6" fill="none"/>
+<text x="184" y="51" font-size="11" fill="#101828" text-anchor="middle" font-weight="bold">B</text>
+<polyline points="210,55 198,55 198,26" stroke="#101828" stroke-width="1.6" fill="none"/>
+<polyline points="210,95 198,95 198,124" stroke="#101828" stroke-width="1.6" fill="none"/>
+<circle cx="198" cy="26" r="2.5" fill="#101828"/>
+<circle cx="198" cy="124" r="2.5" fill="#101828"/>
+<polyline points="262,55 276,55 276,75 287,75" stroke="#101828" stroke-width="1.6" fill="none"/>
+<text x="269" y="51" font-size="11" fill="#101828" text-anchor="middle" font-weight="bold">C</text>
+<polyline points="295,55 283,55 283,26" stroke="#101828" stroke-width="1.6" fill="none"/>
+<polyline points="295,95 283,95 283,124" stroke="#101828" stroke-width="1.6" fill="none"/>
+<polyline points="347,55 369,55" stroke="#101828" stroke-width="1.6" fill="none"/>
+<text x="371" y="59" font-size="11" fill="#101828" font-weight="bold">D</text>
+<text x="66" y="144" font-size="10" fill="#101828" text-anchor="middle">LSB</text>
+<text x="321" y="144" font-size="10" fill="#101828" text-anchor="middle">MSB</text>
+<text x="190" y="144" font-size="11" fill="#101828" text-anchor="middle">সব J = K = 1 (toggle)</text>
+</svg>
+```
+
+*চিত্র: 4-bit asynchronous (ripple) counter (সবার J = K = 1)।*
+
+**কাজের ধাপ।**
+
+1. Clock-এর প্রতিটি নামা edge-এ A toggle করে।
+2. A যখন 1 → 0 হয় তখন B toggle করে; B 1 → 0 হলে C; C 1 → 0 হলে D।
+3. DCBA গোনে 0000, 0001, 0010 … 1111 (0 থেকে 15)।
+4. ১৬তম pulse-এ সব bit 0 হয়: counter **আবার 0000-তে ফেরে**। এর ১৬টি অবস্থা, তাই এটি **MOD-16** counter।
+
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 220" font-family="system-ui, 'Noto Sans Bengali', 'Nirmala UI', sans-serif" font-size="12">
+<line x1="61" y1="16" x2="61" y2="190" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="79" y1="16" x2="79" y2="190" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="97" y1="16" x2="97" y2="190" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="115" y1="16" x2="115" y2="190" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="133" y1="16" x2="133" y2="190" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="151" y1="16" x2="151" y2="190" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="169" y1="16" x2="169" y2="190" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="187" y1="16" x2="187" y2="190" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="205" y1="16" x2="205" y2="190" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="223" y1="16" x2="223" y2="190" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="241" y1="16" x2="241" y2="190" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="259" y1="16" x2="259" y2="190" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="277" y1="16" x2="277" y2="190" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="295" y1="16" x2="295" y2="190" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="313" y1="16" x2="313" y2="190" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="331" y1="16" x2="331" y2="190" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="349" y1="16" x2="349" y2="190" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="61" y="12" font-size="9" fill="#101828" text-anchor="middle">1</text>
+<text x="79" y="12" font-size="9" fill="#101828" text-anchor="middle">2</text>
+<text x="97" y="12" font-size="9" fill="#101828" text-anchor="middle">3</text>
+<text x="115" y="12" font-size="9" fill="#101828" text-anchor="middle">4</text>
+<text x="133" y="12" font-size="9" fill="#101828" text-anchor="middle">5</text>
+<text x="151" y="12" font-size="9" fill="#101828" text-anchor="middle">6</text>
+<text x="169" y="12" font-size="9" fill="#101828" text-anchor="middle">7</text>
+<text x="187" y="12" font-size="9" fill="#101828" text-anchor="middle">8</text>
+<text x="205" y="12" font-size="9" fill="#101828" text-anchor="middle">9</text>
+<text x="223" y="12" font-size="9" fill="#101828" text-anchor="middle">10</text>
+<text x="241" y="12" font-size="9" fill="#101828" text-anchor="middle">11</text>
+<text x="259" y="12" font-size="9" fill="#101828" text-anchor="middle">12</text>
+<text x="277" y="12" font-size="9" fill="#101828" text-anchor="middle">13</text>
+<text x="295" y="12" font-size="9" fill="#101828" text-anchor="middle">14</text>
+<text x="313" y="12" font-size="9" fill="#101828" text-anchor="middle">15</text>
+<text x="331" y="12" font-size="9" fill="#101828" text-anchor="middle">16</text>
+<text x="349" y="12" font-size="9" fill="#101828" text-anchor="middle">17</text>
+<text x="4" y="36" font-size="12" fill="#101828" font-weight="bold">CLK</text>
+<polyline points="52,42 52,42 52,23 61,23 61,42 70,42 70,23 79,23 79,42 88,42 88,23 97,23 97,42 106,42 106,23 115,23 115,42 124,42 124,23 133,23 133,42 142,42 142,23 151,23 151,42 160,42 160,23 169,23 169,42 178,42 178,23 187,23 187,42 196,42 196,23 205,23 205,42 214,42 214,23 223,23 223,42 232,42 232,23 241,23 241,42 250,42 250,23 259,23 259,42 268,42 268,23 277,23 277,42 286,42 286,23 295,23 295,42 304,42 304,23 313,23 313,42 322,42 322,23 331,23 331,42 340,42 340,23 349,23 349,42 358,42" fill="none" stroke="#2563eb" stroke-width="2"/>
+<text x="4" y="70" font-size="12" fill="#101828" font-weight="bold">A</text>
+<text x="4" y="82" font-size="9" fill="#475569">f/2</text>
+<polyline points="52,76 61,76 61,57 79,57 79,76 97,76 97,57 115,57 115,76 133,76 133,57 151,57 151,76 169,76 169,57 187,57 187,76 205,76 205,57 223,57 223,76 241,76 241,57 259,57 259,76 277,76 277,57 295,57 295,76 313,76 313,57 331,57 331,76 349,76 349,57 358,57" fill="none" stroke="#dc2626" stroke-width="2"/>
+<text x="4" y="104" font-size="12" fill="#101828" font-weight="bold">B</text>
+<text x="4" y="116" font-size="9" fill="#475569">f/4</text>
+<polyline points="52,110 61,110 61,110 79,110 79,91 97,91 97,91 115,91 115,110 133,110 133,110 151,110 151,91 169,91 169,91 187,91 187,110 205,110 205,110 223,110 223,91 241,91 241,91 259,91 259,110 277,110 277,110 295,110 295,91 313,91 313,91 331,91 331,110 349,110 349,110 358,110" fill="none" stroke="#dc2626" stroke-width="2"/>
+<text x="4" y="138" font-size="12" fill="#101828" font-weight="bold">C</text>
+<text x="4" y="150" font-size="9" fill="#475569">f/8</text>
+<polyline points="52,144 61,144 61,144 79,144 79,144 97,144 97,144 115,144 115,125 133,125 133,125 151,125 151,125 169,125 169,125 187,125 187,144 205,144 205,144 223,144 223,144 241,144 241,144 259,144 259,125 277,125 277,125 295,125 295,125 313,125 313,125 331,125 331,144 349,144 349,144 358,144" fill="none" stroke="#dc2626" stroke-width="2"/>
+<text x="4" y="172" font-size="12" fill="#101828" font-weight="bold">D</text>
+<text x="4" y="184" font-size="9" fill="#475569">f/16</text>
+<polyline points="52,178 61,178 61,178 79,178 79,178 97,178 97,178 115,178 115,178 133,178 133,178 151,178 151,178 169,178 169,178 187,178 187,159 205,159 205,159 223,159 223,159 241,159 241,159 259,159 259,159 277,159 277,159 295,159 295,159 313,159 313,159 331,159 331,178 349,178 349,178 358,178" fill="none" stroke="#dc2626" stroke-width="2"/>
+<text x="4" y="200" font-size="10" fill="#101828" font-weight="bold">গণনা</text>
+<text x="56.5" y="200" font-size="9" fill="#101828" text-anchor="middle">0</text>
+<text x="70" y="200" font-size="9" fill="#101828" text-anchor="middle">1</text>
+<text x="88" y="200" font-size="9" fill="#101828" text-anchor="middle">2</text>
+<text x="106" y="200" font-size="9" fill="#101828" text-anchor="middle">3</text>
+<text x="124" y="200" font-size="9" fill="#101828" text-anchor="middle">4</text>
+<text x="142" y="200" font-size="9" fill="#101828" text-anchor="middle">5</text>
+<text x="160" y="200" font-size="9" fill="#101828" text-anchor="middle">6</text>
+<text x="178" y="200" font-size="9" fill="#101828" text-anchor="middle">7</text>
+<text x="196" y="200" font-size="9" fill="#101828" text-anchor="middle">8</text>
+<text x="214" y="200" font-size="9" fill="#101828" text-anchor="middle">9</text>
+<text x="232" y="200" font-size="9" fill="#101828" text-anchor="middle">10</text>
+<text x="250" y="200" font-size="9" fill="#101828" text-anchor="middle">11</text>
+<text x="268" y="200" font-size="9" fill="#101828" text-anchor="middle">12</text>
+<text x="286" y="200" font-size="9" fill="#101828" text-anchor="middle">13</text>
+<text x="304" y="200" font-size="9" fill="#101828" text-anchor="middle">14</text>
+<text x="322" y="200" font-size="9" fill="#101828" text-anchor="middle">15</text>
+<text x="340" y="200" font-size="9" fill="#101828" text-anchor="middle">0</text>
+<text x="353.5" y="200" font-size="9" fill="#101828" text-anchor="middle">1</text>
+<text x="333" y="214" font-size="10" fill="#7c2d12" text-anchor="end">↑ ১৬তম pulse: আবার 0000</text>
+</svg>
+```
+
+*চিত্র: 4-bit ripple counter-এর waveform। A = f/2, B = f/4, C = f/8, D = f/16।*
+
+| Pulse | 0 | 1 | 2 | 3 | 4 | … | 15 | 16 |
+|---|---|---|---|---|---|---|---|---|
+| DCBA | 0000 | 0001 | 0010 | 0011 | 0100 | … | 1111 | 0000 |
+
+প্রতিটি flip-flop ফ্রিকোয়েন্সিকে 2 দিয়ে ভাগ করে, তাই counter-টি একটি **ফ্রিকোয়েন্সি ভাগকারীও** (D-তে 16 দিয়ে ভাগ)।
+
+## D2
+
+**MOD সংখ্যা:** একটি পূর্ণ চক্রে, শুরুর অবস্থায় ফেরার আগে, counter যতগুলো **আলাদা অবস্থা** পার হয়। $N$টি flip-flop-এর binary counter-এর জন্য:
+
+$$\text{MOD} = 2^N$$
+
+এটি গোনে $0$ থেকে $2^N - 1$।
+
+**প্রশ্ন (উদাহরণ 7-2)।** প্রতিটি জিনিসের জন্য একটি pulse তৈরি হয়, আর counter-কে **১০০০**টি জিনিস পর্যন্ত গুনতে হবে। দরকার সবচেয়ে ছোট $N$ যাতে $2^N \ge 1000$।
+
+| $N$ | $2^N$ | যথেষ্ট? |
+|---|---|---|
+| 9 | 512 | না (512 < 1000) |
+| 10 | 1024 | হ্যাঁ (1024 ≥ 1000) |
+
+১০টি flip-flop দিয়ে counter পৌঁছাতে পারে $1111111111_2 = 1023_{10}$ পর্যন্ত, যা ১০০০-কে ঢেকে দেয়।
+
+**উত্তর: ১০টি flip-flop লাগবে।** ১০টির বেশি দিলেও কাজ করবে, কিন্তু বাড়তিগুলো অপচয়।
+
+## D3
+
+একটি MOD-8 counter-এর $2^3 = 8$টি অবস্থা (000 থেকে 111), তাই প্রতি **৮টি pulse**-এ এটি একই অবস্থায় ফেরে।
+
+$13 = 8 + 5$। ৮টি pulse-এর পরে আবার **101**। তারপর আরও ৫টি pulse:
+
+| Pulse | 8 | 9 | 10 | 11 | 12 | 13 |
+|---|---|---|---|---|---|---|
+| অবস্থা | 101 | 110 | 111 | 000 | 001 | **010** |
+
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 280" font-family="system-ui, 'Noto Sans Bengali', 'Nirmala UI', sans-serif" font-size="12">
+<defs><marker id="d3b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#101828"/></marker></defs>
+<path d="M 211.2 48.8 Q 230.7 41.7 238.5 60.1" stroke="#101828" stroke-width="1.6" fill="none" marker-end="url(#d3b)"/>
+<path d="M 269.5 90.5 Q 288.3 99.3 280.8 117.8" stroke="#101828" stroke-width="1.6" fill="none" marker-end="url(#d3b)"/>
+<path d="M 281.2 161.2 Q 288.3 180.7 269.9 188.5" stroke="#101828" stroke-width="1.6" fill="none" marker-end="url(#d3b)"/>
+<path d="M 239.5 219.5 Q 230.7 238.3 212.2 230.8" stroke="#101828" stroke-width="1.6" fill="none" marker-end="url(#d3b)"/>
+<path d="M 168.8 231.2 Q 149.3 238.3 141.5 219.9" stroke="#101828" stroke-width="1.6" fill="none" marker-end="url(#d3b)"/>
+<path d="M 110.5 189.5 Q 91.7 180.7 99.2 162.2" stroke="#101828" stroke-width="1.6" fill="none" marker-end="url(#d3b)"/>
+<path d="M 98.8 118.8 Q 91.7 99.3 110.1 91.5" stroke="#101828" stroke-width="1.6" fill="none" marker-end="url(#d3b)"/>
+<path d="M 140.5 60.5 Q 149.3 41.7 167.8 49.2" stroke="#101828" stroke-width="1.6" fill="none" marker-end="url(#d3b)"/>
+<circle cx="190" cy="40" r="21" fill="#fef3c7" stroke="#92400e" stroke-width="1.6"/>
+<text x="190" y="44" font-size="12" fill="#101828" text-anchor="middle" font-weight="bold">000</text>
+<circle cx="260.7" cy="69.3" r="21" fill="#fef3c7" stroke="#92400e" stroke-width="1.6"/>
+<text x="260.7" y="73.3" font-size="12" fill="#101828" text-anchor="middle" font-weight="bold">001</text>
+<circle cx="290" cy="140" r="21" fill="#fef3c7" stroke="#92400e" stroke-width="1.6"/>
+<text x="290" y="144" font-size="12" fill="#101828" text-anchor="middle" font-weight="bold">010</text>
+<circle cx="260.7" cy="210.7" r="21" fill="#fef3c7" stroke="#92400e" stroke-width="1.6"/>
+<text x="260.7" y="214.7" font-size="12" fill="#101828" text-anchor="middle" font-weight="bold">011</text>
+<circle cx="190" cy="240" r="21" fill="#fef3c7" stroke="#92400e" stroke-width="1.6"/>
+<text x="190" y="244" font-size="12" fill="#101828" text-anchor="middle" font-weight="bold">100</text>
+<circle cx="119.3" cy="210.7" r="21" fill="#fef3c7" stroke="#92400e" stroke-width="1.6"/>
+<text x="119.3" y="214.7" font-size="12" fill="#101828" text-anchor="middle" font-weight="bold">101</text>
+<circle cx="90" cy="140" r="21" fill="#fef3c7" stroke="#92400e" stroke-width="1.6"/>
+<text x="90" y="144" font-size="12" fill="#101828" text-anchor="middle" font-weight="bold">110</text>
+<circle cx="119.3" cy="69.3" r="21" fill="#fef3c7" stroke="#92400e" stroke-width="1.6"/>
+<text x="119.3" y="73.3" font-size="12" fill="#101828" text-anchor="middle" font-weight="bold">111</text>
+<text x="190" y="136" font-size="14" fill="#101828" text-anchor="middle" font-weight="bold">MOD-8</text>
+<text x="190" y="154" font-size="10" fill="#101828" text-anchor="middle">১টি তীর = ১টি clock pulse</text>
+</svg>
+```
+
+*চিত্র: MOD-8 counter-এর অবস্থা-পরিবর্তন চিত্র; একবার পুরো ঘোরো (৮টি তীর), তারপর আরও ৫টি তীর।*
+
+যাচাই: $(5 + 13) \bmod 8 = 18 \bmod 8 = 2 = 010_2$।
+
+**উত্তর: 010।**
+
+## D4
+
+একটি ripple (binary) counter-এ ছয়টি flip-flop ($Q_5 \dots Q_0$) (উদাহরণ 5-15)।
+
+**(ক) MOD সংখ্যা** $= 2^N = 2^6 = 64$।
+
+**(খ) শেষ flip-flop-এর ফ্রিকোয়েন্সি।** প্রতিটি flip-flop 2 দিয়ে ভাগ করে, তাই শেষটি MOD সংখ্যা দিয়ে ভাগ করে:
+
+$$f(Q_5) = \frac{1\text{ MHz}}{64} = 15.625\text{ kHz}$$
+
+**(গ) গণনার অবস্থার সীমা:** $000000_2$ থেকে $111111_2$, অর্থাৎ decimal-এ **0 থেকে 63**, মোট ৬৪টি অবস্থা (MOD সংখ্যার সমান)।
+
+**(ঘ) 000000 থেকে ১২৯টি pulse-এর পরের অবস্থা।** প্রতি ৬৪টি pulse-এ counter 000000-তে ফেরে।
+
+$129 = 2 \times 64 + 1$
+
+১২৮টি pulse-এর পরে আবার 000000; ১২৯তম pulse দেয় **000001**।
+
+| | উত্তর |
+|---|---|
+| MOD | 64 |
+| $f(Q_5)$ | 15.625 kHz |
+| সীমা | 0 – 63 (000000 – 111111) |
+| ১২৯টি pulse-এর পরে | 000001 |
+
+## D5
+
+**Propagation delay ($t_{pd}$)** হলো clock edge-এর পরে flip-flop-এর output বদলাতে যে সময় লাগে।
+
+**Ripple counter-এ সমস্যা।** প্রতিটি flip-flop **আগেরটির output** দিয়ে clock পায়, তাই আগেরটি শেষ না করা পর্যন্ত সে শুরু করতে পারে না। Delay গুলো **যোগ হয়**:
+
+- ১ম flip-flop বদলায় clock edge-এর $t_{pd}$ পরে,
+- ২য় flip-flop বদলায় edge-এর $2 t_{pd}$ পরে,
+- $N$তম flip-flop বদলায় edge-এর $N \times t_{pd}$ পরে।
+
+প্রভাব:
+
+1. পরিবর্তন ছড়ানোর সময় **ভুল (ক্ষণস্থায়ী) অবস্থা**, যেমন 011 → 010 → 000 → 100। ঠিক তখন কোনো circuit গণনা পড়লে ভুল output দিতে পারে।
+2. **গতির সীমা:** পরের pulse-এর আগে সব flip-flop স্থির হতে হবে, তাই $T_{clock} > N \times t_{pd}$, অর্থাৎ $f_{max} < 1/(N t_{pd})$। Flip-flop বেশি → counter ধীর।
+
+**হিসাব (চিত্র 7-4):** 3-bit ripple counter, $t_{pd} = 50$ ns, $T = 1000$ ns।
+
+| Flip-flop | Clock edge-এর পরে delay |
+|---|---|
+| A (১ম) | $1 \times 50 = 50$ ns |
+| B (২য়) | $2 \times 50 = 100$ ns |
+| C (৩য়) | $3 \times 50 = 150$ ns |
+
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 228" font-family="system-ui, 'Noto Sans Bengali', 'Nirmala UI', sans-serif" font-size="12">
+<rect x="87" y="20" width="9" height="184" fill="#fde68a" opacity="0.6"/>
+<rect x="161" y="20" width="18" height="184" fill="#fde68a" opacity="0.6"/>
+<rect x="235" y="20" width="9" height="184" fill="#fde68a" opacity="0.6"/>
+<rect x="309" y="20" width="27" height="184" fill="#fde68a" opacity="0.6"/>
+<line x1="87" y1="16" x2="87" y2="206" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="161" y1="16" x2="161" y2="206" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="235" y1="16" x2="235" y2="206" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="309" y1="16" x2="309" y2="206" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="87" y="12" font-size="10" fill="#101828" text-anchor="middle">#1</text>
+<text x="161" y="12" font-size="10" fill="#101828" text-anchor="middle">#2</text>
+<text x="235" y="12" font-size="10" fill="#101828" text-anchor="middle">#3</text>
+<text x="309" y="12" font-size="10" fill="#101828" text-anchor="middle">#4</text>
+<text x="4" y="40" font-size="12" fill="#101828" font-weight="bold">CLK</text>
+<polyline points="50,46 50,46 50,27 87,27 87,46 124,46 124,27 161,27 161,46 198,46 198,27 235,27 235,46 272,46 272,27 309,27 309,46 360,46" fill="none" stroke="#2563eb" stroke-width="2"/>
+<text x="4" y="86" font-size="12" fill="#101828" font-weight="bold">A</text>
+<polyline points="50,92 96,92 96,73 170,73 170,92 244,92 244,73 318,73 318,92 360,92" fill="none" stroke="#dc2626" stroke-width="2"/>
+<text x="4" y="132" font-size="12" fill="#101828" font-weight="bold">B</text>
+<polyline points="50,138 105,138 105,138 179,138 179,119 253,119 253,119 327,119 327,138 360,138" fill="none" stroke="#dc2626" stroke-width="2"/>
+<text x="4" y="178" font-size="12" fill="#101828" font-weight="bold">C</text>
+<polyline points="50,184 114,184 114,184 188,184 188,184 262,184 262,184 336,184 336,165 360,165" fill="none" stroke="#dc2626" stroke-width="2"/>
+<text x="99" y="108" font-size="10" fill="#7c2d12">50 ns</text>
+<text x="182" y="154" font-size="10" fill="#7c2d12">100 ns</text>
+<text x="339" y="200" font-size="10" fill="#7c2d12">150 ns</text>
+<polyline points="87,58 161,58" stroke="#101828" stroke-width="1.6" fill="none"/>
+<text x="124" y="55" font-size="10" fill="#101828" text-anchor="middle">T = 1000 ns</text>
+<text x="190" y="220" font-size="10" fill="#475569" text-anchor="middle">(দেখার সুবিধার জন্য delay বড় করে আঁকা)</text>
+</svg>
+```
+
+*চিত্র: 3-bit ripple counter-এর waveform, যেখানে 50, 100 আর 150 ns delay দেখা যাচ্ছে (pulse #4-এ C সবার শেষে বদলায়)।*
+
+**উত্তর: তৃতীয় flip-flop clock edge-এর 150 ns পরে বদলায়।** যেহেতু $150 \text{ ns} < T = 1000$ ns, এই clock-এ counter ঠিকঠাক কাজ করে।
+
+## D6
+
+| Synchronous counter | Asynchronous (ripple) counter |
+|---|---|
+| প্রতিটি flip-flop **একই clock দিয়ে একই সময়ে** চালু হয়। | **শুধু প্রথম** flip-flop বাইরের clock পায়; তার output পরের flip-flop-এর clock। |
+| সব flip-flop clock-এর তালে **একসাথে** অবস্থা বদলায়। | Flip-flop গুলো একই clock দিয়ে চলে **না**, তাই একটার পর একটা বদলায়। |
+| **অনেক বেশি** clock ফ্রিকোয়েন্সিতে কাজ করে। | Synchronous counter-এর চেয়ে **ধীর**। |
+| অবস্থা বাড়লে ডিজাইনে **বেশি logic** (AND gate) লাগে। | অবস্থা অনেক হলেও logic circuit **খুব সরল**। |
+| Propagation delay জমে **না**। | এক flip-flop থেকে পরেরটায় propagation delay **যোগ হয়** ($N t_{pd}$)। |
+
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 250" font-family="system-ui, 'Noto Sans Bengali', 'Nirmala UI', sans-serif" font-size="12">
+<rect x="45" y="120" width="52" height="70" rx="4" fill="#fef3c7" stroke="#92400e" stroke-width="1.6"/>
+<text x="49" y="139" font-size="11" fill="#101828">J</text>
+<text x="49" y="179" font-size="11" fill="#101828">K</text>
+<path d="M 45 150 l7 5 l-7 5" fill="none" stroke="#92400e" stroke-width="1.3"/>
+<text x="55" y="159" font-size="9" fill="#101828">CLK</text>
+<circle cx="41" cy="155" r="4" fill="#fff" stroke="#101828" stroke-width="1.4"/>
+<text x="92" y="139" font-size="13" fill="#101828" text-anchor="end" font-weight="bold">A</text>
+<text x="92" y="179" font-size="12" fill="#101828" text-anchor="end">A</text>
+<line x1="83" y1="167" x2="92" y2="167" stroke="#101828" stroke-width="1"/>
+<polyline points="45,135 33,135 33,175 45,175" stroke="#101828" stroke-width="1.6" fill="none"/>
+<circle cx="33" cy="135" r="2.5" fill="#101828"/>
+<polyline points="23,222 23,155 37,155" stroke="#101828" stroke-width="1.6" fill="none"/>
+<circle cx="23" cy="222" r="2.5" fill="#101828"/>
+<rect x="130" y="120" width="52" height="70" rx="4" fill="#fef3c7" stroke="#92400e" stroke-width="1.6"/>
+<text x="134" y="139" font-size="11" fill="#101828">J</text>
+<text x="134" y="179" font-size="11" fill="#101828">K</text>
+<path d="M 130 150 l7 5 l-7 5" fill="none" stroke="#92400e" stroke-width="1.3"/>
+<text x="140" y="159" font-size="9" fill="#101828">CLK</text>
+<circle cx="126" cy="155" r="4" fill="#fff" stroke="#101828" stroke-width="1.4"/>
+<text x="177" y="139" font-size="13" fill="#101828" text-anchor="end" font-weight="bold">B</text>
+<text x="177" y="179" font-size="12" fill="#101828" text-anchor="end">B</text>
+<line x1="168" y1="167" x2="177" y2="167" stroke="#101828" stroke-width="1"/>
+<polyline points="130,135 118,135 118,175 130,175" stroke="#101828" stroke-width="1.6" fill="none"/>
+<circle cx="118" cy="135" r="2.5" fill="#101828"/>
+<polyline points="108,222 108,155 122,155" stroke="#101828" stroke-width="1.6" fill="none"/>
+<circle cx="108" cy="222" r="2.5" fill="#101828"/>
+<rect x="215" y="120" width="52" height="70" rx="4" fill="#fef3c7" stroke="#92400e" stroke-width="1.6"/>
+<text x="219" y="139" font-size="11" fill="#101828">J</text>
+<text x="219" y="179" font-size="11" fill="#101828">K</text>
+<path d="M 215 150 l7 5 l-7 5" fill="none" stroke="#92400e" stroke-width="1.3"/>
+<text x="225" y="159" font-size="9" fill="#101828">CLK</text>
+<circle cx="211" cy="155" r="4" fill="#fff" stroke="#101828" stroke-width="1.4"/>
+<text x="262" y="139" font-size="13" fill="#101828" text-anchor="end" font-weight="bold">C</text>
+<text x="262" y="179" font-size="12" fill="#101828" text-anchor="end">C</text>
+<line x1="253" y1="167" x2="262" y2="167" stroke="#101828" stroke-width="1"/>
+<polyline points="215,135 203,135 203,175 215,175" stroke="#101828" stroke-width="1.6" fill="none"/>
+<circle cx="203" cy="135" r="2.5" fill="#101828"/>
+<polyline points="193,222 193,155 207,155" stroke="#101828" stroke-width="1.6" fill="none"/>
+<circle cx="193" cy="222" r="2.5" fill="#101828"/>
+<rect x="300" y="120" width="52" height="70" rx="4" fill="#fef3c7" stroke="#92400e" stroke-width="1.6"/>
+<text x="304" y="139" font-size="11" fill="#101828">J</text>
+<text x="304" y="179" font-size="11" fill="#101828">K</text>
+<path d="M 300 150 l7 5 l-7 5" fill="none" stroke="#92400e" stroke-width="1.3"/>
+<text x="310" y="159" font-size="9" fill="#101828">CLK</text>
+<circle cx="296" cy="155" r="4" fill="#fff" stroke="#101828" stroke-width="1.4"/>
+<text x="347" y="139" font-size="13" fill="#101828" text-anchor="end" font-weight="bold">D</text>
+<text x="347" y="179" font-size="12" fill="#101828" text-anchor="end">D</text>
+<line x1="338" y1="167" x2="347" y2="167" stroke="#101828" stroke-width="1"/>
+<polyline points="300,135 288,135 288,175 300,175" stroke="#101828" stroke-width="1.6" fill="none"/>
+<circle cx="288" cy="135" r="2.5" fill="#101828"/>
+<polyline points="278,222 278,155 292,155" stroke="#101828" stroke-width="1.6" fill="none"/>
+<circle cx="278" cy="222" r="2.5" fill="#101828"/>
+<polyline points="6,222 278,222" stroke="#101828" stroke-width="1.6" fill="none"/>
+<text x="4" y="235" font-size="10" fill="#101828">CLK</text>
+<polyline points="33,135 33,116" stroke="#101828" stroke-width="1.6" fill="none"/>
+<text x="33" y="113" font-size="12" fill="#101828" text-anchor="middle" font-weight="bold">1</text>
+<polyline points="97,135 118,135" stroke="#101828" stroke-width="1.6" fill="none"/>
+<circle cx="107" cy="135" r="2.5" fill="#101828"/>
+<polyline points="107,135 107,30 229,30" stroke="#101828" stroke-width="1.6" fill="none"/>
+<text x="103" y="34" font-size="11" fill="#101828" text-anchor="end" font-weight="bold">A</text>
+<path d="M 150 80 h18 a15 15 0 0 1 0 30 h-18 z" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.6"/>
+<circle cx="140" cy="30" r="2.5" fill="#101828"/>
+<polyline points="140,30 140,88 150,88" stroke="#101828" stroke-width="1.6" fill="none"/>
+<polyline points="182,135 189,135 189,45 144,45 144,102 150,102" stroke="#101828" stroke-width="1.6" fill="none"/>
+<circle cx="189" cy="45" r="2.5" fill="#101828"/>
+<polyline points="189,45 225,45 225,95 235,95" stroke="#101828" stroke-width="1.6" fill="none"/>
+<text x="193" y="58" font-size="11" fill="#101828" font-weight="bold">B</text>
+<polyline points="183,95 203,95 203,135" stroke="#101828" stroke-width="1.6" fill="none"/>
+<text x="186" y="90" font-size="10" fill="#101828">AB</text>
+<path d="M 235 80 h18 a15 15 0 0 1 0 30 h-18 z" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.6"/>
+<polyline points="229,30 229,86 235,86" stroke="#101828" stroke-width="1.6" fill="none"/>
+<polyline points="267,135 274,135 274,118 230,118 230,104 235,104" stroke="#101828" stroke-width="1.6" fill="none"/>
+<text x="278" y="128" font-size="11" fill="#101828" font-weight="bold">C</text>
+<polyline points="268,95 288,95 288,135" stroke="#101828" stroke-width="1.6" fill="none"/>
+<text x="270" y="90" font-size="10" fill="#101828">ABC</text>
+<polyline points="352,135 372,135" stroke="#101828" stroke-width="1.6" fill="none"/>
+<text x="360" y="129" font-size="11" fill="#101828" font-weight="bold">D</text>
+<text x="200" y="242" font-size="10" fill="#475569" text-anchor="middle">একই clock একসাথে সব flip-flop-এ যায়</text>
+</svg>
+```
+
+*চিত্র: Synchronous MOD-16 counter: একটি সাধারণ clock; $J = K$ = 1, A, AB, ABC। বিন্দু ছাড়া যে তার একে অপরকে কাটে, সেগুলো যুক্ত নয়।*
+
+**ব্যবহার।**
+
+- *Synchronous counter:* (১) অ্যালার্ম ঘড়ি, (২) এসি-র টাইমার / ক্যামেরার সেলফ-টাইমার; এ ছাড়া গাড়ির ইন্ডিকেটর বাতি আর পার্কিং নিয়ন্ত্রণ।
+- *Asynchronous counter:* (১) ফ্রিকোয়েন্সি ভাগ করা (N দিয়ে ভাগ), (২) কম শক্তি ও কম নয়েজের circuit; এ ছাড়া asynchronous ডেকেড counter, রিং আর জনসন counter।
+
+## D7
+
+**ধারণা।** একটি 3-bit ripple counter গোনে 000 → 111 (MOD-8)। একে MOD-6 (000 → 101) বানাতে **গণনা 6 = 110 হওয়ামাত্র সব flip-flop ক্লিয়ার করে দিই**।
+
+**ডিজাইনের ধাপ।**
+
+1. Flip-flop সংখ্যা: $2^3 = 8 \ge 6$ → ৩টি J-K flip-flop A, B, C, $J = K = 1$, ripple আকারে।
+2. যে অবস্থা ক্লিয়ার করতে হবে: $6 = 110$ → C = 1, B = 1 (A = 0)।
+3. **B আর C একটি NAND gate-এ** দাও। তার output যায় তিনটি flip-flop-এর active-LOW $\overline{CLR}$-এ।
+4. (000–110-এর মধ্যে) শুধু 110-তেই B = C = 1, তাই শুধু তখনই NAND output LOW হয়।
+
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 215" font-family="system-ui, 'Noto Sans Bengali', 'Nirmala UI', sans-serif" font-size="12">
+<rect x="50" y="40" width="52" height="70" rx="4" fill="#fef3c7" stroke="#92400e" stroke-width="1.6"/>
+<text x="54" y="59" font-size="11" fill="#101828">J</text>
+<text x="54" y="99" font-size="11" fill="#101828">K</text>
+<path d="M 50 70 l7 5 l-7 5" fill="none" stroke="#92400e" stroke-width="1.3"/>
+<text x="60" y="79" font-size="9" fill="#101828">CLK</text>
+<circle cx="46" cy="75" r="4" fill="#fff" stroke="#101828" stroke-width="1.4"/>
+<text x="97" y="59" font-size="13" fill="#101828" text-anchor="end" font-weight="bold">A</text>
+<text x="97" y="99" font-size="12" fill="#101828" text-anchor="end">A</text>
+<line x1="88" y1="87" x2="97" y2="87" stroke="#101828" stroke-width="1"/>
+<text x="76" y="105" font-size="9" fill="#101828" text-anchor="middle">CLR</text>
+<line x1="67" y1="95" x2="85" y2="95" stroke="#101828" stroke-width="1"/>
+<circle cx="76" cy="113.5" r="3.5" fill="#fff" stroke="#101828" stroke-width="1.4"/>
+<polyline points="50,55 36,55" stroke="#101828" stroke-width="1.6" fill="none"/>
+<text x="33" y="59" font-size="11" fill="#101828" text-anchor="end" font-weight="bold">1</text>
+<polyline points="50,95 36,95" stroke="#101828" stroke-width="1.6" fill="none"/>
+<text x="33" y="99" font-size="11" fill="#101828" text-anchor="end" font-weight="bold">1</text>
+<polyline points="102,55 120,55 120,75 147,75" stroke="#101828" stroke-width="1.6" fill="none"/>
+<text x="111" y="51" font-size="11" fill="#101828" text-anchor="middle" font-weight="bold">A</text>
+<polyline points="76,117 76,132" stroke="#101828" stroke-width="1.6" fill="none"/>
+<rect x="155" y="40" width="52" height="70" rx="4" fill="#fef3c7" stroke="#92400e" stroke-width="1.6"/>
+<text x="159" y="59" font-size="11" fill="#101828">J</text>
+<text x="159" y="99" font-size="11" fill="#101828">K</text>
+<path d="M 155 70 l7 5 l-7 5" fill="none" stroke="#92400e" stroke-width="1.3"/>
+<text x="165" y="79" font-size="9" fill="#101828">CLK</text>
+<circle cx="151" cy="75" r="4" fill="#fff" stroke="#101828" stroke-width="1.4"/>
+<text x="202" y="59" font-size="13" fill="#101828" text-anchor="end" font-weight="bold">B</text>
+<text x="202" y="99" font-size="12" fill="#101828" text-anchor="end">B</text>
+<line x1="193" y1="87" x2="202" y2="87" stroke="#101828" stroke-width="1"/>
+<text x="181" y="105" font-size="9" fill="#101828" text-anchor="middle">CLR</text>
+<line x1="172" y1="95" x2="190" y2="95" stroke="#101828" stroke-width="1"/>
+<circle cx="181" cy="113.5" r="3.5" fill="#fff" stroke="#101828" stroke-width="1.4"/>
+<polyline points="155,55 141,55" stroke="#101828" stroke-width="1.6" fill="none"/>
+<text x="138" y="59" font-size="11" fill="#101828" text-anchor="end" font-weight="bold">1</text>
+<polyline points="155,95 141,95" stroke="#101828" stroke-width="1.6" fill="none"/>
+<text x="138" y="99" font-size="11" fill="#101828" text-anchor="end" font-weight="bold">1</text>
+<polyline points="207,55 225,55 225,75 252,75" stroke="#101828" stroke-width="1.6" fill="none"/>
+<text x="216" y="51" font-size="11" fill="#101828" text-anchor="middle" font-weight="bold">B</text>
+<polyline points="181,117 181,132" stroke="#101828" stroke-width="1.6" fill="none"/>
+<circle cx="181" cy="132" r="2.5" fill="#101828"/>
+<rect x="260" y="40" width="52" height="70" rx="4" fill="#fef3c7" stroke="#92400e" stroke-width="1.6"/>
+<text x="264" y="59" font-size="11" fill="#101828">J</text>
+<text x="264" y="99" font-size="11" fill="#101828">K</text>
+<path d="M 260 70 l7 5 l-7 5" fill="none" stroke="#92400e" stroke-width="1.3"/>
+<text x="270" y="79" font-size="9" fill="#101828">CLK</text>
+<circle cx="256" cy="75" r="4" fill="#fff" stroke="#101828" stroke-width="1.4"/>
+<text x="307" y="59" font-size="13" fill="#101828" text-anchor="end" font-weight="bold">C</text>
+<text x="307" y="99" font-size="12" fill="#101828" text-anchor="end">C</text>
+<line x1="298" y1="87" x2="307" y2="87" stroke="#101828" stroke-width="1"/>
+<text x="286" y="105" font-size="9" fill="#101828" text-anchor="middle">CLR</text>
+<line x1="277" y1="95" x2="295" y2="95" stroke="#101828" stroke-width="1"/>
+<circle cx="286" cy="113.5" r="3.5" fill="#fff" stroke="#101828" stroke-width="1.4"/>
+<polyline points="260,55 246,55" stroke="#101828" stroke-width="1.6" fill="none"/>
+<text x="243" y="59" font-size="11" fill="#101828" text-anchor="end" font-weight="bold">1</text>
+<polyline points="260,95 246,95" stroke="#101828" stroke-width="1.6" fill="none"/>
+<text x="243" y="99" font-size="11" fill="#101828" text-anchor="end" font-weight="bold">1</text>
+<polyline points="312,55 340,55" stroke="#101828" stroke-width="1.6" fill="none"/>
+<text x="342" y="59" font-size="11" fill="#101828" font-weight="bold">C</text>
+<polyline points="286,117 286,132" stroke="#101828" stroke-width="1.6" fill="none"/>
+<circle cx="286" cy="132" r="2.5" fill="#101828"/>
+<polyline points="6,75 42,75" stroke="#101828" stroke-width="1.6" fill="none"/>
+<text x="6" y="70" font-size="10" fill="#101828">CLK</text>
+<polyline points="76,132 286,132" stroke="#101828" stroke-width="1.6" fill="none"/>
+<path d="M 150 150 h18 a15 15 0 0 1 0 30 h-18 z" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.6"/>
+<circle cx="186.5" cy="165" r="3.5" fill="#fff" stroke="#1e3a8a" stroke-width="1.6"/>
+<polyline points="128,158 150,158" stroke="#101828" stroke-width="1.6" fill="none"/>
+<polyline points="128,172 150,172" stroke="#101828" stroke-width="1.6" fill="none"/>
+<circle cx="128" cy="158" r="2.5" fill="#101828"/>
+<circle cx="128" cy="172" r="2.5" fill="#101828"/>
+<text x="123" y="162" font-size="11" fill="#101828" text-anchor="end" font-weight="bold">B</text>
+<text x="123" y="176" font-size="11" fill="#101828" text-anchor="end" font-weight="bold">C</text>
+<polyline points="190,165 220,165 220,132" stroke="#101828" stroke-width="1.6" fill="none"/>
+<circle cx="220" cy="132" r="2.5" fill="#101828"/>
+<text x="224" y="162" font-size="10" fill="#101828">NAND = CLR</text>
+<text x="190" y="205" font-size="10" fill="#475569" text-anchor="middle">CBA = 110 হলেই NAND = 0 → সব flip-flop 000-তে clear</text>
+</svg>
+```
+
+*চিত্র: NAND(B, C) দিয়ে একটি MOD-8 ripple counter ক্লিয়ার করে বানানো MOD-6 counter।*
+
+**গণনার ক্রম।**
+
+| Pulse | C B A | NAND |
+|---|---|---|
+| 0 | 0 0 0 | 1 |
+| 1 | 0 0 1 | 1 |
+| 2 | 0 1 0 | 1 |
+| 3 | 0 1 1 | 1 |
+| 4 | 1 0 0 | 1 |
+| 5 | 1 0 1 | 1 |
+| 6 | 1 1 0 → 0 0 0 | 0 (মুহূর্তের জন্য) → 1 |
+
+৬ নম্বর pulse-এ counter মাত্র কয়েক ns-এর জন্য **110**-এ যায় (counter ক্লিয়ার করার জন্য দরকারি ক্ষণস্থায়ী অবস্থা); NAND = 0 হয়ে সেটাকে **000**-তে ক্লিয়ার করে, তারপর NAND আবার 1 হয় আর চক্র চলতে থাকে। স্থির অবস্থা ৬টি → **MOD-6**।
+
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 212" font-family="system-ui, 'Noto Sans Bengali', 'Nirmala UI', sans-serif" font-size="12">
+<line x1="64" y1="16" x2="64" y2="188" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="88" y1="16" x2="88" y2="188" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="112" y1="16" x2="112" y2="188" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="136" y1="16" x2="136" y2="188" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="160" y1="16" x2="160" y2="188" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="184" y1="16" x2="184" y2="188" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="208" y1="16" x2="208" y2="188" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="232" y1="16" x2="232" y2="188" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="256" y1="16" x2="256" y2="188" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="280" y1="16" x2="280" y2="188" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="304" y1="16" x2="304" y2="188" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="328" y1="16" x2="328" y2="188" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="64" y="12" font-size="9" fill="#101828" text-anchor="middle">1</text>
+<text x="88" y="12" font-size="9" fill="#101828" text-anchor="middle">2</text>
+<text x="112" y="12" font-size="9" fill="#101828" text-anchor="middle">3</text>
+<text x="136" y="12" font-size="9" fill="#101828" text-anchor="middle">4</text>
+<text x="160" y="12" font-size="9" fill="#101828" text-anchor="middle">5</text>
+<text x="184" y="12" font-size="9" fill="#101828" text-anchor="middle">6</text>
+<text x="208" y="12" font-size="9" fill="#101828" text-anchor="middle">7</text>
+<text x="232" y="12" font-size="9" fill="#101828" text-anchor="middle">8</text>
+<text x="256" y="12" font-size="9" fill="#101828" text-anchor="middle">9</text>
+<text x="280" y="12" font-size="9" fill="#101828" text-anchor="middle">10</text>
+<text x="304" y="12" font-size="9" fill="#101828" text-anchor="middle">11</text>
+<text x="328" y="12" font-size="9" fill="#101828" text-anchor="middle">12</text>
+<text x="4" y="36" font-size="12" fill="#101828" font-weight="bold">CLK</text>
+<polyline points="52,42 52,42 52,23 64,23 64,42 76,42 76,23 88,23 88,42 100,42 100,23 112,23 112,42 124,42 124,23 136,23 136,42 148,42 148,23 160,23 160,42 172,42 172,23 184,23 184,42 196,42 196,23 208,23 208,42 220,42 220,23 232,23 232,42 244,42 244,23 256,23 256,42 268,42 268,23 280,23 280,42 292,42 292,23 304,23 304,42 316,42 316,23 328,23 328,42 348,42" fill="none" stroke="#2563eb" stroke-width="2"/>
+<text x="4" y="70" font-size="12" fill="#101828" font-weight="bold">A</text>
+<polyline points="52,76 64,76 64,57 88,57 88,76 112,76 112,57 136,57 136,76 160,76 160,57 184,57 184,76 187,76 187,76 208,76 208,57 232,57 232,76 256,76 256,57 280,57 280,76 304,76 304,57 328,57 328,76 331,76 331,76 348,76" fill="none" stroke="#dc2626" stroke-width="2"/>
+<text x="4" y="104" font-size="12" fill="#101828" font-weight="bold">B</text>
+<polyline points="52,110 64,110 64,110 88,110 88,91 112,91 112,91 136,91 136,110 160,110 160,110 184,110 184,91 187,91 187,110 208,110 208,110 232,110 232,91 256,91 256,91 280,91 280,110 304,110 304,110 328,110 328,91 331,91 331,110 348,110" fill="none" stroke="#dc2626" stroke-width="2"/>
+<text x="4" y="138" font-size="12" fill="#101828" font-weight="bold">C</text>
+<polyline points="52,144 64,144 64,144 88,144 88,144 112,144 112,144 136,144 136,125 160,125 160,125 184,125 184,125 187,125 187,144 208,144 208,144 232,144 232,144 256,144 256,144 280,144 280,125 304,125 304,125 328,125 328,125 331,125 331,144 348,144" fill="none" stroke="#dc2626" stroke-width="2"/>
+<text x="4" y="172" font-size="12" fill="#101828" font-weight="bold">NAND</text>
+<polyline points="52,159 184,159 184,178 187,178 187,159 328,159 328,178 331,178 331,159 348,159" fill="none" stroke="#16a34a" stroke-width="2"/>
+<text x="4" y="192" font-size="10" fill="#101828" font-weight="bold">গণনা</text>
+<text x="58" y="192" font-size="9" fill="#101828" text-anchor="middle">0</text>
+<text x="76" y="192" font-size="9" fill="#101828" text-anchor="middle">1</text>
+<text x="100" y="192" font-size="9" fill="#101828" text-anchor="middle">2</text>
+<text x="124" y="192" font-size="9" fill="#101828" text-anchor="middle">3</text>
+<text x="148" y="192" font-size="9" fill="#101828" text-anchor="middle">4</text>
+<text x="172" y="192" font-size="9" fill="#101828" text-anchor="middle">5</text>
+<text x="196" y="192" font-size="9" fill="#101828" text-anchor="middle">0</text>
+<text x="220" y="192" font-size="9" fill="#101828" text-anchor="middle">1</text>
+<text x="244" y="192" font-size="9" fill="#101828" text-anchor="middle">2</text>
+<text x="268" y="192" font-size="9" fill="#101828" text-anchor="middle">3</text>
+<text x="292" y="192" font-size="9" fill="#101828" text-anchor="middle">4</text>
+<text x="316" y="192" font-size="9" fill="#101828" text-anchor="middle">5</text>
+<text x="338" y="192" font-size="9" fill="#101828" text-anchor="middle">0</text>
+<text x="184" y="206" font-size="10" fill="#7c2d12" text-anchor="middle">↑ 110 থাকে মাত্র কয়েক ns</text>
+</svg>
+```
+
+*চিত্র: MOD-6 waveform; ৬ আর ১২ নম্বর pulse-এ B-তে সরু খাড়া দাগ আর NAND output-এ নিচের দিকে খাড়া দাগ দেখা যায়।*
