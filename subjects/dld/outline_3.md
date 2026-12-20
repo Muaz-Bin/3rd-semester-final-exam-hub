@@ -144,8 +144,8 @@ The J-K flip-flop is the "all-rounder" flip-flop. J works like **SET**, K works 
 | k | 1 | 1 | Toggle | 1 |
 
 **Internal circuit (Fig 5-25).** It has three parts:
-1. **Edge detector** — turns each PGT of CLK into a very narrow spike **CLK\*** (a few nanoseconds wide). So the FF is "open" only for that instant.
-2. **Pulse-steering circuit (NAND 1 and 2)** — NAND 1 gets J, CLK\* and $\overline{Q}$; NAND 2 gets K, CLK\* and Q. They send the spike to $\overline{SET}$ or to $\overline{RESET}$ of the latch.
+1. **Edge detector** — turns each PGT of CLK into a very narrow spike **$\text{CLK}^*$** (a few nanoseconds wide). So the FF is "open" only for that instant.
+2. **Pulse-steering circuit (NAND 1 and 2)** — NAND 1 gets J, $\text{CLK}^*$ and $\overline{Q}$; NAND 2 gets K, $\text{CLK}^*$ and Q. They send the spike to $\overline{SET}$ or to $\overline{RESET}$ of the latch.
 3. **NAND latch (gates 3 and 4)** — stores the bit.
 
 ```svg

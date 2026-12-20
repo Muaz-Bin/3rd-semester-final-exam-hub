@@ -34,7 +34,7 @@
 
 **Q6.** Valid output V সহ একটি 4-to-2 priority encoder ডিজাইন করো: truth table, K-map, Boolean expression আর circuit। [5]
 
-## MOCK TEST — SET C (Latch ও flip-flop)
+## MOCK TEST — SET C (Latch ও flip-flop · 🚫 স্যার বাদ দিয়েছেন)
 
 একই সময়-অক্ষে waveform আঁকো, প্রতিটা clock edge-এ ড্যাশ রেখা দাও।
 

@@ -96,8 +96,8 @@ Function table used: both inputs HIGH → hold; only $\overline{SET}$ LOW → Q 
 ```
 *Figure: Edge detector + pulse-steering NANDs (1, 2) + NAND latch (3, 4).*
 
-1. The **edge detector** converts each PGT of CLK into a very narrow spike CLK\*.
-2. **NAND 1** gets J, CLK\* and $\overline{Q}$; **NAND 2** gets K, CLK\* and Q. They steer the spike to $\overline{SET}$ or $\overline{RESET}$.
+1. The **edge detector** converts each PGT of CLK into a very narrow spike $\text{CLK}^*$.
+2. **NAND 1** gets J, $\text{CLK}^*$ and $\overline{Q}$; **NAND 2** gets K, $\text{CLK}^*$ and Q. They steer the spike to $\overline{SET}$ or $\overline{RESET}$.
 3. The **NAND latch** (3, 4) stores the result.
 4. **Toggle:** with J = K = 1, if Q = 0 only NAND 1 is enabled (by $\overline{Q} = 1$) → latch set; if Q = 1 only NAND 2 is enabled → latch reset. So Q always flips. The spike is so short that the new output cannot cause a second flip.
 

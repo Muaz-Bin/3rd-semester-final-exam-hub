@@ -96,8 +96,8 @@ Input LOW হলে কাজ করে বলে এরা **active-LOW**, আ�
 ```
 *চিত্র: Edge শনাক্তকারী + pulse চালনা NAND (1, 2) + NAND latch (3, 4)।*
 
-1. **Edge শনাক্তকারী** CLK-এর প্রতিটি PGT-কে একটি খুব সরু pulse CLK\*-এ বদলে দেয়।
-2. **NAND 1** পায় J, CLK\* আর $\overline{Q}$; **NAND 2** পায় K, CLK\* আর Q। এরা সরু pulse-কে $\overline{SET}$ অথবা $\overline{RESET}$-এর দিকে পাঠায়।
+1. **Edge শনাক্তকারী** CLK-এর প্রতিটি PGT-কে একটি খুব সরু pulse $\text{CLK}^*$-এ বদলে দেয়।
+2. **NAND 1** পায় J, $\text{CLK}^*$ আর $\overline{Q}$; **NAND 2** পায় K, $\text{CLK}^*$ আর Q। এরা সরু pulse-কে $\overline{SET}$ অথবা $\overline{RESET}$-এর দিকে পাঠায়।
 3. **NAND latch** (3, 4) ফলাফলটা জমা রাখে।
 4. **Toggle:** J = K = 1 হলে, Q = 0 থাকলে শুধু NAND 1 খোলা ($\overline{Q} = 1$-এর কারণে) → latch set; Q = 1 থাকলে শুধু NAND 2 খোলা → latch reset। তাই Q সবসময় উল্টে যায়। সরু pulse-টা এত ছোট যে নতুন output দ্বিতীয়বার উল্টাতে পারে না।
 

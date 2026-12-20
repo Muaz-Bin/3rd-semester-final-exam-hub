@@ -666,11 +666,12 @@ Synchronous counter-এ **প্রতিটি flip-flop একই সময়
 - [ ] **3-to-8 decoder দিয়ে full adder** বানাতে পারি: S = Σm(1,2,4,7), C = Σm(3,5,6,7) (২.৪)।
 - [ ] **Octal-to-binary encoder**-এর সমীকরণ আর এর দুটি সীমাবদ্ধতা লিখতে পারি (২.৫)।
 - [ ] **4-to-2 priority encoder** ডিজাইন করতে পারি: A1 = E3 + E2, A0 = E3 + E1E2′, V = E3 + E2 + E1 + E0 (২.৬)।
-- [ ] **NAND latch**, এর function table আঁকতে পারি আর SET = RESET = 0 কেন চলে না বলতে পারি (৩.১)।
-- [ ] **Latch আর flip-flop**-এর পার্থক্য আর **PGT/NGT edge triggering** ব্যাখ্যা করতে পারি (৩.২)।
-- [ ] **J-K table** (কোনো পরিবর্তন নেই, reset, set, toggle) লিখতে পারি আর waveform মেলাতে পারি (৩.৩)।
-- [ ] Waveform দিয়ে **D flip-flop আর D latch**-এর তুলনা করতে পারি (৩.৪)।
-- [ ] Shift register-এর table-এ **parallel আর serial transfer** দেখাতে পারি (৩.৫) আর **microcomputer address** 11111110-এর উদাহরণ বোঝাতে পারি (৩.৬)।
+- [ ] **NAND latch**, এর function table আঁকতে পারি আর SET = RESET = 0 কেন চলে না বলতে পারি (৩.১)। 🚫 *(বাদ)*
+- [ ] **Latch আর flip-flop**-এর পার্থক্য আর **PGT/NGT edge triggering** ব্যাখ্যা করতে পারি (৩.২)। 🚫 *(বাদ)*
+- [ ] **J-K table** (কোনো পরিবর্তন নেই, reset, set, toggle) লিখতে পারি আর waveform মেলাতে পারি (৩.৩)। 🚫 *(বাদ)*
+- [ ] Waveform দিয়ে **D flip-flop আর D latch**-এর তুলনা করতে পারি (৩.৪)। 🚫 *(বাদ)*
+- [ ] Shift register-এর table-এ **parallel আর serial transfer** দেখাতে পারি (৩.৫)। 🚫 *(বাদ)*
+- [ ] **Microcomputer address** 11111110-এর উদাহরণ বোঝাতে পারি (৩.৬)।
 - [ ] Waveform সহ **4-bit ripple counter** আঁকতে পারি, আর **MOD = 2^N**, সীমা 0 থেকে 2^N − 1, শেষ ধাপের frequency f/2^N ব্যবহার করতে পারি (৪.১)।
 - [ ] **Propagation delay** N × $t_{pd}$ হিসাব করতে পারি (৪.২) আর **synchronous ও asynchronous** counter-এর তুলনা করতে পারি (৪.৩)।
 - [ ] **MOD-6 counter** আঁকতে পারি (B আর C-এর NAND যায় CLR-এ, 110-তে clear হয়) (৪.৪)।

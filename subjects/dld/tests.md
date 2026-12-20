@@ -34,7 +34,7 @@ Show the truth table first, then the expressions, then the circuit.
 
 **Q6.** Design a 4-to-2 priority encoder with a valid output V: truth table, K-maps, Boolean expressions and circuit. [5]
 
-## MOCK TEST — SET C (Latches and flip-flops)
+## MOCK TEST — SET C (Latches and flip-flops · 🚫 excluded by sir)
 
 Draw waveforms on a common time axis with dashed lines at each clock edge.
 

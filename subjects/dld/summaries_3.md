@@ -36,14 +36,14 @@
 - J-K FF at the active edge: 00 no change, 10 set, 01 reset, 11 **toggle**.
 - No invalid state (J = K = 1 toggles instead).
 - Read J and K just before each active edge; the other edges do nothing.
-- Inside: **edge detector** (narrow CLK\* spike) + **pulse-steering NANDs** + **NAND latch**.
+- Inside: **edge detector** (narrow $\text{CLK}^*$ spike) + **pulse-steering NANDs** + **NAND latch**.
 - Feedback: $\overline{Q}$ to the J gate, Q to the K gate — this makes toggling possible.
 
 ### BN
 - Active edge-এ J-K FF: 00 পরিবর্তন নেই, 10 set, 01 reset, 11 **toggle**।
 - কোনো অবৈধ অবস্থা নেই (J = K = 1 হলে toggle হয়)।
 - প্রতিটা active edge-এর ঠিক আগের J আর K দেখো; অন্য edge-এ কিছু হয় না।
-- ভেতরে: **edge শনাক্তকারী** (সরু CLK\* pulse) + **pulse চালনা NAND** + **NAND latch**।
+- ভেতরে: **edge শনাক্তকারী** (সরু $\text{CLK}^*$ pulse) + **pulse চালনা NAND** + **NAND latch**।
 - ফিরতি সংযোগ (feedback): $\overline{Q}$ যায় J-এর gate-এ, Q যায় K-এর gate-এ — এজন্যই toggle সম্ভব।
 
 ## 3.4

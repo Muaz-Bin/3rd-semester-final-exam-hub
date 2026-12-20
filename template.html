@@ -257,6 +257,9 @@ html[lang=bn] body{line-height:1.85}
 .km .katex{font-size:1.08em}.km.kd .katex{font-size:1.12em}td .km .katex,th .km .katex{font-size:1em}
 .km:not(.kx){font-family:ui-monospace,monospace;font-size:.92em;color:var(--muted)}
 .badge.ctb{background:#fde7f3;color:#9e165f}
+.badge.xb{background:#fee4e2;color:#b42318}
+.xnote{background:#fef3f2;border:1px solid #fecdca;color:#912018;border-radius:12px;padding:10px 14px;margin:8px 0 14px;font-size:15px}
+.tl.xt .t,#side a.xt{opacity:.75}
 .notes h2{margin-top:28px;padding:10px 14px;border-radius:12px;background:var(--accent-soft,#eef2ff)}.notes h3{margin-top:22px;border-bottom:2px solid var(--line);padding-bottom:6px}
 .fig{margin:14px 0;text-align:center}.fig svg{max-width:100%;height:auto;display:inline-block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px}
 </style>
@@ -489,6 +492,7 @@ function examInfo(c){
 const H=(sid,...p)=>'#/'+[sid,...p].join('/');
 const shortTitle=t=>t.replace(/^Complex Analysis\s*[-|]\s*/i,'').replace(/\s*\|\s*Complex Analysis\s*$/i,'').replace(/\s*\|?\s*by GP\b.*$/i,'').replace(/\s*\|\s*Probability and Statistics$/,'').replace(/^Lec-\d+:\s*/,'').replace(/\s*\|\s*SSC CGL.*$/,'').replace(/^Class 11 Maths Chapter 4\s*/,'').replace(/\s*\|\s*Jhatphat Gyaan$/,'').replace(/\s*\|\s*DSA by.*$/,'').replace(/\s*-\s*Greedy Method$/,'').replace(/ by Dr\..*$/,'').replace(/^L-\d+\.\d+:\s*/,'').replace(/ with Examples in Hindi \| Algorithm/,'').replace(/\s*-\s*Recursion and Dynamic Programming$/,'').slice(0,60);
 const ansBlock=a=>a?`<details class="ans"><summary>${T('showAns')}</summary><div class="md">${md(a)}</div></details>`:'';
+const xBadge=t=>t.excl?`<span class="badge xb">🚫 ${esc(LANG==='bn'&&t.excl_bn||t.excl)}</span>`:'';
 const ctBadge=(t,full)=>t.ctl&&t.ctl.length?`<span class="badge ctb" title="${esc(t.ctl.join(', '))}">🎓 ${full?esc(t.ctl.join(', ')):T('inCT')+(t.ctl.length>1?' ×'+t.ctl.length:'')}</span>`:'';
 const toggleAll=()=>`<button class="btn" data-toggle-ans>${T('toggleAll')}</button>`;
 function videoBtns(S,t){
@@ -524,7 +528,7 @@ function renderChrome(S){
       html+=`<div class="grp"><h4>${esc(L(g,'title'))}</h4>`;
       for(const t of g.topics){
         const href=H(S.id,'t',t.id), search=(t.short+' '+t.title+' '+t.body).toLowerCase();
-        html+=`<a href="${href}" class="${d[t.id]?'done':''}${h===href?' on':''}" data-s="${esc(search)}"><span class="dot"></span>${t.n}. ${esc(t.short)}${t.badge?' ⭐':''}${t.ctl&&t.ctl.length?' 🎓':''}<span class="vc">${t.videos.length?'▶'+t.videos.length:''}</span></a>`;
+        html+=`<a href="${href}" class="${d[t.id]?'done':''}${h===href?' on':''}" data-s="${esc(search)}"><span class="dot"></span>${t.n}. ${esc(t.short)}${t.excl?' 🚫':t.badge?' ⭐':''}${t.ctl&&t.ctl.length?' 🎓':''}<span class="vc">${t.videos.length?'▶'+t.videos.length:''}</span></a>`;
       }
       html+='</div>';
     }
@@ -584,7 +588,7 @@ function pageSubject(S){
   h+='</div></div>';
   for(const g of S.GROUPS){
     h+=`<div class="plan"><div class="ph"><h2>${esc(L(g,'title'))}</h2></div>${g.note?`<p>${esc(L(g,'note'))}</p>`:''}<div class="tlist">`;
-    for(const t of g.topics) h+=`<a class="tl ${d[t.id]?'done':''}" href="${H(S.id,'t',t.id)}"><span class="n">${d[t.id]?'✓':t.n}</span><span class="t">${esc(t.short)}${t.badge?`<span class="badge">${esc(t.badge)}</span>`:''}${ctBadge(t)}</span><span class="s">${t.videos.length?'▶ '+t.videos.length:(Object.keys(S.VID).length?T('noVid'):'')}</span></a>`;
+    for(const t of g.topics) h+=`<a class="tl ${d[t.id]?'done':''}${t.excl?' xt':''}" href="${H(S.id,'t',t.id)}"><span class="n">${d[t.id]?'✓':t.n}</span><span class="t">${esc(t.short)}${xBadge(t)}${t.badge?`<span class="badge">${esc(t.badge)}</span>`:''}${ctBadge(t)}</span><span class="s">${t.videos.length?'▶ '+t.videos.length:(Object.keys(S.VID).length?T('noVid'):'')}</span></a>`;
     h+='</div></div>';
   }
   h+='<div class="quick">';
@@ -600,7 +604,7 @@ function pageSubject(S){
 function pageTopic(S,id){
   const t=S.T[id]; if(!t) return pageSubject(S);
   const i=S.ORDER.indexOf(t), prev=S.ORDER[i-1], next=S.ORDER[i+1], d=doneOf(S.id);
-  let h=`<div class="crumb"><a href="${H(S.id)}">${esc(L(S.c,'short')||S.c.name)}</a> · ${esc(t.group?L(t.group,'title'):'')} · ${T('ofN',t.n,S.ORDER.length)}</div><h1>${esc(t.title)}${t.badge?`<span class="badge">${esc(t.badge)}</span>`:''}${ctBadge(t,1)}</h1><div class="actions">`;
+  let h=`<div class="crumb"><a href="${H(S.id)}">${esc(L(S.c,'short')||S.c.name)}</a> · ${esc(t.group?L(t.group,'title'):'')} · ${T('ofN',t.n,S.ORDER.length)}</div><h1>${esc(t.title)}${xBadge(t)}${t.badge?`<span class="badge">${esc(t.badge)}</span>`:''}${ctBadge(t,1)}</h1>${t.excl_note?`<div class="xnote">🚫 ${esc(LANG==='bn'&&t.excl_note_bn||t.excl_note)}</div>`:''}<div class="actions">`;
   h+=t.videos.length?videoBtns(S,t):`${Object.keys(S.VID).length?`<span class="btn ghost">${T('noVideo')}</span>`:''}<a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(t.search||t.title)}">${T('searchYT')}</a>`;
   h+=`<button class="btn ${d[t.id]?'done':''}" data-done="${t.id}">${d[t.id]?T('completed'):T('markDone')}</button><button class="btn listen" data-tts>${T('listen')}</button></div>`;
   if(t.videoNote) h+=`<div class="note info">${t.videoNote}</div>`;

@@ -666,11 +666,12 @@ Example: MOD-10 (decade counter): $10 = 1010$ → NAND of D and B, 4 flip-flops.
 - [ ] I can build a **full adder with a 3-to-8 decoder**: S = Σm(1,2,4,7), C = Σm(3,5,6,7) (2.4).
 - [ ] I can write the **octal-to-binary encoder** equations and its two limitations (2.5).
 - [ ] I can design the **4-to-2 priority encoder**: A1 = E3 + E2, A0 = E3 + E1E2′, V = E3 + E2 + E1 + E0 (2.6).
-- [ ] I can draw the **NAND latch**, its function table, and say why SET = RESET = 0 is invalid (3.1).
-- [ ] I can explain **latch vs flip-flop** and **PGT/NGT edge triggering** (3.2).
-- [ ] I can write the **J-K table** (no change, reset, set, toggle) and trace a waveform (3.3).
-- [ ] I can compare the **D flip-flop and D latch** with waveforms (3.4).
-- [ ] I can show **parallel and serial transfer** in a shift-register table (3.5) and the **microcomputer address** 11111110 example (3.6).
+- [ ] I can draw the **NAND latch**, its function table, and say why SET = RESET = 0 is invalid (3.1). 🚫 *(excluded)*
+- [ ] I can explain **latch vs flip-flop** and **PGT/NGT edge triggering** (3.2). 🚫 *(excluded)*
+- [ ] I can write the **J-K table** (no change, reset, set, toggle) and trace a waveform (3.3). 🚫 *(excluded)*
+- [ ] I can compare the **D flip-flop and D latch** with waveforms (3.4). 🚫 *(excluded)*
+- [ ] I can show **parallel and serial transfer** in a shift-register table (3.5). 🚫 *(excluded)*
+- [ ] I can explain the **microcomputer address** 11111110 example (3.6).
 - [ ] I can draw a **4-bit ripple counter** with waveforms, and use **MOD = 2^N**, range 0 to 2^N − 1, last-stage frequency f/2^N (4.1).
 - [ ] I can calculate **propagation delay** N × $t_{pd}$ (4.2) and compare **synchronous vs asynchronous** counters (4.3).
 - [ ] I can draw the **MOD-6 counter** (NAND of B and C to CLR, clears at 110) (4.4).

@@ -144,8 +144,8 @@ J-K flip-flop হলো "সব কাজের কাজি" flip-flop। J ক
 | k | 1 | 1 | Toggle | 1 |
 
 **ভেতরের circuit (চিত্র 5-25)।** এর তিনটি অংশ:
-1. **Edge শনাক্তকারী** — CLK-এর প্রতিটি PGT-কে একটি খুব সরু pulse **CLK\***-এ (কয়েক ns চওড়া) বদলে দেয়। ফলে FF শুধু ওই মুহূর্তটুকু "খোলা" থাকে।
-2. **Pulse চালনা অংশ (NAND 1 ও 2)** — NAND 1 পায় J, CLK\* আর $\overline{Q}$; NAND 2 পায় K, CLK\* আর Q। এরা সরু pulse-টাকে latch-এর $\overline{SET}$ অথবা $\overline{RESET}$-এ পাঠায়।
+1. **Edge শনাক্তকারী** — CLK-এর প্রতিটি PGT-কে একটি খুব সরু pulse **$\text{CLK}^*$**-এ (কয়েক ns চওড়া) বদলে দেয়। ফলে FF শুধু ওই মুহূর্তটুকু "খোলা" থাকে।
+2. **Pulse চালনা অংশ (NAND 1 ও 2)** — NAND 1 পায় J, $\text{CLK}^*$ আর $\overline{Q}$; NAND 2 পায় K, $\text{CLK}^*$ আর Q। এরা সরু pulse-টাকে latch-এর $\overline{SET}$ অথবা $\overline{RESET}$-এ পাঠায়।
 3. **NAND latch (gate 3 ও 4)** — bit-টা জমা রাখে।
 
 ```svg
