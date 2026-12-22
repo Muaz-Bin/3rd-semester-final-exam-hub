@@ -302,7 +302,7 @@ function inline(s){
   s = s.replace(/(^|[^*\w])\*(?!\s)(.+?)\*(?!\w)/g,'$1<em>$2</em>');
   s = s.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
   s = s.replace(/<strong>\[(CT[^\]]*)\]<\/strong>/g,'<span class="ct">$1</span>');
-  s = s.replace(/\[(\d)\]/g,'<span class="mk">$1 '+T('marks')+'</span>');
+  s = s.replace(/\[(\d(?:\.\d\d?)?)\]/g,(_,m)=>'<span class="mk">'+(LANG==='bn'?m.replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]):m)+' '+T('marks')+'</span>');
   s = s.split(/(<code>[\s\S]*?<\/code>)/).map((x,i)=>i%2?x:mathify(x)).join('');
   return s.replace(/\u0001(\d+)\u0002/g,(_,k)=>{const [d,t]=M[k];return `<span class="km${d?' kd':''}" data-tex="${esc(t)}">${esc(d?'$$'+t+'$$':'$'+t+'$')}</span>`});
 }

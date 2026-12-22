@@ -1,0 +1,233 @@
+{
+  "id": "coa",
+  "order": 5,
+  "name": "Computer Organization & Architecture",
+  "name_bn": "কম্পিউটার অর্গানাইজেশন ও আর্কিটেকচার",
+  "short": "COA",
+  "short_bn": "COA",
+  "emoji": "🖥️",
+  "color": "#0e7490",
+  "exam": "2026-12-23",
+  "examTime": "14:00",
+  "description": "All 30 suggested questions (Assignment 02, Batch 252) answered to their marks: two's complement, multiplication, instruction formats, registers, instruction cycle, pipelining, cloud, MapReduce and HDFS.",
+  "description_bn": "সাজেশনের ৩০টি প্রশ্নের (Assignment 02, Batch 252) নম্বর অনুযায়ী উত্তর: two's complement, গুণ, instruction format, register, instruction cycle, pipelining, cloud, MapReduce আর HDFS।",
+  "files": {
+    "index": "index.md",
+    "index_bn": "bn/index.md",
+    "outline": [
+      "outline_1.md",
+      "outline_2.md",
+      "outline_3.md",
+      "outline_4.md"
+    ],
+    "tests": "tests.md",
+    "tests_bn": "bn/tests.md",
+    "answers": [
+      "answers_1.md",
+      "answers_2.md",
+      "answers_3.md",
+      "answers_4.md"
+    ],
+    "examples": [],
+    "summaries": [],
+    "outline_bn": [
+      "bn/outline_1.md",
+      "bn/outline_2.md",
+      "bn/outline_3.md",
+      "bn/outline_4.md"
+    ],
+    "examples_bn": [],
+    "answers_bn": [
+      "bn/answers_1.md",
+      "bn/answers_2.md",
+      "bn/answers_3.md",
+      "bn/answers_4.md"
+    ]
+  },
+  "keyNotes": [
+    "The exam questions will come from these 30 suggested questions. Answer length follows the marks: a 0.5–1 mark part needs a definition or 1–2 lines; numericals need the working shown.",
+    "Two's complement of N: invert all bits, then add 1. Range of n bits: −2^(n−1) to 2^(n−1) − 1 (8 bits: −128 to +127).",
+    "Overflow happens only when two numbers of the same sign give a result of the opposite sign (carry into the sign bit ≠ carry out).",
+    "Pipeline time = k + (n − 1) cycles; without a pipeline it is n × k. Speed-up = nk / (k + n − 1)."
+  ],
+  "keyNotes_bn": [
+    "পরীক্ষার প্রশ্ন এই ৩০টি সাজেশন প্রশ্ন থেকেই আসবে। উত্তরের দৈর্ঘ্য নম্বর অনুযায়ী: ০.৫–১ নম্বরের অংশে একটা সংজ্ঞা বা ১–২ লাইন যথেষ্ট; অঙ্কে ধাপগুলো দেখাতে হবে।",
+    "N-এর two's complement: সব bit উল্টাও, তারপর 1 যোগ করো। n bit-এর সীমা: −2^(n−1) থেকে 2^(n−1) − 1 (৮ bit: −128 থেকে +127)।",
+    "Overflow হয় শুধু তখন, যখন একই চিহ্নের দুটি সংখ্যা যোগ করে উল্টো চিহ্নের ফল আসে (sign bit-এ ঢোকা carry ≠ বের হওয়া carry)।",
+    "Pipeline-এ সময় = k + (n − 1) cycle; pipeline ছাড়া n × k। Speed-up = nk / (k + n − 1)।"
+  ],
+  "topics": {
+    "1.1": {
+      "short": "Integer Representation",
+      "short_bn": "সংখ্যার উপস্থাপন (Integer Representation)",
+      "videos": [],
+      "qs": [
+        "A1",
+        "A2",
+        "A3"
+      ]
+    },
+    "1.2": {
+      "short": "Addition, Subtraction & Overflow",
+      "short_bn": "যোগ, বিয়োগ ও Overflow",
+      "videos": [],
+      "qs": [
+        "A4",
+        "A5",
+        "A6"
+      ],
+      "badge": "Diagram",
+      "badge_bn": "চিত্র"
+    },
+    "1.3": {
+      "short": "Shift-and-Add Multiplication",
+      "short_bn": "Shift-and-Add গুণ",
+      "videos": [],
+      "qs": [
+        "A7"
+      ],
+      "badge": "2 marks",
+      "badge_bn": "২ নম্বর"
+    },
+    "2.1": {
+      "short": "Instruction Elements & Address Formats",
+      "short_bn": "Instruction-এর অংশ ও Address Format",
+      "videos": [],
+      "qs": [
+        "B8",
+        "B9",
+        "B10"
+      ],
+      "badge": "2 marks",
+      "badge_bn": "২ নম্বর"
+    },
+    "2.2": {
+      "short": "Types of Operations",
+      "short_bn": "Operation-এর ধরন",
+      "videos": [],
+      "qs": [
+        "B11",
+        "B12"
+      ]
+    },
+    "2.3": {
+      "short": "Registers & Flags",
+      "short_bn": "Register ও Flag",
+      "videos": [],
+      "qs": [
+        "B13",
+        "B14"
+      ]
+    },
+    "3.1": {
+      "short": "Instruction Cycle & Interrupts",
+      "short_bn": "Instruction Cycle ও Interrupt",
+      "videos": [],
+      "qs": [
+        "C15",
+        "C16",
+        "C17",
+        "C18"
+      ],
+      "badge": "Diagram",
+      "badge_bn": "চিত্র"
+    },
+    "3.2": {
+      "short": "Pipelining & Hazards",
+      "short_bn": "Pipelining ও Hazard",
+      "videos": [],
+      "qs": [
+        "C19",
+        "C20",
+        "C21"
+      ],
+      "badge": "1.5 marks",
+      "badge_bn": "১.৫ নম্বর"
+    },
+    "3.3": {
+      "short": "Exceptions, RISC vs CISC",
+      "short_bn": "Exception, RISC বনাম CISC",
+      "videos": [],
+      "qs": [
+        "C22",
+        "C23"
+      ]
+    },
+    "4.1": {
+      "short": "Cloud Models, Virtualization & Containers",
+      "short_bn": "Cloud Model, Virtualization ও Container",
+      "videos": [],
+      "qs": [
+        "D24",
+        "D25",
+        "D26"
+      ],
+      "badge": "Diagram",
+      "badge_bn": "চিত্র"
+    },
+    "4.2": {
+      "short": "MapReduce & Slow Tasks",
+      "short_bn": "MapReduce ও ধীর Task",
+      "videos": [],
+      "qs": [
+        "D27",
+        "D28"
+      ]
+    },
+    "4.3": {
+      "short": "Data Center Network & HDFS",
+      "short_bn": "Data Center Network ও HDFS",
+      "videos": [],
+      "qs": [
+        "D29",
+        "D30"
+      ]
+    }
+  },
+  "plan": [
+    {
+      "title": "🔢 Block 1 · Computer Arithmetic",
+      "title_bn": "🔢 ব্লক ১ · Computer Arithmetic",
+      "note": "About 1 hour. Two's complement, overflow, the add/subtract hardware and shift-and-add multiplication (Q1–Q7).",
+      "note_bn": "প্রায় ১ ঘণ্টা। Two's complement, overflow, যোগ/বিয়োগের hardware আর shift-and-add গুণ (প্রশ্ন ১–৭)।",
+      "topics": [
+        "1.1",
+        "1.2",
+        "1.3"
+      ]
+    },
+    {
+      "title": "🧾 Block 2 · Instruction Sets & Registers",
+      "title_bn": "🧾 ব্লক ২ · Instruction Set ও Register",
+      "note": "About 1 hour. Instruction elements, 3/2/1/0-address programs, opcode bits, operation types, registers and flags (Q8–Q14).",
+      "note_bn": "প্রায় ১ ঘণ্টা। Instruction-এর অংশ, ৩/২/১/০-address program, opcode-এর bit, operation-এর ধরন, register আর flag (প্রশ্ন ৮–১৪)।",
+      "topics": [
+        "2.1",
+        "2.2",
+        "2.3"
+      ]
+    },
+    {
+      "title": "⚙️ Block 3 · Instruction Cycle & Pipelining",
+      "title_bn": "⚙️ ব্লক ৩ · Instruction Cycle ও Pipelining",
+      "note": "About 1 hour 15 minutes. Instruction cycle, fetch, indirect addressing, interrupts, the 6-stage pipeline, hazards, exceptions and RISC vs CISC (Q15–Q23).",
+      "note_bn": "প্রায় সোয়া ১ ঘণ্টা। Instruction cycle, fetch, indirect addressing, interrupt, ৬ ধাপের pipeline, hazard, exception আর RISC বনাম CISC (প্রশ্ন ১৫–২৩)।",
+      "topics": [
+        "3.1",
+        "3.2",
+        "3.3"
+      ]
+    },
+    {
+      "title": "☁️ Block 4 · Cloud & Big Data",
+      "title_bn": "☁️ ব্লক ৪ · Cloud ও Big Data",
+      "note": "About 45 minutes. SaaS/PaaS/IaaS, hypervisors, containers, MapReduce, stragglers, oversubscription and HDFS (Q24–Q30). Then try all four mock sets.",
+      "note_bn": "প্রায় ৪৫ মিনিট। SaaS/PaaS/IaaS, hypervisor, container, MapReduce, ধীর task, oversubscription আর HDFS (প্রশ্ন ২৪–৩০)। তারপর চারটি মক সেট দাও।",
+      "topics": [
+        "4.1",
+        "4.2",
+        "4.3"
+      ]
+    }
+  ]
+}
